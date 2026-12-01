@@ -51,5 +51,6 @@ next-env.d.ts
 .vercel
 .qodo/
 
-# Claude Code local worktrees and settings
-.claude/
+# Claude Code local worktrees and settings (project skills in .claude/skills are committed)
+.claude/worktrees/
+.claude/settings.local.json
