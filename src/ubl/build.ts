@@ -32,7 +32,7 @@ const amt = (name: string, value: string, currency: string) =>
   el(name, value, ` currencyID="${esc(currency)}"`);
 
 function party(p: Party, withLegalId: boolean): string {
-  return `<cac:Party>${el("cbc:EndpointID", p.endpointId, ` schemeID="${esc(p.endpointScheme)}"`)}<cac:PartyName>${el("cbc:Name", p.name)}</cac:PartyName><cac:PostalAddress>${el("cbc:StreetName", p.street)}${el("cbc:CityName", p.city)}${el("cbc:PostalZone", p.postalZone)}<cac:Country>${el("cbc:IdentificationCode", p.country)}</cac:Country></cac:PostalAddress>${
+  return `<cac:Party>${el("cbc:EndpointID", p.endpointId, ` schemeID="${esc(p.endpointScheme.trim())}"`)}<cac:PartyName>${el("cbc:Name", p.name)}</cac:PartyName><cac:PostalAddress>${el("cbc:StreetName", p.street)}${el("cbc:CityName", p.city)}${el("cbc:PostalZone", p.postalZone)}<cac:Country>${el("cbc:IdentificationCode", p.country)}</cac:Country></cac:PostalAddress>${
     p.vatId?.trim()
       ? `<cac:PartyTaxScheme>${el("cbc:CompanyID", p.vatId)}<cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme>`
       : ""

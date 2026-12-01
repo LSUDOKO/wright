@@ -134,3 +134,10 @@ describe("second review fixes", () => {
     expect(fields).not.toContain("seller.country");
   });
 });
+
+it("writes a padded endpoint scheme trimmed (24d957df)", () => {
+  const doc = sampleInvoice();
+  doc.seller = { ...doc.seller, endpointScheme: " 0208 " };
+  expect(docProblems(doc)).toEqual([]);
+  expect(buildUbl(doc)).toContain('schemeID="0208"');
+});
