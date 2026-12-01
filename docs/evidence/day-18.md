@@ -45,7 +45,8 @@ message, written by the coding agent at the time). A missing build step, not an 
   (KoSIT) agreement", "tax-guard", "ci".
 - Qodo review on the fix commit: the hosted Qodo review on PR #2 was posted on `b7d6b80`
   (review 6140447094, 2026-12-01T21:26:34Z) and continued over later heads; PR #2 merged after
-  further fix rounds.
+  further fix rounds. Two PR #2 findings stay open on purpose for the maintainer: `0272d724` and
+  `04fac1b2` (`docs/HUMAN_TODO.md` items 5-6).
 - The same script is on `main` today: `pnpm typecheck` passed on this branch (`next typegen && tsc
 --noEmit`, "✓ Types generated successfully").
 
@@ -89,7 +90,7 @@ Coding agent diagnosis and supporting evidence: LayoutProps is a global type wri
 
 Next step taken and why (fix, rerun, or no code change): fix, the cause was a missing build step, not flakiness
 Changed commit (or unchanged commit for a rerun): b7d6b80 ("typecheck": "next typegen && tsc --noEmit")
-Relevant checks and Qodo review for any code fix (including unresolved findings): all CI jobs green on b7d6b80; hosted Qodo review posted on b7d6b80 (review 6140447094); PR #2 went through further review rounds before merge
+Relevant checks and Qodo review for any code fix (including unresolved findings): all CI jobs green on b7d6b80; hosted Qodo review posted on b7d6b80 (review 6140447094); PR #2 went through further review rounds before merge; two PR #2 findings are deliberately left open for the maintainer: 0272d724 (CEN-only fixtures fail the oracle gate) and 04fac1b2 (aggregate ci vs tax-guard), see docs/HUMAN_TODO.md items 5-6
 Subsequent job URL, attempt, commit, and actual result: https://github.com/LSUDOKO/wright/actions/runs/46748092908/job/143003344070, attempt 1, b7d6b80, success
 What the subsequent logs show and what remains unresolved: typecheck passes after typegen; unresolved: Qodo's CI failure feedback was never compared with the logs
 Status (COMPLETE or INCOMPLETE) and reason: INCOMPLETE, Qodo /checks feedback not requested yet

@@ -19,8 +19,8 @@ if (totalVat(VALID) !== "138.61" || totalVat(ONE_CENT_OFF) !== "138.62") {
   throw new Error("BR-CO-14 fixtures changed: expected total VAT 138.61 (valid) and 138.62 (invalid).");
 }
 
-// The alert address is not committed. Without CHECKLY_ALERT_EMAIL the checks fall back to the
-// alert settings of the Checkly account.
+// The alert address is not committed. Without CHECKLY_ALERT_EMAIL no alert channel is attached,
+// so set it on every `checkly deploy`.
 const alertEmail = process.env.CHECKLY_ALERT_EMAIL;
 const alertChannels = alertEmail
   ? [new EmailAlertChannel("invoicewright-alert-email", { address: alertEmail })]

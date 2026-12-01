@@ -33,7 +33,7 @@ Challenge text: Discussion #22 (`.cache/challenges/d22.md`).
     guard in the check file throws at `checkly test`/`deploy` time unless the fixtures still carry
     138.61 and 138.62.
   - Alerts: email to `CHECKLY_ALERT_EMAIL` if set when deploying (the address is not committed);
-    otherwise the account's alert settings.
+    without it no alert channel is attached.
 - No test data is created; both requests are read-only (the server is stateless).
 - `checkly@10.5.0` added as a devDependency (Node >= 22.13; CI uses Node 22). `pnpm typecheck`
   type-checks both files.
@@ -73,9 +73,12 @@ $ pnpm exec checkly validate
 1. `npx checkly login` (free Hobby plan is enough).
 2. From the repo root: `npx checkly test --record` → both checks must pass. Save the output.
 3. `CHECKLY_ALERT_EMAIL=<an address you read> npx checkly deploy` → schedule (every 30 min).
-   Wait for one **scheduled** run to pass; screenshot it with its timestamp.
+   Wait for one **scheduled** run to pass; screenshot it with its timestamp. Set
+   `CHECKLY_ALERT_EMAIL` on **every** `checkly deploy`: a deploy without it drops the channel,
+   because the CLI project owns that resource.
 4. Controlled failure, without touching the app: in the Checkly UI, duplicate check 1 as a
    temporary check whose assertion is `$.valid == false` (deliberately unmet), same alert channel.
+   Before running it, confirm in the UI that the copy is subscribed to the same email channel.
    Run it, save the alert email, then delete the temporary check. Do not commit it under
    `__checks__/` (it would be deployed and alert forever).
 5. Confirm the real checks are passing again; fill the reply.

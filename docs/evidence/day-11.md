@@ -24,11 +24,13 @@ by action level:  action_required: 3, remediation_recommended: 12, informational
 
 ## Where the review fell short (checked against the code and the rule bundle)
 
-1. **Duplicates across review rounds.** The same problem appears twice under different IDs:
+1. **Near-duplicates in one review.** The same problem appears twice under different IDs, and
+   each pair was raised on the same commit (`git_sha` `1311ddd`):
    - `878c435f` "VAT is miscalculated for nearby rates" and `61999882` "Distinct tax rates are billed as one";
    - `161634c7` "Yen lines can break the 0.02 tolerance" and `5282d483` "Yen lines can miss the 0.02 line tolerance";
    - `c63157cd` and `898f71a1` (credit note without the transfer account);
-   - `24451bed`, `f9b85cbf`, `3000a45e` (date checks).
+   - `24451bed` and `f9b85cbf` (date checks, both on `1311ddd`), plus `3000a45e` (year-zero dates,
+     raised later on `acf16f8`).
      That is 16 findings for roughly 10 distinct problems; the useful ones are harder to find.
 2. **A finding outside the product's rule set.** `86e60620` "Invoices without a due date fail
    validation" cites BR-CO-25. BR-CO-25 is not in the Peppol BIS 3.0.21 bundle the product is
@@ -91,7 +93,7 @@ Intended review instructions (to add in the Qodo portal review configuration, sc
 Project and PR: Invoicewright, https://github.com/LSUDOKO/wright/pull/14 (money, VAT breakdown and UBL builder)
 Product decision I want review to respect: the pinned official Peppol BIS 3.0.21 / EN 16931 rule bundle is the judge of validity; rules outside it are questions for me, not bugs.
 What I wanted review to help me catch: totals that do not reconcile to the cent (BR-CO-10..17, PEPPOL-EN16931-R120) and rounding outside src/money/round.ts.
-Where the original review fell short: 16 findings for about 10 problems (duplicate pairs 878c435f/61999882, 161634c7/5282d483, c63157cd/898f71a1 and three date findings); 86e60620 cites BR-CO-25, which is not in the 3.0.21 bundle our validator runs.
+Where the original review fell short: 16 findings for about 10 problems; near-duplicate pairs raised on the same commit 1311ddd (878c435f/61999882, 161634c7/5282d483, c63157cd/898f71a1, 24451bed/f9b85cbf); 86e60620 cites BR-CO-25, which is not in the 3.0.21 bundle our validator runs.
 
 ## My setup
 

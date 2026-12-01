@@ -17,7 +17,9 @@ Challenge text: Discussion #17 (`.cache/challenges/d17.md`).
 - The Qodo catch used in the post, finding `c63157cd` "Credit notes with a due date but no IBAN fail
   validation": the builder wrote payment means code 30 (credit transfer) without the payee account,
   which BR-61 rejects. The pre-fix output is kept as the fixture `fixtures/rules/BR-61/invalid.xml`,
-  and both validator layers reject it (`pnpm oracle`: `app=[BR-61] oracle=[BR-61]`).
+  and both validator layers reject it (`pnpm oracle`: `app=[BR-61] oracle=[BR-61]`). CI was green
+  on the reviewed commit `1311ddd` (<https://github.com/LSUDOKO/wright/actions/runs/46759349372>),
+  so the tests passed while the bug was there.
 - The lesson: Qodo finding `86e60620` cited BR-CO-25, which is not in the Peppol BIS 3.0.21 bundle
   our validator runs (`grep -c BR-CO-25` = 0 in both XSLTs). The reviewer can be wrong; the
   official validator decides.
