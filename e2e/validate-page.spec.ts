@@ -11,6 +11,10 @@ test("validate page reports BR-CO-15 for the invalid fixture", async ({ page }) 
   await expect(page.getByText("fails 1 business rule")).toBeVisible();
   await expect(page.getByText("BR-CO-15", { exact: true })).toBeVisible();
   await expect(page.getByText("Not legal or tax advice.").first()).toBeVisible();
+  // Editing the XML clears the verdict, so it never describes a different document.
+  await page.getByLabel("UBL XML").press("End");
+  await page.getByLabel("UBL XML").pressSequentially(" ");
+  await expect(page.getByText("fails 1 business rule")).toBeHidden();
 });
 
 test("validate page accepts the valid fixture", async ({ page }) => {

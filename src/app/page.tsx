@@ -6,11 +6,11 @@ export default function Home() {
       <section className="grid gap-10 py-16 md:grid-cols-[3fr_2fr] md:py-24">
         <div>
           <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">
-            E-invoices the official validator accepts.
+            Check e-invoices against the official rules.
           </h1>
           <p className="mt-5 max-w-[55ch] text-lg leading-relaxed text-stone-600 dark:text-stone-400">
-            Create EN 16931 and Peppol BIS 3.0 invoices as UBL XML and PDF, or check any UBL invoice against
-            the official business rules.
+            Paste or upload any UBL invoice and see which EN 16931 and Peppol BIS 3.0 business rules it
+            breaks, by official rule ID.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
@@ -32,7 +32,7 @@ export default function Home() {
           </dd>
           <dt className="font-medium">Privacy</dt>
           <dd className="text-stone-600 dark:text-stone-400">
-            No accounts and no database. Drafts stay in your browser.
+            No accounts and no database. XML you check is sent to the server for validation and not stored.
           </dd>
         </dl>
       </section>

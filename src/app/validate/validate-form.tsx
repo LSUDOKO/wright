@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { RuleFailure, ValidationResult } from "@/validate/types";
 
 type State =
@@ -15,6 +15,9 @@ export function ValidateForm() {
   const [xml, setXml] = useState("");
   const [fileName, setFileName] = useState<string | null>(null);
   const [state, setState] = useState<State>({ kind: "idle" });
+  // Bumped on every edit, upload and check: a slow file read or response only applies if nothing
+  // changed since it started, so the verdict always describes the XML in the form.
+  const version = useRef(0);
 
   async function onFile(file: File | undefined) {
     if (!file) return;
@@ -22,12 +25,17 @@ export function ValidateForm() {
       setState({ kind: "error", message: "The file is larger than 2 MB." });
       return;
     }
+    const v = ++version.current;
+    const text = await file.text();
+    if (v !== version.current) return;
     setFileName(file.name);
-    setXml(await file.text());
+    setXml(text);
+    setState({ kind: "idle" });
   }
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    const v = ++version.current;
     setState({ kind: "loading" });
     try {
       const res = await fetch("/api/validate", {
@@ -37,9 +45,10 @@ export function ValidateForm() {
       });
       const body = (await res.json().catch(() => null)) as ValidationResult | null;
       if (!body) throw new Error(`The server answered ${res.status}.`);
-      setState({ kind: "done", result: body });
+      if (v === version.current) setState({ kind: "done", result: body });
     } catch (err) {
-      setState({ kind: "error", message: err instanceof Error ? err.message : "Request failed." });
+      if (v === version.current)
+        setState({ kind: "error", message: err instanceof Error ? err.message : "Request failed." });
     }
   }
 
@@ -54,8 +63,10 @@ export function ValidateForm() {
             id="xml"
             value={xml}
             onChange={(e) => {
+              version.current++;
               setXml(e.target.value);
               setFileName(null);
+              setState({ kind: "idle" });
             }}
             rows={12}
             spellCheck={false}
