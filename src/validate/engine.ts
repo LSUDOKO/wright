@@ -8,6 +8,10 @@
  * Server-only: reads the SEF files from disk.
  */
 import path from "node:path";
+// The worker loads saxon-js by path, which file tracing cannot follow. This import makes Next
+// ship saxon-js and its dependencies (axios) with the function. ponytail: costs one load of
+// saxon-js on the main thread at cold start.
+import "saxon-js";
 import type { RuleFailure, ValidationResult } from "./types";
 import { BusyError, createPool, TimeoutError, TIMEOUT_MS } from "./worker-pool";
 
