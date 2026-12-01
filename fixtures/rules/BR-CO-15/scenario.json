@@ -1,0 +1,9 @@
+{
+  "rule": "BR-CO-15",
+  "ruleText": "Invoice total amount with VAT (BT-112) = Invoice total amount without VAT (BT-109) + Invoice total VAT amount (BT-110).",
+  "source": "CEN EN 16931 UBL validation artifacts, as bundled in the KoSIT Peppol BIS 3.0.21 configuration",
+  "files": {
+    "valid.xml": { "valid": true },
+    "invalid.xml": { "valid": false, "mustFail": ["BR-CO-15"] }
+  }
+}

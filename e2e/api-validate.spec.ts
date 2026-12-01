@@ -32,12 +32,22 @@ test("security headers are set", async ({ request }) => {
   expect(res.headers()["x-content-type-options"]).toBe("nosniff");
 });
 
-test("POST /api/validate rejects a body over 2 MB even without a usable Content-Length", async ({
-  request,
-}) => {
-  const res = await request.post("/api/validate", {
-    data: Buffer.alloc(2 * 1024 * 1024 + 10, "a"),
-    headers: { "content-type": "application/xml" },
+test("POST /api/validate rejects a chunked body over 2 MB (no Content-Length)", async ({ baseURL }) => {
+  // A streamed body is sent with Transfer-Encoding: chunked, so only the streaming cap can stop it.
+  const chunk = new Uint8Array(256 * 1024).fill(97);
+  let sent = 0;
+  const body = new ReadableStream<Uint8Array>({
+    pull(controller) {
+      if (sent >= 3 * 1024 * 1024) return controller.close();
+      sent += chunk.byteLength;
+      controller.enqueue(chunk);
+    },
   });
-  expect(res.status()).toBe(413);
+  const res = await fetch(`${baseURL}/api/validate`, {
+    method: "POST",
+    body,
+    headers: { "content-type": "application/xml" },
+    duplex: "half",
+  } as RequestInit);
+  expect(res.status).toBe(413);
 });

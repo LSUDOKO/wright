@@ -76,3 +76,17 @@ describe("worker pool", () => {
     expect(results.filter((r) => r.ok).length).toBeGreaterThan(0);
   });
 });
+
+describe("validateUbl (synthetic BR-CO-15 fixture)", () => {
+  const dir = path.join(process.cwd(), "fixtures/rules/BR-CO-15");
+  it("accepts the valid fixture with no EN 16931 or Peppol errors", async () => {
+    const r = await validateUbl(readFileSync(path.join(dir, "valid.xml"), "utf8"));
+    if (!r.ok) throw new Error(r.error);
+    expect(r.failures.filter((f) => f.severity === "error")).toEqual([]);
+  });
+  it("reports BR-CO-15 when the total with VAT is off by one cent", async () => {
+    const r = await validateUbl(readFileSync(path.join(dir, "invalid.xml"), "utf8"));
+    if (!r.ok) throw new Error(r.error);
+    expect(r.failures.filter((f) => f.severity === "error").map((f) => f.id)).toEqual(["BR-CO-15"]);
+  });
+});

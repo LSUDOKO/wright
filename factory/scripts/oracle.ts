@@ -47,16 +47,17 @@ function collect(): Doc[] {
   for (const file of walk(path.join(ROOT, "fixtures"))) {
     const scenarioPath = path.join(path.dirname(file), "scenario.json");
     const doc: Doc = { id: path.relative(ROOT, file), file };
-    if (existsSync(scenarioPath)) {
+    // Every fixture must state what it expects; an unlisted file is an error, never a free pass.
+    if (!existsSync(scenarioPath)) throw new Error(`${doc.id}: missing ${path.relative(ROOT, scenarioPath)}`);
+    {
       const scenario = JSON.parse(readFileSync(scenarioPath, "utf8")) as {
         rule: string;
         files?: Record<string, { valid: boolean; mustFail?: string[] }>;
       };
       const exp = scenario.files?.[path.basename(file)];
-      if (exp) {
-        doc.expectErrors = exp.valid ? [] : (exp.mustFail ?? [scenario.rule]);
-        if (exp.valid) doc.expectNotErrors = [scenario.rule];
-      }
+      if (!exp) throw new Error(`${doc.id}: not listed in ${path.relative(ROOT, scenarioPath)}`);
+      doc.expectErrors = exp.valid ? [] : (exp.mustFail ?? [scenario.rule]);
+      if (exp.valid) doc.expectNotErrors = [scenario.rule];
     }
     docs.push(doc);
   }
