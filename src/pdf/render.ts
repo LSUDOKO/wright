@@ -72,6 +72,10 @@ export async function renderPdf(doc: InvoiceDoc): Promise<Uint8Array> {
       onNewPage();
     }
   };
+  /** Starts a new page now when the next `h` points would not fit, so a row never splits. */
+  const keep = (h: number) => {
+    if (y - h < M + 40) newline(y);
+  };
   /** Wrapped text, one newline per line; returns nothing, moves y. */
   const para = (s: string, x: number, width: number, size = 10, f = regular, color = ink, lh = 13) =>
     wrap(f, s, size, width).forEach((line, i) => {
@@ -86,11 +90,12 @@ export async function renderPdf(doc: InvoiceDoc): Promise<Uint8Array> {
   newline(28);
 
   const partyWidth = A4[0] / 2 - M - 10;
+  // ponytail: party blocks never break the page (both share page one); details long enough to fill a
+  // page would run off it. Add a page-aware two-column layout if that ever happens for real.
   const partyBlock = (label: string, p: Party, x: number, startY: number) => {
-    page = pdf.getPages()[0];
     y = startY;
     text(label, x, 8, bold, grey);
-    newline(13);
+    y -= 13;
     for (const [i, line] of [
       p.name,
       p.street,
@@ -101,8 +106,10 @@ export async function renderPdf(doc: InvoiceDoc): Promise<Uint8Array> {
     ]
       .filter(Boolean)
       .entries()) {
-      para(line, x, partyWidth, 10, i === 0 ? bold : regular);
-      newline(13);
+      for (const part of wrap(i === 0 ? bold : regular, line, 10, partyWidth)) {
+        text(part, x, 10, i === 0 ? bold : regular);
+        y -= 13;
+      }
     }
     return y;
   };
@@ -131,6 +138,7 @@ export async function renderPdf(doc: InvoiceDoc): Promise<Uint8Array> {
   header();
   onNewPage = header; // continuation pages repeat the column labels
   doc.lines.forEach((l, i) => {
+    keep(wrap(regular, l.name, 10, 200).length * 12 + 4); // name and amounts stay together
     right(`${format(parseDec(l.quantity))} ${l.unitCode}`, cols.qty);
     right(format(parseDec(l.price)), cols.price);
     right(l.category === "S" ? `${format(parseDec(l.rate))} %` : l.category, cols.vat);

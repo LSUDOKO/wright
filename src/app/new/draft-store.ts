@@ -4,13 +4,17 @@ import type { InvoiceDoc } from "@/ubl/model";
 
 const KEY = "invoicewright:draft:v1";
 const listeners = new Set<() => void>();
-// Set once this tab has saved: the editor keeps working when storage is blocked or full.
+// Set once this tab has saved. When storage is blocked or full the draft stays here (this tab only,
+// gone on reload) so the editor keeps working; `unsaved` marks edits storage does not hold.
 let memory: string | null | undefined;
+let unsaved = false;
 
 export function subscribe(cb: () => void) {
   listeners.add(cb);
   const onStorage = (e: StorageEvent) => {
-    if (e.key !== KEY) return;
+    // e.key is null when another tab cleared all of storage.
+    if (e.key !== KEY && e.key !== null) return;
+    if (unsaved) return; // never replace edits that only exist in this tab
     memory = undefined; // another tab saved: read storage again
     cb();
   };
@@ -74,7 +78,9 @@ export function saveDraft(doc: InvoiceDoc | null) {
   try {
     if (memory) localStorage.setItem(KEY, memory);
     else localStorage.removeItem(KEY);
+    unsaved = false;
   } catch {
+    unsaved = true;
     // Storage blocked or full: keep editing in memory; the draft is lost on reload.
   }
   listeners.forEach((l) => l());
