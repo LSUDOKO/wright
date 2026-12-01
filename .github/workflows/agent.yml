@@ -30,6 +30,8 @@ jobs:
     timeout-minutes: 60
     env:
       HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+      # For the bookkeeping steps. claude-code-action replaces GH_TOKEN and the checkout git
+      # credentials with its own App token for Claude (src/entrypoints/run.ts, git-config.ts).
       GH_TOKEN: ${{ github.token }}
       ISSUE: ${{ github.event.issue.number }}
       MARKER: "<!-- wrightshop-agent-failed -->"
@@ -52,7 +54,7 @@ jobs:
 
       - name: Hand over to a human after too many failed attempts
         id: limit
-        if: env.HAS_KEY == 'true' && fromJSON(steps.attempts.outputs.failed) >= fromJSON(env.MAX_ATTEMPTS)
+        if: env.HAS_KEY == 'true' && fromJSON(steps.attempts.outputs.failed || '0') >= fromJSON(env.MAX_ATTEMPTS)
         run: |
           gh issue edit "$ISSUE" --remove-label ready-for-agent --add-label needs-human
           gh issue comment "$ISSUE" --body "The agent already failed $MAX_ATTEMPTS attempts on this issue, so it will not try again. A human needs to look at it (label \`needs-human\`). See the earlier failure comments for the run logs."
@@ -83,6 +85,8 @@ jobs:
       - name: Run the coding agent
         id: claude
         if: env.HAS_KEY == 'true' && steps.limit.outcome == 'skipped'
+        # Step timeout (not only the job's) so a hung run fails and counts as an attempt.
+        timeout-minutes: 50
         uses: anthropics/claude-code-action@v1
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
