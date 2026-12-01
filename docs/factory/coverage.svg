@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="128" viewBox="0 0 432 128" role="img" aria-labelledby="t" font-family="system-ui, sans-serif">
+  <title id="t">Business rule coverage: EN 16931 1/979, Peppol 0/165</title>
+  <rect width="432" height="128" fill="#ffffff"/>
+  <text x="16" y="32" font-size="14">EN 16931 (CEN): 1 of 979 rules covered (0.1%)</text>
+  <rect x="16" y="40" width="400" height="16" rx="3" fill="#e5e7eb"/>
+  <rect x="16" y="40" width="2.0" height="16" rx="3" fill="#0b5cad"/>
+  <text x="16" y="88" font-size="14">Peppol BIS 3.0: 0 of 165 rules covered (0.0%)</text>
+  <rect x="16" y="96" width="400" height="16" rx="3" fill="#e5e7eb"/>
+  <rect x="16" y="96" width="0.0" height="16" rx="3" fill="#0b5cad"/>
+</svg>
