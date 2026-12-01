@@ -49,6 +49,16 @@ jobs:
             exit 1
           fi
           LABELS=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/labels" --jq '[.[].name]')
-          if echo "$LABELS" | grep -q '"tax-approved"'; then echo "tax-approved label present."; exit 0; fi
-          echo "::error::This PR changes src/tax/** and needs a human to add the tax-approved label (see AGENTS.md)."
-          exit 1
+          if ! echo "$LABELS" | grep -q '"tax-approved"'; then
+            echo "::error::This PR changes src/tax/** and needs a human to add the tax-approved label (see AGENTS.md)."
+            exit 1
+          fi
+          # The label only counts when a repository admin added it (CODEOWNERS owner of src/tax).
+          ACTOR=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PR/events" \
+            --jq '.[] | select(.event == "labeled" and .label.name == "tax-approved") | .actor.login' | tail -n 1)
+          PERM=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$ACTOR/permission" --jq .permission)
+          if [ "$PERM" != "admin" ]; then
+            echo "::error::tax-approved was added by '$ACTOR' ($PERM). Only a repository admin can approve src/tax changes."
+            exit 1
+          fi
+          echo "tax-approved added by admin $ACTOR."

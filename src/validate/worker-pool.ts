@@ -10,7 +10,9 @@ import path from "node:path";
 import { Worker } from "node:worker_threads";
 
 export type RawFailure = { id: string; flag: string; location: string; text: string };
-export type WorkerResult = { ok: true; sets: RawFailure[][] } | { ok: false; error: string };
+/** root = [namespace-uri, local-name] of the parsed document element; sets is empty for a non-UBL root. */
+export type WorkerResult =
+  { ok: true; root: [string, string]; sets: RawFailure[][] } | { ok: false; error: string };
 
 export const TIMEOUT_MS = 30_000;
 export const MAX_QUEUE = 4;
@@ -27,11 +29,14 @@ const sets = workerData.files.map((f) => JSON.parse(fs.readFileSync(f, "utf8")))
 const XP = "//svrl:failed-assert ! map{'id': string(@id), 'flag': string(@flag), 'location': string(@location), 'text': normalize-space(svrl:text)}";
 parentPort.on("message", ({ id, xml }) => {
   try {
+    // Parsing happens here, off the request thread. Rules only run on a UBL root.
+    const root = SaxonJS.XPath.evaluate("parse-xml($xml)/*/(namespace-uri(), local-name())", null, { params: { xml }, resultForm: "array" });
+    if (!workerData.namespaces.includes(root[0])) return parentPort.postMessage({ id, result: { ok: true, root, sets: [] } });
     const out = sets.map((sef) => {
       const svrl = SaxonJS.transform({ stylesheetInternal: sef, sourceText: xml, destination: "document" }, "sync").principalResult;
       return SaxonJS.XPath.evaluate(XP, svrl, { namespaceContext: { svrl: "http://purl.oclc.org/dsdl/svrl" }, resultForm: "array" });
     });
-    parentPort.postMessage({ id, result: { ok: true, sets: out } });
+    parentPort.postMessage({ id, result: { ok: true, root, sets: out } });
   } catch (err) {
     parentPort.postMessage({ id, result: { ok: false, error: String((err && err.message) || err).split("\\n")[0] } });
   }
@@ -40,7 +45,7 @@ parentPort.on("message", ({ id, xml }) => {
 
 type Job = { id: number; xml: string; resolve: (r: WorkerResult) => void; reject: (e: Error) => void };
 
-export function createPool(files: string[]) {
+export function createPool(files: string[], namespaces: string[]) {
   let worker: Worker | null = null;
   let current: (Job & { timer: NodeJS.Timeout }) | null = null;
   const queue: Job[] = [];
@@ -51,7 +56,7 @@ export function createPool(files: string[]) {
   function spawn(): Worker {
     const w = new Worker(WORKER_SOURCE, {
       eval: true,
-      workerData: { files, saxon: path.join(process.cwd(), "node_modules", "saxon-js") },
+      workerData: { files, namespaces, saxon: path.join(process.cwd(), "node_modules", "saxon-js") },
     });
     w.on("message", ({ id, result }: { id: number; result: WorkerResult }) => {
       if (!current || current.id !== id) return;

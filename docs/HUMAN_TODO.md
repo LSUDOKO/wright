@@ -18,6 +18,18 @@ Items the agent cannot or must not do. Most important first.
    purpose. A fixture the KoSIT oracle cannot judge (no Peppol scenario) proves nothing about
    agreement, so it must fail. Dismiss it as `intentional` if you agree.
 
+6. **Qodo finding 04fac1b2 on PR #2** ("aggregate ci can pass while tax-guard fails"): a job
+   cannot `needs:` a job in another workflow. `tax-guard` is enforced as its own required status
+   check instead. It was taken out of branch protection only so PR #2 (which puts the
+   `pull_request_target` version on `main`) can merge, and is restored right after. Dismiss as
+   `intentional` if you agree.
+
+7. **Local Qodo review (op 3d26823e) findings kept on purpose:** 350899b7 (`<!DOCTYPE` inside
+   a comment is rejected: stripping comments first would let `<![CDATA[<!--]]><!DOCTYPE …>`
+   slip through, so the filter stays conservative) and 632aa3f9 (says `before`/`after` are
+   missing from the `synchronize` payload; GitHub documents both for `pull_request` and
+   `pull_request_target` synchronize events). Confirm or overrule.
+
 ## Review my defaults
 
 - [ADR 0001](factory/decisions/0001-two-layer-validation.md) — two validation layers, pinned to Peppol 3.0.21.

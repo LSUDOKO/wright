@@ -65,6 +65,25 @@ function collect(): Doc[] {
   for (const file of walk(path.join(ART, "peppol-examples"))) {
     docs.push({ id: `official:${path.basename(file)}`, file, expectErrors: [] });
   }
+  // Known failure in an official example: one cent off the total with VAT must fail BR-CO-15 in
+  // both layers. Generated at run time from the downloaded example; never committed.
+  const base = path.join(ART, "peppol-examples", "base-example.xml");
+  if (existsSync(base)) {
+    const src = readFileSync(base, "utf8");
+    const mutated = src.replace(
+      '<cbc:TaxInclusiveAmount currencyID="EUR">1656.25<',
+      '<cbc:TaxInclusiveAmount currencyID="EUR">1656.26<',
+    );
+    if (mutated === src) throw new Error("base-example.xml changed: update the BR-CO-15 mutation");
+    const file = path.join(ART, "oracle-mutations", "base-example-BR-CO-15.xml");
+    mkdirSync(path.dirname(file), { recursive: true });
+    writeFileSync(file, mutated);
+    docs.push({
+      id: "official:base-example.xml +1 cent TaxInclusiveAmount",
+      file,
+      expectErrors: ["BR-CO-15"],
+    });
+  }
   return docs;
 }
 
