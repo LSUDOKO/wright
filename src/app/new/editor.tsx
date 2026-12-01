@@ -122,7 +122,7 @@ export function Editor() {
                 onChange={(e) => update({ issueDate: e.target.value })}
               />
             </Field>
-            <Field label={doc.kind === "Invoice" ? "Due date" : "Payment due date"}>
+            <Field label={doc.kind === "Invoice" ? "Due date" : "Payment due date"} error={err("dueDate")}>
               <input
                 type="date"
                 className={input}
@@ -190,7 +190,7 @@ export function Editor() {
                     onChange={(e) => updateLine(i, { quantity: e.target.value })}
                   />
                 </Field>
-                <Field label="Unit">
+                <Field label="Unit" error={err(`lines.${i}.unitCode`)}>
                   <select
                     className={input}
                     value={l.unitCode}
