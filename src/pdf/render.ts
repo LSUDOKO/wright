@@ -22,6 +22,31 @@ function safe(font: PDFFont, s: string): string {
     .join("");
 }
 
+/** Splits text into lines no wider than `width`, breaking at spaces (or inside over-long words). */
+export function wrap(font: PDFFont, s: string, size: number, width: number): string[] {
+  const fits = (t: string) => font.widthOfTextAtSize(t, size) <= width;
+  const lines: string[] = [];
+  let cur = "";
+  for (const word of safe(font, s).split(/\s+/).filter(Boolean)) {
+    const next = cur ? `${cur} ${word}` : word;
+    if (fits(next)) {
+      cur = next;
+      continue;
+    }
+    if (cur) lines.push(cur);
+    cur = "";
+    for (const ch of word) {
+      if (fits(cur + ch)) cur += ch;
+      else {
+        lines.push(cur);
+        cur = ch;
+      }
+    }
+  }
+  if (cur || lines.length === 0) lines.push(cur);
+  return lines;
+}
+
 export async function renderPdf(doc: InvoiceDoc): Promise<Uint8Array> {
   const t = totals(doc.lines, doc.currency);
   const pdf = await PDFDocument.create();
@@ -38,13 +63,21 @@ export async function renderPdf(doc: InvoiceDoc): Promise<Uint8Array> {
     page.drawText(safe(f, s), { x, y, size, font: f, color });
   const right = (s: string, xRight: number, size = 10, f = regular) =>
     text(s, xRight - f.widthOfTextAtSize(safe(f, s), size), size, f);
+  let onNewPage = () => {};
   const newline = (h = 14) => {
     y -= h;
     if (y < M + 40) {
       page = pdf.addPage(A4);
       y = A4[1] - M;
+      onNewPage();
     }
   };
+  /** Wrapped text, one newline per line; returns nothing, moves y. */
+  const para = (s: string, x: number, width: number, size = 10, f = regular, color = ink, lh = 13) =>
+    wrap(f, s, size, width).forEach((line, i) => {
+      if (i > 0) newline(lh);
+      text(line, x, size, f, color);
+    });
 
   text(doc.kind === "Invoice" ? "Invoice" : "Credit note", M, 22, bold);
   right(doc.number, A4[0] - M, 12, bold);
@@ -52,7 +85,9 @@ export async function renderPdf(doc: InvoiceDoc): Promise<Uint8Array> {
   right(`Issued ${doc.issueDate}${doc.dueDate ? `   Due ${doc.dueDate}` : ""}`, A4[0] - M, 9);
   newline(28);
 
+  const partyWidth = A4[0] / 2 - M - 10;
   const partyBlock = (label: string, p: Party, x: number, startY: number) => {
+    page = pdf.getPages()[0];
     y = startY;
     text(label, x, 8, bold, grey);
     newline(13);
@@ -66,7 +101,7 @@ export async function renderPdf(doc: InvoiceDoc): Promise<Uint8Array> {
     ]
       .filter(Boolean)
       .entries()) {
-      text(line, x, 10, i === 0 ? bold : regular);
+      para(line, x, partyWidth, 10, i === 0 ? bold : regular);
       newline(13);
     }
     return y;
@@ -75,10 +110,10 @@ export async function renderPdf(doc: InvoiceDoc): Promise<Uint8Array> {
   const yA = partyBlock("FROM", doc.seller, M, top);
   const yB = partyBlock("BILL TO", doc.buyer, A4[0] / 2, top);
   y = Math.min(yA, yB) - 10;
-  text(`Buyer reference: ${doc.buyerReference}`, M, 9, regular, grey);
-  if (doc.precedingInvoice) {
+  para(`Buyer reference: ${doc.buyerReference}`, M, A4[0] - 2 * M, 9, regular, grey, 12);
+  if (doc.kind === "CreditNote" && doc.precedingInvoice) {
     newline(12);
-    text(`Credits invoice ${doc.precedingInvoice}`, M, 9, regular, grey);
+    para(`Credits invoice ${doc.precedingInvoice}`, M, A4[0] - 2 * M, 9, regular, grey, 12);
   }
   newline(26);
 
@@ -94,14 +129,17 @@ export async function renderPdf(doc: InvoiceDoc): Promise<Uint8Array> {
     newline(14);
   };
   header();
+  onNewPage = header; // continuation pages repeat the column labels
   doc.lines.forEach((l, i) => {
-    text(l.name.length > 52 ? `${l.name.slice(0, 51)}...` : l.name, cols.item);
     right(`${format(parseDec(l.quantity))} ${l.unitCode}`, cols.qty);
     right(format(parseDec(l.price)), cols.price);
     right(l.category === "S" ? `${format(parseDec(l.rate))} %` : l.category, cols.vat);
     right(format(t.lineNets[i]), cols.net);
+    // The item name wraps inside its column, so it never runs into the amounts.
+    para(l.name, cols.item, 200, 10, regular, ink, 12);
     newline(16);
   });
+  onNewPage = () => {};
   newline(6);
 
   const sumRow = (label: string, value: string, f = regular) => {
@@ -131,7 +169,7 @@ export async function renderPdf(doc: InvoiceDoc): Promise<Uint8Array> {
   ].filter(Boolean);
   if (notes.length) newline(10);
   for (const n of notes) {
-    text(n.length > 100 ? `${n.slice(0, 99)}...` : n, M, 9, regular, grey);
+    para(n, M, A4[0] - 2 * M, 9, regular, grey, 12);
     newline(13);
   }
 

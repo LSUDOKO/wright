@@ -1,12 +1,19 @@
 /** The draft lives in localStorage only (no server storage). useSyncExternalStore-compatible. */
+import { VAT_CATEGORIES } from "@/tax/categories";
 import type { InvoiceDoc } from "@/ubl/model";
 
 const KEY = "invoicewright:draft:v1";
 const listeners = new Set<() => void>();
+// Set once this tab has saved: the editor keeps working when storage is blocked or full.
+let memory: string | null | undefined;
 
 export function subscribe(cb: () => void) {
   listeners.add(cb);
-  const onStorage = (e: StorageEvent) => e.key === KEY && cb();
+  const onStorage = (e: StorageEvent) => {
+    if (e.key !== KEY) return;
+    memory = undefined; // another tab saved: read storage again
+    cb();
+  };
   window.addEventListener("storage", onStorage);
   return () => {
     listeners.delete(cb);
@@ -14,21 +21,61 @@ export function subscribe(cb: () => void) {
   };
 }
 
-export const getSnapshot = () => localStorage.getItem(KEY);
-export const getServerSnapshot = () => null;
-
-export function parseDraft(raw: string | null): InvoiceDoc | null {
-  if (!raw) return null;
+export function getSnapshot(): string | null {
+  if (memory !== undefined) return memory;
   try {
-    const d = JSON.parse(raw) as InvoiceDoc;
-    return d && Array.isArray(d.lines) && d.seller && d.buyer ? d : null;
+    return localStorage.getItem(KEY);
   } catch {
     return null;
   }
 }
+export const getServerSnapshot = () => null;
+
+const isStr = (v: unknown): v is string => typeof v === "string";
+const optStr = (v: unknown) => v === undefined || isStr(v);
+const PARTY = ["name", "street", "city", "postalZone", "country", "endpointId", "endpointScheme"];
+const LINE = ["name", "quantity", "unitCode", "price", "rate"];
+
+function isParty(v: unknown): boolean {
+  if (!v || typeof v !== "object") return false;
+  const p = v as Record<string, unknown>;
+  return PARTY.every((k) => isStr(p[k])) && optStr(p.vatId) && optStr(p.legalId);
+}
+
+function isLine(v: unknown): boolean {
+  if (!v || typeof v !== "object") return false;
+  const l = v as Record<string, unknown>;
+  return LINE.every((k) => isStr(l[k])) && isStr(l.category) && Object.hasOwn(VAT_CATEGORIES, l.category);
+}
+
+/** A stored draft, or null when it is missing or not a complete InvoiceDoc (then the example is used). */
+export function parseDraft(raw: string | null): InvoiceDoc | null {
+  if (!raw) return null;
+  let d: Record<string, unknown>;
+  try {
+    d = JSON.parse(raw);
+  } catch {
+    return null;
+  }
+  if (!d || typeof d !== "object") return null;
+  const ok =
+    (d.kind === "Invoice" || d.kind === "CreditNote") &&
+    ["number", "issueDate", "currency", "buyerReference"].every((k) => isStr(d[k])) &&
+    ["dueDate", "precedingInvoice", "note", "exemptionReason", "iban"].every((k) => optStr(d[k])) &&
+    isParty(d.seller) &&
+    isParty(d.buyer) &&
+    Array.isArray(d.lines) &&
+    d.lines.every(isLine);
+  return ok ? (d as InvoiceDoc) : null;
+}
 
 export function saveDraft(doc: InvoiceDoc | null) {
-  if (doc) localStorage.setItem(KEY, JSON.stringify(doc));
-  else localStorage.removeItem(KEY);
+  memory = doc ? JSON.stringify(doc) : null;
+  try {
+    if (memory) localStorage.setItem(KEY, memory);
+    else localStorage.removeItem(KEY);
+  } catch {
+    // Storage blocked or full: keep editing in memory; the draft is lost on reload.
+  }
   listeners.forEach((l) => l());
 }

@@ -37,22 +37,17 @@ function download(name: string, data: BlobPart, type: string) {
 export function Editor() {
   const raw = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const doc = useMemo(() => parseDraft(raw) ?? sampleInvoice(), [raw]);
-  const [check, setCheck] = useState<
-    | { kind: "idle" }
-    | { kind: "loading" }
-    | { kind: "done"; result: ValidationResult }
-    | { kind: "error"; message: string }
-  >({ kind: "idle" });
+  const [check, setCheck] = useState<CheckState>({ kind: "idle" });
 
   const problems = useMemo(() => docProblems(doc), [doc]);
+  const xml = useMemo(() => (problems.length ? null : buildUbl(doc)), [doc, problems]);
+  // A verdict belongs to the exact XML it checked: edits here or in another tab hide it.
+  const shown: CheckState = check.kind !== "idle" && check.xml === xml ? check : { kind: "idle" };
   const lineProblems = problems.some((p) => p.field.startsWith("lines.") || p.field === "currency");
   const t = useMemo(() => (lineProblems ? null : totals(doc.lines, doc.currency)), [doc, lineProblems]);
   const err = (field: string) => problems.find((p) => p.field === field)?.message;
 
-  const update = (patch: Partial<InvoiceDoc>) => {
-    saveDraft({ ...doc, ...patch });
-    setCheck({ kind: "idle" });
-  };
+  const update = (patch: Partial<InvoiceDoc>) => saveDraft({ ...doc, ...patch });
   const updateParty = (who: "seller" | "buyer", patch: Partial<Party>) =>
     update({ [who]: { ...doc[who], ...patch } });
   const updateLine = (i: number, patch: Partial<Line>) =>
@@ -66,19 +61,23 @@ export function Editor() {
   }
 
   async function runCheck() {
-    setCheck({ kind: "loading" });
+    if (!xml) return;
+    setCheck({ kind: "loading", xml });
+    let next: CheckState;
     try {
       const res = await fetch("/api/validate", {
         method: "POST",
         headers: { "content-type": "application/xml" },
-        body: buildUbl(doc),
+        body: xml,
       });
       const body = (await res.json().catch(() => null)) as ValidationResult | null;
       if (!body) throw new Error(`The server answered ${res.status}.`);
-      setCheck({ kind: "done", result: body });
+      next = { kind: "done", result: body, xml };
     } catch (e) {
-      setCheck({ kind: "error", message: e instanceof Error ? e.message : "Request failed." });
+      next = { kind: "error", message: e instanceof Error ? e.message : "Request failed.", xml };
     }
+    // Only the latest request may set the verdict.
+    setCheck((cur) => (cur.kind === "loading" && cur.xml === xml ? next : cur));
   }
 
   return (
@@ -90,7 +89,11 @@ export function Editor() {
               <select
                 className={input}
                 value={doc.kind}
-                onChange={(e) => update({ kind: e.target.value as InvoiceDoc["kind"] })}
+                onChange={(e) => {
+                  const kind = e.target.value as InvoiceDoc["kind"];
+                  // The credited-invoice field only shows on credit notes; never keep a hidden value.
+                  update(kind === "Invoice" ? { kind, precedingInvoice: undefined } : { kind });
+                }}
               >
                 <option value="Invoice">Invoice</option>
                 <option value="CreditNote">Credit note</option>
@@ -327,7 +330,7 @@ export function Editor() {
               type="button"
               className={primary}
               disabled={problems.length > 0}
-              onClick={() => download(`${fileBase}.xml`, buildUbl(doc), "application/xml")}
+              onClick={() => xml && download(`${fileBase}.xml`, xml, "application/xml")}
             >
               Download XML
             </button>
@@ -337,24 +340,21 @@ export function Editor() {
             <button
               type="button"
               className={secondary}
-              disabled={problems.length > 0 || check.kind === "loading"}
+              disabled={problems.length > 0 || shown.kind === "loading"}
               onClick={runCheck}
             >
-              {check.kind === "loading" ? "Checking…" : "Check with official rules"}
+              {shown.kind === "loading" ? "Checking…" : "Check with official rules"}
             </button>
           </div>
 
           <div aria-live="polite">
-            <CheckResult state={check} />
+            <CheckResult state={shown} />
           </div>
 
           <button
             type="button"
             className="justify-self-start text-sm text-stone-600 underline hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100"
-            onClick={() => {
-              saveDraft(null);
-              setCheck({ kind: "idle" });
-            }}
+            onClick={() => saveDraft(null)}
           >
             Start again from the example
           </button>
@@ -427,6 +427,7 @@ function PartyForm({
           {f("country", "Country", "ISO code")}
         </div>
         {f("vatId", "VAT number")}
+        {f("legalId", "Company registration number", "Optional. Written to the XML as the legal ID.")}
         <div className="grid grid-cols-[6rem_1fr] gap-3">
           {f("endpointScheme", "Scheme", "e.g. 0208")}
           {f("endpointId", "Peppol address")}
@@ -451,15 +452,13 @@ function ProblemList({ problems }: { problems: Problem[] }) {
   );
 }
 
-function CheckResult({
-  state,
-}: {
-  state:
-    | { kind: "idle" }
-    | { kind: "loading" }
-    | { kind: "done"; result: ValidationResult }
-    | { kind: "error"; message: string };
-}) {
+type CheckState =
+  | { kind: "idle" }
+  | { kind: "loading"; xml: string }
+  | { kind: "done"; result: ValidationResult; xml: string }
+  | { kind: "error"; message: string; xml: string };
+
+function CheckResult({ state }: { state: CheckState }) {
   if (state.kind === "idle" || state.kind === "loading") return null;
   const r = state.kind === "done" ? state.result : null;
   const ok = r?.ok && r.valid;

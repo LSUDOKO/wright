@@ -34,7 +34,7 @@ test("totals update as you type and the draft survives a reload", async ({ page 
 test("an exempt line without a reason blocks download and names the rule", async ({ page }) => {
   await page.goto("/new");
   await page.getByRole("combobox", { name: /^VAT/ }).first().selectOption("E");
-  await expect(page.getByText("Exemption reason (BR-E-10) is required.").first()).toBeVisible();
+  await expect(page.getByText("Exemption reason is required (BR-E-10).").first()).toBeVisible();
   await expect(page.getByRole("button", { name: "Download XML" })).toBeDisabled();
   await page.getByLabel("VAT exemption reason").fill("Exempt under a synthetic test article");
   await expect(page.getByRole("button", { name: "Download XML" })).toBeEnabled();
