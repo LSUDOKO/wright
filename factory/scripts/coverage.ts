@@ -38,10 +38,9 @@ export function extractRules(xslt: string, source: string): Extracted[] {
     if (!id || raw === undefined) throw new Error(`${source}: failed-assert without id or text`);
     if (flag !== "fatal" && flag !== "warning") throw new Error(`${source}: ${id} has flag ${flag}`);
     // The message starts with "[ID]-"; keep only the rule text.
-    // Strip markup until none is left (one pass can leave "<scr<x>ipt"), then decode entities.
-    let plain = raw;
-    for (let prev = ""; prev !== plain;) [prev, plain] = [plain, plain.replace(/<[^>]*>/g, "")];
-    const text = decode(plain)
+    // Drop markup, then any stray angle bracket (so no tag can survive), then decode entities:
+    // literal < and > in rule text arrive as &lt; and &gt;.
+    const text = decode(raw.replace(/<[^>]*>/g, "").replace(/[<>]/g, ""))
       .replace(/^\s*\[[^\]]+\]\s*-?\s*/, "")
       .replace(/\s+/g, " ")
       .trim();
