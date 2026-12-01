@@ -1,0 +1,50 @@
+{
+  "name": "invoicewright",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "pnpm artifacts && next dev",
+    "build": "pnpm artifacts && next build",
+    "start": "next start",
+    "lint": "eslint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "pnpm artifacts && vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "artifacts": "node --import tsx factory/scripts/fetch-artifacts.ts",
+    "oracle": "node --import tsx factory/scripts/oracle.ts",
+    "check": "pnpm lint && pnpm typecheck && pnpm test"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "saxon-js": "2.7.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.1",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "fast-check": "^4.11.0",
+    "fflate": "^0.8.3",
+    "prettier": "^3.10.1",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
+    "typescript": "^5",
+    "vitest": "^5.1.2",
+    "xslt3": "2.7.0"
+  },
+  "packageManager": "pnpm@11.11.0",
+  "engines": {
+    "node": ">=22"
+  }
+}

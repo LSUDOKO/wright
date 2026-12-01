@@ -1,0 +1,9 @@
+/artifacts/*
+!/artifacts/artifacts.lock.json
+/.cache
+/.next
+/node_modules
+/test-results
+/playwright-report
+/coverage
+/.qodo

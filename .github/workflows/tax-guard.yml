@@ -1,0 +1,64 @@
+name: tax-guard
+
+# pull_request_target runs the workflow definition from the BASE branch, so a PR cannot edit
+# this guard to pass it, and it gets a token that can remove the label even on fork PRs.
+# It never checks out or runs PR code: it only diffs commits.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+concurrency:
+  group: tax-guard-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  tax-guard:
+    name: tax-guard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Require the tax-approved label for changes under src/tax/**
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          PR: ${{ github.event.pull_request.number }}
+          ACTION: ${{ github.event.action }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.event.after }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Fetch the PR commits as data only (also works for forks). Nothing from them is executed.
+          git fetch --no-tags origin "+refs/pull/$PR/head:refs/remotes/pr/head"
+          # No "|| true": if the diff cannot be computed the job fails closed (bash -e).
+          changed=$(git diff --name-only "$BASE...$HEAD" -- 'src/tax/**')
+          if [ -z "$changed" ]; then echo "No src/tax changes."; exit 0; fi
+          echo "src/tax files changed:"; echo "$changed"
+          # An approval covers the commits a human reviewed: a later push that touches src/tax
+          # withdraws it. An unknown BEFORE (force push) also withdraws it: update with a merge.
+          if [ "$ACTION" = "synchronize" ] && [ -n "$(git diff --name-only "$BEFORE" "$AFTER" -- 'src/tax/**' 2>/dev/null || echo unknown)" ]; then
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/issues/$PR/labels/tax-approved" >/dev/null 2>&1 || true
+            echo "::error::New src/tax changes since approval. A human must review and add tax-approved again."
+            exit 1
+          fi
+          LABELS=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/labels" --jq '[.[].name]')
+          if ! echo "$LABELS" | grep -q '"tax-approved"'; then
+            echo "::error::This PR changes src/tax/** and needs a human to add the tax-approved label (see AGENTS.md)."
+            exit 1
+          fi
+          # The label only counts when a repository admin added it (CODEOWNERS owner of src/tax).
+          ACTOR=$(gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$PR/events" \
+            --jq '.[] | select(.event == "labeled" and .label.name == "tax-approved") | .actor.login' | tail -n 1)
+          PERM=$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$ACTOR/permission" --jq .permission)
+          if [ "$PERM" != "admin" ]; then
+            echo "::error::tax-approved was added by '$ACTOR' ($PERM). Only a repository admin can approve src/tax changes."
+            exit 1
+          fi
+          echo "tax-approved added by admin $ACTOR."

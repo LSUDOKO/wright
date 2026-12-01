@@ -1,0 +1,107 @@
+{
+  "$comment": "Pinned third-party validation artifacts. Downloaded by factory/scripts/fetch-artifacts.ts and verified by SHA-256. Never committed to git (see THIRD_PARTY_NOTICES.md).",
+  "peppolBisVersion": "3.0.21",
+  "artifacts": [
+    {
+      "name": "kosit-bis-config",
+      "description": "KoSIT validator configuration for Peppol BIS Billing 3.0.21: scenarios, UBL 2.1 XSDs, CEN-EN16931-UBL.xslt and PEPPOL-EN16931-UBL.xslt",
+      "url": "https://github.com/itplr-kosit/validator-configuration-bis/releases/download/release-3.0.21/validation-configuration-bis-3.0.21.zip",
+      "sha256": "399395de5f6240a76ccc5751e4ee9dd329e37f5f7cfe4ee5c93188294ce8cd68",
+      "unzipTo": "kosit-bis",
+      "license": "Apache-2.0 (packaging); bundled Peppol/CEN rules: see THIRD_PARTY_NOTICES.md"
+    },
+    {
+      "name": "en16931-ubl",
+      "description": "CEN/TC 434 EN 16931 UBL validation artifacts 1.3.17 (schematron, xslt, official examples)",
+      "url": "https://github.com/ConnectingEurope/eInvoicing-EN16931/releases/download/validation-1.3.17/en16931-ubl-1.3.17.zip",
+      "sha256": "bf02a0e3f6cbe692a4a28e70be7bdcaded5612b4169b543e13d6cb4f33c29e92",
+      "unzipTo": "en16931",
+      "license": "EUPL-1.2"
+    },
+    {
+      "name": "kosit-validator",
+      "description": "KoSIT validator 1.6.3 standalone jar (reference oracle, CI only)",
+      "url": "https://github.com/itplr-kosit/validator/releases/download/v1.6.3/validator-1.6.3-standalone.jar",
+      "sha256": "799e64befca97d4080e03608c80b85dd5a5ecc5f4ae4f35d1116ec2855b9a7c9",
+      "saveAs": "kosit-validator.jar",
+      "oracleOnly": true,
+      "license": "Apache-2.0"
+    },
+    {
+      "name": "peppol-example-allowance-example",
+      "description": "Official Peppol BIS 3.0.21 example (test input only)",
+      "url": "https://raw.githubusercontent.com/OpenPEPPOL/peppol-bis-invoice-3/3.0.21/rules/examples/Allowance-example.xml",
+      "sha256": "aa3df18eb8c634624637eb229891d989c5cfb7cd0d08894ff8e58c58f247ea5b",
+      "saveAs": "peppol-examples/Allowance-example.xml",
+      "oracleOnly": true,
+      "license": "OpenPeppol, no licence file in repository; downloaded for testing only, never redistributed"
+    },
+    {
+      "name": "peppol-example-vat-category-s",
+      "description": "Official Peppol BIS 3.0.21 example (test input only)",
+      "url": "https://raw.githubusercontent.com/OpenPEPPOL/peppol-bis-invoice-3/3.0.21/rules/examples/Vat-category-S.xml",
+      "sha256": "59f96ae9a77ed3eda4ac17f499994fbd1b050432edf3bb8c117d7f3bca8d5f95",
+      "saveAs": "peppol-examples/Vat-category-S.xml",
+      "oracleOnly": true,
+      "license": "OpenPeppol, no licence file in repository; downloaded for testing only, never redistributed"
+    },
+    {
+      "name": "peppol-example-base-creditnote-correction",
+      "description": "Official Peppol BIS 3.0.21 example (test input only)",
+      "url": "https://raw.githubusercontent.com/OpenPEPPOL/peppol-bis-invoice-3/3.0.21/rules/examples/base-creditnote-correction.xml",
+      "sha256": "08e0ad82e0dbe7e16d7533c01761843343a56954ea24881d0f7f1cce06f8879e",
+      "saveAs": "peppol-examples/base-creditnote-correction.xml",
+      "oracleOnly": true,
+      "license": "OpenPeppol, no licence file in repository; downloaded for testing only, never redistributed"
+    },
+    {
+      "name": "peppol-example-base-example",
+      "description": "Official Peppol BIS 3.0.21 example (test input only)",
+      "url": "https://raw.githubusercontent.com/OpenPEPPOL/peppol-bis-invoice-3/3.0.21/rules/examples/base-example.xml",
+      "sha256": "1b7cc3ff1834c8963f2c93f30f171b58002cbf0b2c52dc8765e7e83aebb9f7c9",
+      "saveAs": "peppol-examples/base-example.xml",
+      "oracleOnly": true,
+      "license": "OpenPeppol, no licence file in repository; downloaded for testing only, never redistributed"
+    },
+    {
+      "name": "peppol-example-base-negative-inv-correction",
+      "description": "Official Peppol BIS 3.0.21 example (test input only)",
+      "url": "https://raw.githubusercontent.com/OpenPEPPOL/peppol-bis-invoice-3/3.0.21/rules/examples/base-negative-inv-correction.xml",
+      "sha256": "000781ee8cb7794a140bb1308f7f7a2c9ded3623571b4297aef38423971ab5a4",
+      "saveAs": "peppol-examples/base-negative-inv-correction.xml",
+      "oracleOnly": true,
+      "license": "OpenPeppol, no licence file in repository; downloaded for testing only, never redistributed"
+    },
+    {
+      "name": "peppol-example-vat-category-e",
+      "description": "Official Peppol BIS 3.0.21 example (test input only)",
+      "url": "https://raw.githubusercontent.com/OpenPEPPOL/peppol-bis-invoice-3/3.0.21/rules/examples/vat-category-E.xml",
+      "sha256": "4f2f20de65a8c088bba6c43177c75b5066bf30f54b996bc1729a82097a6591db",
+      "saveAs": "peppol-examples/vat-category-E.xml",
+      "oracleOnly": true,
+      "license": "OpenPeppol, no licence file in repository; downloaded for testing only, never redistributed"
+    },
+    {
+      "name": "peppol-example-vat-category-o",
+      "description": "Official Peppol BIS 3.0.21 example (test input only)",
+      "url": "https://raw.githubusercontent.com/OpenPEPPOL/peppol-bis-invoice-3/3.0.21/rules/examples/vat-category-O.xml",
+      "sha256": "212c4eede960a775f8e79dca6cd6430e6f8c105560fbfdeaa03d5e6587eaa1ec",
+      "saveAs": "peppol-examples/vat-category-O.xml",
+      "oracleOnly": true,
+      "license": "OpenPeppol, no licence file in repository; downloaded for testing only, never redistributed"
+    },
+    {
+      "name": "peppol-example-vat-category-z",
+      "description": "Official Peppol BIS 3.0.21 example (test input only)",
+      "url": "https://raw.githubusercontent.com/OpenPEPPOL/peppol-bis-invoice-3/3.0.21/rules/examples/vat-category-Z.xml",
+      "sha256": "fed3f3f393591e1c628f2da4a3aa77e8c66e4ed8ed4368e18837782beab60daa",
+      "saveAs": "peppol-examples/vat-category-Z.xml",
+      "oracleOnly": true,
+      "license": "OpenPeppol, no licence file in repository; downloaded for testing only, never redistributed"
+    }
+  ],
+  "xslt": {
+    "cen": "kosit-bis/resources/peppol/billing-bis/3.0.21/CEN-EN16931-UBL.xslt",
+    "peppol": "kosit-bis/resources/peppol/billing-bis/3.0.21/PEPPOL-EN16931-UBL.xslt"
+  }
+}
