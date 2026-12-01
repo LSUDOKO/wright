@@ -31,3 +31,14 @@ export function multiCategoryInvoice(): InvoiceDoc {
     ],
   };
 }
+
+/** Credit note with a due date and no IBAN: fixtures/rules/BR-61/valid.xml (payment terms, no PaymentMeans). */
+export function creditNoteWithTerms(): InvoiceDoc {
+  return {
+    ...sampleInvoice(),
+    kind: "CreditNote",
+    number: "NW-2026-CN-0001",
+    precedingInvoice: "NW-2026-0001",
+    iban: "",
+  };
+}

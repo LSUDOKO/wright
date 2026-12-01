@@ -7,8 +7,10 @@ import type { InvoiceDoc } from "./model";
 export type Problem = { field: string; message: string };
 
 /** A real calendar date written as YYYY-MM-DD (UBL xs:date without a time zone). */
-function isIsoDate(s: string): boolean {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+function isIsoDate(raw: string): boolean {
+  const s = raw.trim();
+  // xs:date has no year 0000.
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s) || s.startsWith("0000")) return false;
   const d = new Date(`${s}T00:00:00Z`);
   return !Number.isNaN(d.getTime()) && d.toISOString().startsWith(s);
 }
@@ -30,6 +32,9 @@ export function docProblems(doc: InvoiceDoc): Problem[] {
   need("issueDate", doc.issueDate, "Issue date");
   if (doc.issueDate?.trim() && !isIsoDate(doc.issueDate))
     p.push({ field: "issueDate", message: "Issue date must be a real date (YYYY-MM-DD)." });
+  // BR-CO-25: a positive amount due needs a payment due date or payment terms; the editor always
+  // asks for the due date.
+  need("dueDate", doc.dueDate, "Due date (BR-CO-25)");
   if (doc.dueDate?.trim() && !isIsoDate(doc.dueDate))
     p.push({ field: "dueDate", message: "Due date must be a real date (YYYY-MM-DD)." });
   // PEPPOL-EN16931-R003
@@ -51,11 +56,17 @@ export function docProblems(doc: InvoiceDoc): Problem[] {
     // BR-09, BR-11
     need(`${who}.country`, party.country, "Country");
     // BR-CL-14: ISO 3166-1 alpha-2. Format only here; the official code list is checked by the validator.
-    if (party.country?.trim() && !/^[A-Z]{2}$/.test(party.country))
+    if (party.country?.trim() && !/^[A-Z]{2}$/.test(party.country.trim()))
       p.push({ field: `${who}.country`, message: "Country must be a two-letter code such as BE." });
     // PEPPOL-EN16931-R010, R020
     need(`${who}.endpointId`, party.endpointId, "Electronic address");
     need(`${who}.endpointScheme`, party.endpointScheme, "Electronic address scheme");
+    // BR-CL-25: EAS codes are four digits (e.g. 0208). Format only; the list is checked by the validator.
+    if (party.endpointScheme?.trim() && !/^\d{4}$/.test(party.endpointScheme.trim()))
+      p.push({
+        field: `${who}.endpointScheme`,
+        message: "Scheme must be a four-digit EAS code such as 0208.",
+      });
   }
   if (doc.lines.length === 0) p.push({ field: "lines", message: "Add at least one line." }); // BR-16
   doc.lines.forEach((l, i) => {

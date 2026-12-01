@@ -14,7 +14,7 @@ export const CURRENCIES = {
 export type CurrencyCode = keyof typeof CURRENCIES;
 
 export function exponent(currency: string): number {
-  const e = (CURRENCIES as Record<string, number>)[currency];
-  if (e === undefined) throw new Error(`Unsupported currency: ${currency}`);
-  return e;
+  // Own keys only: "constructor" or "toString" must not pass as a currency.
+  if (!Object.hasOwn(CURRENCIES, currency)) throw new Error(`Unsupported currency: ${currency}`);
+  return CURRENCIES[currency as CurrencyCode];
 }

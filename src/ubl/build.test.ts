@@ -122,3 +122,15 @@ describe("review fixes", () => {
     expect(r.ok && r.failures.filter((f) => f.severity === "error")).toEqual([]);
   });
 });
+
+describe("second review fixes", () => {
+  it("rejects inherited object keys as currencies, year 0000 and bad schemes; requires a due date", () => {
+    const doc = { ...sampleInvoice(), currency: "constructor", issueDate: "0000-01-01", dueDate: "" };
+    doc.seller = { ...doc.seller, endpointScheme: "not-a-scheme", country: " BE " };
+    const fields = docProblems(doc).map((p) => p.field);
+    expect(fields).toEqual(
+      expect.arrayContaining(["currency", "issueDate", "dueDate", "seller.endpointScheme"]),
+    );
+    expect(fields).not.toContain("seller.country");
+  });
+});

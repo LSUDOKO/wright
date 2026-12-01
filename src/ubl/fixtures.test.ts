@@ -2,8 +2,10 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { expect, it } from "vitest";
 import { buildUbl } from "./build";
-import { multiCategoryInvoice } from "./fixtures";
+import { creditNoteWithTerms, multiCategoryInvoice } from "./fixtures";
 
+const OLD_PAYMENT_MEANS =
+  "<cac:PaymentMeans><cbc:PaymentMeansCode>30</cbc:PaymentMeansCode><cbc:PaymentDueDate>2026-12-31</cbc:PaymentDueDate></cac:PaymentMeans>";
 const dir = path.join(process.cwd(), "fixtures/rules/BR-CO-14");
 
 // The committed fixture is exactly what the builder produces, so `pnpm oracle` checks builder output.
@@ -19,4 +21,12 @@ it("BR-CO-14 invalid fixture differs from the valid one only in the total VAT am
     valid.replace(total, (m, v: string) => m.replace(v, "X")),
   );
   expect(invalid.match(total)?.[1]).not.toBe(valid.match(total)?.[1]);
+});
+
+it("BR-61 fixtures: builder output, and the invalid one is the old credit-transfer-without-account output", () => {
+  const d = path.join(process.cwd(), "fixtures/rules/BR-61");
+  const valid = readFileSync(path.join(d, "valid.xml"), "utf8");
+  expect(valid).toBe(buildUbl(creditNoteWithTerms()));
+  const invalid = readFileSync(path.join(d, "invalid.xml"), "utf8");
+  expect(invalid).toBe(valid.replace(/<cac:PaymentTerms>.*?<\/cac:PaymentTerms>/, OLD_PAYMENT_MEANS));
 });
