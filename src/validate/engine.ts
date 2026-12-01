@@ -63,7 +63,10 @@ export function precheck(xml: string): { documentType: "Invoice" | "CreditNote" 
   if (/<!DOCTYPE|<!ENTITY/i.test(xml)) {
     return { error: "Documents with a DOCTYPE or ENTITY declaration are not accepted." };
   }
-  const root = /<(?:([A-Za-z_][\w.-]*):)?(Invoice|CreditNote)\b([^>]*)>/.exec(xml);
+  // The document element must be the first element: skip the BOM, XML declaration,
+  // processing instructions and comments, so a tag inside a comment cannot pose as the root.
+  const prolog = xml.replace(/^\uFEFF/, "").replace(/^(?:\s+|<\?[\s\S]*?\?>|<!--[\s\S]*?-->)*/, "");
+  const root = /^<(?:([A-Za-z_][\w.-]*):)?(Invoice|CreditNote)\b([^>]*)>/.exec(prolog);
   if (!root) return { error: "Not a UBL Invoice or CreditNote document." };
   const [, prefix, local, attrs] = root;
   const nsAttr = prefix ? `xmlns:${prefix}` : "xmlns";

@@ -2,6 +2,27 @@ import { MAX_XML_BYTES, validateUbl } from "@/validate/engine";
 
 export const runtime = "nodejs";
 
+const TOO_LARGE = () => Response.json({ ok: false, error: "File is larger than 2 MB." }, { status: 413 });
+
+/** Reads the body but stops as soon as it exceeds MAX_XML_BYTES, whatever Content-Length says. */
+async function readCapped(body: ReadableStream<Uint8Array> | null): Promise<string | null> {
+  if (!body) return "";
+  const reader = body.getReader();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > MAX_XML_BYTES) {
+      await reader.cancel();
+      return null;
+    }
+    chunks.push(value);
+  }
+  return Buffer.concat(chunks).toString("utf8");
+}
+
 /**
  * POST /api/validate
  * Body: the UBL XML document (Content-Type application/xml or text/xml), max 2 MB.
@@ -9,15 +30,14 @@ export const runtime = "nodejs";
  */
 export async function POST(request: Request): Promise<Response> {
   const length = Number(request.headers.get("content-length") ?? "0");
-  if (length > MAX_XML_BYTES) {
-    return Response.json({ ok: false, error: "File is larger than 2 MB." }, { status: 413 });
-  }
-  let xml: string;
+  if (length > MAX_XML_BYTES) return TOO_LARGE();
+  let xml: string | null;
   try {
-    xml = await request.text();
+    xml = await readCapped(request.body);
   } catch {
     return Response.json({ ok: false, error: "Could not read the request body." }, { status: 400 });
   }
+  if (xml === null) return TOO_LARGE();
   if (!xml.trim()) {
     return Response.json({ ok: false, error: "Empty request body." }, { status: 400 });
   }

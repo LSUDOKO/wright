@@ -31,3 +31,13 @@ test("security headers are set", async ({ request }) => {
   expect(res.headers()["content-security-policy"]).toContain("frame-ancestors 'none'");
   expect(res.headers()["x-content-type-options"]).toBe("nosniff");
 });
+
+test("POST /api/validate rejects a body over 2 MB even without a usable Content-Length", async ({
+  request,
+}) => {
+  const res = await request.post("/api/validate", {
+    data: Buffer.alloc(2 * 1024 * 1024 + 10, "a"),
+    headers: { "content-type": "application/xml" },
+  });
+  expect(res.status()).toBe(413);
+});

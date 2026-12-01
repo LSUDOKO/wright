@@ -12,6 +12,14 @@ describe("precheck", () => {
   it("accepts a UBL invoice", () => {
     expect(precheck(example)).toEqual({ documentType: "Invoice" });
   });
+  it("ignores a fake root inside a leading comment", () => {
+    const fake =
+      '<?xml version="1.0"?>\n<!-- <CreditNote xmlns="urn:oasis:names:specification:ubl:schema:xsd:CreditNote-2"> -->\n';
+    expect(precheck(fake + example.replace(/^<\?xml[^>]*\?>\s*/, ""))).toEqual({ documentType: "Invoice" });
+  });
+  it("rejects a document whose root element is not first", () => {
+    expect(precheck("<x/>" + example)).toHaveProperty("error");
+  });
   it("rejects DOCTYPE (XXE guard)", () => {
     const xxe = `<?xml version="1.0"?><!DOCTYPE x [<!ENTITY e SYSTEM "file:///etc/passwd">]>${example.replace(/^<\?xml[^>]*>/, "")}`;
     expect(precheck(xxe)).toEqual({ error: expect.stringContaining("DOCTYPE") });

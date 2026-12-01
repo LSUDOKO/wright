@@ -90,9 +90,14 @@ async function main() {
     }
     console.log(`ok ${a.name} sha256=${a.sha256}`);
   }
+  // Recompile when the XSLT paths or any app artifact hash change, or a SEF file is missing.
   const stamp = path.join(DIR, "sef", "STAMP");
-  const want = JSON.stringify(lock.xslt);
-  if (existsSync(stamp) && readFileSync(stamp, "utf8") === want) {
+  const want = JSON.stringify({
+    xslt: lock.xslt,
+    sha256: lock.artifacts.filter((a) => !a.oracleOnly).map((a) => a.sha256),
+  });
+  const sefs = ["cen-ubl.sef.json", "peppol-ubl.sef.json"].map((f) => path.join(DIR, "sef", f));
+  if (existsSync(stamp) && readFileSync(stamp, "utf8") === want && sefs.every((f) => existsSync(f))) {
     console.log("SEF files up to date");
     return;
   }
