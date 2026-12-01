@@ -33,7 +33,8 @@ jobs:
           AFTER: ${{ github.event.after }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          changed=$(git diff --name-only "$BASE...$HEAD" -- 'src/tax/**' || true)
+          # No "|| true": if the diff cannot be computed the job fails closed (bash -e).
+          changed=$(git diff --name-only "$BASE...$HEAD" -- 'src/tax/**')
           if [ -z "$changed" ]; then echo "No src/tax changes."; exit 0; fi
           echo "src/tax files changed:"; echo "$changed"
           # An approval covers the commits a human reviewed: a later push that touches src/tax

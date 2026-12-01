@@ -78,6 +78,7 @@ function oracleRun(docs: Doc[]) {
     copyFileSync(d.file, path.join(inDir, name));
     return name;
   });
+  let runError = "";
   try {
     execFileSync(
       "java",
@@ -94,8 +95,16 @@ function oracleRun(docs: Doc[]) {
       ],
       { stdio: "pipe" },
     );
-  } catch {
-    // KoSIT exits non-zero when any document is rejected; the reports are still written.
+  } catch (err) {
+    // KoSIT exits with N > 0 when N documents are rejected; the reports are still written.
+    // Anything else (java or jar missing, bad arguments, configuration error) leaves no reports.
+    const e = err as { stderr?: Buffer; message: string };
+    runError = `${e.message}\n${e.stderr?.toString() ?? ""}`;
+  }
+  const reports = names.map((n) => path.join(outDir, n.replace(/\.xml$/, "-report.xml")));
+  if (!reports.some((r) => existsSync(r))) {
+    console.error(`KoSIT validator produced no reports. ${runError}`);
+    process.exit(1);
   }
   return names.map((n) => {
     const report = path.join(outDir, n.replace(/\.xml$/, "-report.xml"));
@@ -139,6 +148,8 @@ function main() {
     const o = oracle[i];
     const oracleErrors = o.errors ? [...o.errors].sort() : null;
     // KoSIT only runs Schematron when the Peppol BIS scenario matches and the XSD check passes.
+    // Fixtures must therefore be Peppol BIS documents: one the oracle cannot judge is a problem,
+    // because it proves nothing about agreement (AGENTS.md rule 4).
     const comparable = o.scenario && o.xsdValid;
     const agree = comparable && JSON.stringify(appErrors) === JSON.stringify(oracleErrors);
     const notes: string[] = [];
