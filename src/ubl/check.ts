@@ -1,10 +1,25 @@
 /** Problems the editor shows before building, so the user fixes them instead of the validator. */
-import { isDec } from "@/money/decimal";
+import { add, compare, isDec, mul, parseDec } from "@/money/decimal";
 import { exponent } from "@/money/currency";
-import { rateProblem } from "@/tax/breakdown";
+import { lineNet, rateProblem } from "@/tax/breakdown";
 import type { InvoiceDoc } from "./model";
 
 export type Problem = { field: string; message: string };
+
+/** A real calendar date written as YYYY-MM-DD (UBL xs:date without a time zone). */
+function isIsoDate(s: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  const d = new Date(`${s}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().startsWith(s);
+}
+
+/** PEPPOL-EN16931-R120: the rounded line net must stay within 0.02 of quantity x price. */
+function withinR120(quantity: string, price: string, net: ReturnType<typeof lineNet>): boolean {
+  const exact = mul(parseDec(quantity), parseDec(price));
+  const diff = add(exact, mul(net, parseDec("-1")));
+  const abs = compare(diff, parseDec("0")) < 0 ? mul(diff, parseDec("-1")) : diff;
+  return compare(abs, parseDec("0.02")) <= 0;
+}
 
 export function docProblems(doc: InvoiceDoc): Problem[] {
   const p: Problem[] = [];
@@ -13,12 +28,18 @@ export function docProblems(doc: InvoiceDoc): Problem[] {
   };
   need("number", doc.number, "Invoice number");
   need("issueDate", doc.issueDate, "Issue date");
+  if (doc.issueDate?.trim() && !isIsoDate(doc.issueDate))
+    p.push({ field: "issueDate", message: "Issue date must be a real date (YYYY-MM-DD)." });
+  if (doc.dueDate?.trim() && !isIsoDate(doc.dueDate))
+    p.push({ field: "dueDate", message: "Due date must be a real date (YYYY-MM-DD)." });
   // PEPPOL-EN16931-R003
   need("buyerReference", doc.buyerReference, "Buyer reference");
   if (doc.kind === "CreditNote") need("precedingInvoice", doc.precedingInvoice, "Invoice being credited");
+  let currencyOk = true;
   try {
     exponent(doc.currency);
   } catch {
+    currencyOk = false;
     p.push({ field: "currency", message: `Unsupported currency ${doc.currency}.` });
   }
   for (const [who, party] of [
@@ -29,6 +50,9 @@ export function docProblems(doc: InvoiceDoc): Problem[] {
     need(`${who}.city`, party.city, "City");
     // BR-09, BR-11
     need(`${who}.country`, party.country, "Country");
+    // BR-CL-14: ISO 3166-1 alpha-2. Format only here; the official code list is checked by the validator.
+    if (party.country?.trim() && !/^[A-Z]{2}$/.test(party.country))
+      p.push({ field: `${who}.country`, message: "Country must be a two-letter code such as BE." });
     // PEPPOL-EN16931-R010, R020
     need(`${who}.endpointId`, party.endpointId, "Electronic address");
     need(`${who}.endpointScheme`, party.endpointScheme, "Electronic address scheme");
@@ -42,6 +66,19 @@ export function docProblems(doc: InvoiceDoc): Problem[] {
     // BR-27: the item net price shall not be negative.
     if (!isDec(l.price) || l.price.trim().startsWith("-"))
       p.push({ field: f("price"), message: "Price must be a number of zero or more." });
+    // BR-CL-23: UN/ECE Rec 20 unit code. Format only; the code list is checked by the validator.
+    if (!/^[A-Z0-9]{1,3}$/.test(l.unitCode ?? ""))
+      p.push({ field: f("unitCode"), message: "Unit must be a UN/ECE code such as C62 or HUR." });
+    if (
+      currencyOk &&
+      isDec(l.quantity) &&
+      isDec(l.price) &&
+      !withinR120(l.quantity, l.price, lineNet(l, doc.currency))
+    )
+      p.push({
+        field: f("price"),
+        message: `Quantity x price must come to a whole amount in ${doc.currency} (PEPPOL-EN16931-R120).`,
+      });
     if (!isDec(l.rate)) p.push({ field: f("rate"), message: "Rate must be a number." });
     else {
       const r = rateProblem(l);

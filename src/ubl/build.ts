@@ -63,6 +63,20 @@ function line(l: Line, i: number, net: string, doc: InvoiceDoc): string {
   return `<cac:${kind}Line><cbc:ID>${i + 1}</cbc:ID>${el(qtyTag, format(parseDec(l.quantity)), ` unitCode="${esc(l.unitCode)}"`)}${amt("cbc:LineExtensionAmount", net, doc.currency)}<cac:Item>${el("cbc:Name", l.name)}${taxCategory("ClassifiedTaxCategory", l.category, rate)}</cac:Item><cac:Price>${amt("cbc:PriceAmount", format(parseDec(l.price)), doc.currency)}</cac:Price></cac:${kind}Line>`;
 }
 
+/**
+ * BR-61: credit transfer (code 30) needs the payee account, so PaymentMeans is written only with
+ * an IBAN. A credit note has no document-level DueDate; without an IBAN its due date goes into
+ * payment terms (BT-20), which also satisfies BR-CO-25.
+ */
+function paymentBlocks(doc: InvoiceDoc, root: "Invoice" | "CreditNote"): string {
+  const iban = doc.iban?.replace(/\s+/g, "");
+  const due = root === "CreditNote" ? doc.dueDate?.trim() : undefined;
+  if (iban) {
+    return `<cac:PaymentMeans><cbc:PaymentMeansCode>30</cbc:PaymentMeansCode>${el("cbc:PaymentDueDate", due)}${el("cbc:PaymentID", doc.number)}<cac:PayeeFinancialAccount>${el("cbc:ID", iban)}</cac:PayeeFinancialAccount></cac:PaymentMeans>`;
+  }
+  return due ? `<cac:PaymentTerms>${el("cbc:Note", `Payment due ${due}`)}</cac:PaymentTerms>` : "";
+}
+
 export function buildUbl(doc: InvoiceDoc): string {
   const t = totals(doc.lines, doc.currency);
   const c = doc.currency;
@@ -92,11 +106,7 @@ export function buildUbl(doc: InvoiceDoc): string {
       : "") +
     `<cac:AccountingSupplierParty>${party(doc.seller, true)}</cac:AccountingSupplierParty>` +
     `<cac:AccountingCustomerParty>${party(doc.buyer, true)}</cac:AccountingCustomerParty>` +
-    (root === "CreditNote" && doc.dueDate?.trim()
-      ? `<cac:PaymentMeans><cbc:PaymentMeansCode>30</cbc:PaymentMeansCode>${el("cbc:PaymentDueDate", doc.dueDate)}${doc.iban?.trim() ? `<cac:PayeeFinancialAccount>${el("cbc:ID", doc.iban.replace(/\s+/g, ""))}</cac:PayeeFinancialAccount>` : ""}</cac:PaymentMeans>`
-      : doc.iban?.trim()
-        ? `<cac:PaymentMeans><cbc:PaymentMeansCode>30</cbc:PaymentMeansCode>${el("cbc:PaymentID", doc.number)}<cac:PayeeFinancialAccount>${el("cbc:ID", doc.iban.replace(/\s+/g, ""))}</cac:PayeeFinancialAccount></cac:PaymentMeans>`
-        : "") +
+    paymentBlocks(doc, root) +
     `<cac:TaxTotal>${amt("cbc:TaxAmount", format(t.taxTotal), c)}${subtotals}</cac:TaxTotal>` +
     `<cac:LegalMonetaryTotal>${amt("cbc:LineExtensionAmount", format(t.lineExtension), c)}${amt("cbc:TaxExclusiveAmount", format(t.taxExclusive), c)}${amt("cbc:TaxInclusiveAmount", format(t.taxInclusive), c)}${amt("cbc:PayableAmount", format(t.payable), c)}</cac:LegalMonetaryTotal>` +
     doc.lines.map((l, i) => line(l, i, format(t.lineNets[i]), doc)).join("") +

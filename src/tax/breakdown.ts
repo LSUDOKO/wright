@@ -28,6 +28,15 @@ export function lineNet(line: Line, currency: string): Dec {
   return round(mul(parseDec(line.quantity), parseDec(line.price)), exponent(currency));
 }
 
+/** Exact rate without trailing zeros: "21.00" and "21" share a key; 21.0000001 does not. */
+function rateKey({ units, scale }: Dec): string {
+  while (scale > 0 && units % 10n === 0n) {
+    units /= 10n;
+    scale--;
+  }
+  return `${units}e-${scale}`;
+}
+
 /**
  * BR-S-08, BR-Z-08, BR-E-08, BR-AE-08: one breakdown row per category and rate, whose taxable
  * amount is the sum of that group's line nets.
@@ -39,8 +48,8 @@ export function vatBreakdown(lines: Line[], currency: string): BreakdownRow[] {
   const groups = new Map<string, { category: VatCategory; rate: Dec; nets: Dec[] }>();
   for (const line of lines) {
     const rate = parseDec(line.category === "S" ? line.rate : "0");
-    // Same category and same rate, however the rate is written ("21" and "21.00").
-    const key = `${line.category}|${round(rate, 6).units}`;
+    // Same category and exactly the same rate, however it is written ("21" and "21.00").
+    const key = `${line.category}|${rateKey(rate)}`;
     const g = groups.get(key) ?? { category: line.category, rate, nets: [] };
     g.nets.push(lineNet(line, currency));
     groups.set(key, g);

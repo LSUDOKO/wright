@@ -2,7 +2,9 @@ import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { validateUbl } from "@/validate/engine";
 import type { VatCategory } from "@/tax/categories";
+import { vatBreakdown } from "@/tax/breakdown";
 import { buildUbl } from "./build";
+import { docProblems } from "./check";
 import type { InvoiceDoc, Line } from "./model";
 import { sampleInvoice } from "./sample";
 
@@ -82,5 +84,41 @@ describe("docProblems", () => {
     d.buyer.vatId = "";
     d.lines[1].price = "-1";
     expect(docProblems(d).map((x) => x.field)).toEqual(["lines.1.price", "buyer.vatId"]);
+  });
+});
+
+describe("review fixes", () => {
+  it("keeps rates that differ in the 7th decimal apart and merges 21 with 21.00", () => {
+    const doc = sampleInvoice();
+    doc.lines = [
+      { ...doc.lines[0], rate: "21" },
+      { ...doc.lines[0], rate: "21.00" },
+      { ...doc.lines[0], rate: "21.0000001" },
+      { ...doc.lines[0], rate: "21.0000002" },
+    ];
+    expect(vatBreakdown(doc.lines, doc.currency)).toHaveLength(3);
+  });
+
+  it("flags bad dates, codes and yen lines that R120 would reject", () => {
+    const doc = sampleInvoice();
+    doc.issueDate = "2026-02-30";
+    doc.seller.country = "Belgium";
+    doc.currency = "JPY";
+    doc.lines = [{ ...doc.lines[0], quantity: "1", price: "1.3375", unitCode: "" }];
+    const fields = docProblems(doc).map((p) => p.field);
+    expect(fields).toEqual(
+      expect.arrayContaining(["issueDate", "seller.country", "lines.0.unitCode", "lines.0.price"]),
+    );
+  });
+
+  it("a credit note with a due date but no IBAN passes every official rule", async () => {
+    const doc = {
+      ...sampleInvoice(),
+      kind: "CreditNote" as const,
+      precedingInvoice: "NW-2026-0001",
+      iban: "",
+    };
+    const r = await validateUbl(buildUbl(doc));
+    expect(r.ok && r.failures.filter((f) => f.severity === "error")).toEqual([]);
   });
 });
