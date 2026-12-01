@@ -58,6 +58,10 @@ describe("validateUbl (official CEN example)", () => {
     expect(r.valid).toBe(false);
     expect(r.failures.map((f) => f.id)).toContain("BR-CO-16");
   });
+  it("rejects a namespace that only appears inside an attribute value", () => {
+    const fake = `<Invoice note="xmlns='urn:oasis:names:specification:ubl:schema:xsd:Invoice-2'"/>`;
+    expect(validateUbl(fake)).toMatchObject({ ok: false });
+  });
   it("returns a parse error for malformed XML", () => {
     const r = validateUbl(example.replace("</Invoice>", ""));
     expect(r.ok).toBe(false);

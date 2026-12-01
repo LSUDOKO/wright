@@ -8,8 +8,8 @@ on:
 
 permissions:
   contents: read
-  pull-requests: read
-  issues: read
+  pull-requests: write
+  issues: write
 
 concurrency:
   group: tax-guard-${{ github.event.pull_request.number }}
@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   tax-guard:
-    name: tax-guard (src/tax needs human approval)
+    name: tax-guard
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -28,13 +28,22 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha }}
           HEAD: ${{ github.event.pull_request.head.sha }}
           PR: ${{ github.event.pull_request.number }}
+          ACTION: ${{ github.event.action }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.event.after }}
           GH_TOKEN: ${{ github.token }}
         run: |
-          # Read labels live (not from the event payload) so a re-run sees a newly added label.
-          LABELS=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/labels" --jq '[.[].name]')
-          changed=$(git diff --name-only "$BASE" "$HEAD" -- 'src/tax/**' || true)
+          changed=$(git diff --name-only "$BASE...$HEAD" -- 'src/tax/**' || true)
           if [ -z "$changed" ]; then echo "No src/tax changes."; exit 0; fi
           echo "src/tax files changed:"; echo "$changed"
+          # An approval covers the commits a human reviewed: a later push that touches src/tax
+          # withdraws it. Fails closed if the label cannot be removed (e.g. fork PR token).
+          if [ "$ACTION" = "synchronize" ] && [ -n "$(git diff --name-only "$BEFORE" "$AFTER" -- 'src/tax/**' 2>/dev/null || echo unknown)" ]; then
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/issues/$PR/labels/tax-approved" >/dev/null 2>&1 || true
+            echo "::error::New src/tax changes since approval. A human must review and add tax-approved again."
+            exit 1
+          fi
+          LABELS=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/labels" --jq '[.[].name]')
           if echo "$LABELS" | grep -q '"tax-approved"'; then echo "tax-approved label present."; exit 0; fi
           echo "::error::This PR changes src/tax/** and needs a human to add the tax-approved label (see AGENTS.md)."
           exit 1

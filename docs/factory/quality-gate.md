@@ -9,8 +9,8 @@ A ticket is done, and its PR may be merged, only when **all** of these hold on t
 | 3   | The official validator agrees                         | CI job `oracle`: SaxonJS (layer 1) and KoSIT (layer 2) report the same rule IDs on every fixture and official example, and every `scenario.json` expectation holds                                            |
 | 4   | Qodo review clean                                     | Local `qodo review` before the PR, then the Qodo PR review on the head commit, read via `qodo-review-resolver`: **no valid High/Medium findings left**. Low findings are listed in the PR for the maintainer. |
 | 5   | Acceptance criteria verified by running the behaviour | PR "Evidence" section, including one edge or failure case                                                                                                                                                     |
-| 6   | Human approval for `src/tax/**`                       | CI job `tax-guard`: label `tax-approved`, added by a human only                                                                                                                                               |
-| 7   | CI green                                              | Required status check `ci` on `main`                                                                                                                                                                          |
+| 6   | Human approval for `src/tax/**`                       | Required check `tax-guard`: label `tax-approved`, added by a human only. A later push that touches `src/tax/**` removes the label and fails the check until a human approves again.                           |
+| 7   | CI green                                              | Required status checks `ci` and `tax-guard` on `main`                                                                                                                                                         |
 
 ## Finding triage
 

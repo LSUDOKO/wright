@@ -123,6 +123,11 @@ function oracleRun(docs: Doc[]) {
 
 function main() {
   const docs = collect();
+  // Never pass vacuously: the official examples must be present (pnpm artifacts --oracle).
+  if (!docs.some((d) => d.id.startsWith("official:"))) {
+    console.error("No official Peppol examples found. Run `pnpm artifacts --oracle` first.");
+    process.exit(1);
+  }
   const oracle = oracleRun(docs);
   const rows: object[] = [];
   let problems = 0;

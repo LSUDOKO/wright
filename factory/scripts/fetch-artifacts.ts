@@ -11,7 +11,7 @@
  */
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { unzipSync } from "fflate";
 
@@ -56,6 +56,8 @@ async function download(a: Artifact): Promise<Uint8Array> {
 
 function extract(zip: Uint8Array, dest: string) {
   const files = unzipSync(zip);
+  // Start clean so files dropped from a newer bundle cannot linger.
+  rmSync(dest, { recursive: true, force: true });
   for (const [name, data] of Object.entries(files)) {
     if (name.endsWith("/")) continue;
     const target = path.resolve(dest, name);
@@ -94,6 +96,8 @@ async function main() {
   const stamp = path.join(DIR, "sef", "STAMP");
   const want = JSON.stringify({
     xslt: lock.xslt,
+    compiler: JSON.parse(readFileSync(path.join(ROOT, "node_modules", "xslt3", "package.json"), "utf8"))
+      .version,
     sha256: lock.artifacts.filter((a) => !a.oracleOnly).map((a) => a.sha256),
   });
   const sefs = ["cen-ubl.sef.json", "peppol-ubl.sef.json"].map((f) => path.join(DIR, "sef", f));

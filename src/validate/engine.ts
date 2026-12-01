@@ -83,6 +83,21 @@ export function validateUbl(xml: string): ValidationResult {
   const pre = precheck(xml);
   if ("error" in pre) return { ok: false, error: pre.error };
 
+  // Authoritative root check on the parsed document: precheck is only a cheap text filter.
+  let root: string[];
+  try {
+    root = SaxonJS.XPath.evaluate("parse-xml($xml)/*/(namespace-uri(), local-name())", null, {
+      params: { xml },
+      resultForm: "array",
+    }) as string[];
+  } catch (err) {
+    const msg = err instanceof Error ? err.message : String(err);
+    return { ok: false, error: `The XML could not be parsed: ${msg.split("\n")[0]}` };
+  }
+  if (UBL_NS[root[0]] !== root[1] || root[1] !== pre.documentType) {
+    return { ok: false, error: "The root element is not a UBL 2.1 Invoice or CreditNote." };
+  }
+
   const started = Date.now();
   const failures: RuleFailure[] = [];
   const ruleSets = loadRuleSets();
