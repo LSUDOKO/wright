@@ -19,3 +19,8 @@ versions follow [SemVer](https://semver.org/).
 - `tax-guard` runs as `pull_request_target` from the base branch; a push touching `src/tax/**`
   after approval withdraws the `tax-approved` label.
 - AGENTS.md project rules, contribution docs, issue and PR templates.
+- Factory automation (see `docs/factory/README.md`): `pnpm coverage` writes `coverage.json` and
+  `docs/factory/coverage.svg` from the official rule IDs in the pinned XSLTs; `pnpm rules-to-issues`
+  turns uncovered rules into `rule` issues (dry run unless `--apply`, idempotent);
+  `.github/workflows/agent.yml` runs Claude Code on issues labelled `ready-for-agent`, with a limit
+  of 2 failed attempts before `needs-human`.
