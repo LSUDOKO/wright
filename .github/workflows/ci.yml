@@ -1,0 +1,119 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: lint, types, tests, build, e2e
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/cache@v4
+        with:
+          path: artifacts/.download
+          key: artifacts-${{ hashFiles('artifacts/artifacts.lock.json') }}
+      - name: Fetch pinned validation artifacts (SHA-256 verified)
+        run: pnpm artifacts
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm format:check
+      - name: Unit + property tests
+        run: pnpm vitest run --coverage
+      - run: pnpm build
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      - name: E2E tests
+        run: pnpm test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: playwright-report
+          retention-days: 7
+
+  oracle:
+    name: validator oracle (KoSIT) agreement
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/cache@v4
+        with:
+          path: artifacts/.download
+          key: artifacts-oracle-${{ hashFiles('artifacts/artifacts.lock.json') }}
+      - run: pnpm artifacts --oracle
+      - name: Compare in-app validation with the KoSIT reference validator
+        run: pnpm oracle --json oracle-report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: oracle-report
+          path: oracle-report.json
+          retention-days: 30
+
+  tax-guard:
+    name: tax-guard (src/tax needs human approval)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Require the tax-approved label for changes under src/tax/**
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          PR: ${{ github.event.pull_request.number }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Read labels live (not from the event payload) so a re-run sees a newly added label.
+          LABELS=$(gh api "repos/$GITHUB_REPOSITORY/issues/$PR/labels" --jq '[.[].name]')
+          changed=$(git diff --name-only "$BASE" "$HEAD" -- 'src/tax/**' || true)
+          if [ -z "$changed" ]; then echo "No src/tax changes."; exit 0; fi
+          echo "src/tax files changed:"; echo "$changed"
+          if echo "$LABELS" | grep -q '"tax-approved"'; then echo "tax-approved label present."; exit 0; fi
+          echo "::error::This PR changes src/tax/** and needs a human to add the tax-approved label (see AGENTS.md)."
+          exit 1
+
+  ci:
+    name: ci
+    if: always()
+    needs: [checks, oracle, tax-guard]
+    runs-on: ubuntu-latest
+    steps:
+      - name: All required jobs passed
+        env:
+          RESULTS: ${{ toJSON(needs.*.result) }}
+        run: |
+          echo "$RESULTS"
+          if echo "$RESULTS" | grep -qE '"(failure|cancelled)"'; then exit 1; fi

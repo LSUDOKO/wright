@@ -1,0 +1,170 @@
+/**
+ * Validator agreement check (layer 1 vs layer 2).
+ *
+ * Layer 1: the in-app SaxonJS engine (src/validate/engine.ts).
+ * Layer 2: the official KoSIT validator (Java) with the KoSIT Peppol BIS 3.0.21 configuration,
+ *          i.e. XML Schema + the same CEN and Peppol Schematron XSLTs.
+ *
+ * For every document it compares the set of error-level business rule IDs. Any disagreement, or
+ * any fixture whose expectation (scenario.json) is not met by the oracle, fails the run.
+ *
+ * Usage: pnpm oracle [--json out.json]   (needs Java 17+ and `pnpm artifacts --oracle`)
+ */
+import { execFileSync } from "node:child_process";
+import {
+  copyFileSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import SaxonJS from "saxon-js";
+import { validateUbl } from "../../src/validate/engine";
+
+const ROOT = path.resolve(__dirname, "../..");
+const ART = path.join(ROOT, "artifacts");
+const REP_NS = "http://www.xoev.de/de/validator/varl/1";
+
+type Doc = { id: string; file: string; expectErrors?: string[]; expectNotErrors?: string[] };
+
+function walk(dir: string, out: string[] = []): string[] {
+  if (!existsSync(dir)) return out;
+  for (const name of readdirSync(dir)) {
+    const p = path.join(dir, name);
+    if (statSync(p).isDirectory()) walk(p, out);
+    else if (name.endsWith(".xml")) out.push(p);
+  }
+  return out;
+}
+
+function collect(): Doc[] {
+  const docs: Doc[] = [];
+  for (const file of walk(path.join(ROOT, "fixtures"))) {
+    const scenarioPath = path.join(path.dirname(file), "scenario.json");
+    const doc: Doc = { id: path.relative(ROOT, file), file };
+    if (existsSync(scenarioPath)) {
+      const scenario = JSON.parse(readFileSync(scenarioPath, "utf8")) as {
+        rule: string;
+        files?: Record<string, { valid: boolean; mustFail?: string[] }>;
+      };
+      const exp = scenario.files?.[path.basename(file)];
+      if (exp) {
+        doc.expectErrors = exp.valid ? [] : (exp.mustFail ?? [scenario.rule]);
+        if (exp.valid) doc.expectNotErrors = [scenario.rule];
+      }
+    }
+    docs.push(doc);
+  }
+  // Official Peppol BIS examples (downloaded by `pnpm artifacts --oracle`, never committed).
+  for (const file of walk(path.join(ART, "peppol-examples"))) {
+    docs.push({ id: `official:${path.basename(file)}`, file, expectErrors: [] });
+  }
+  return docs;
+}
+
+function oracleRun(docs: Doc[]) {
+  const tmp = mkdtempSync(path.join(os.tmpdir(), "iw-oracle-"));
+  const inDir = path.join(tmp, "in");
+  const outDir = path.join(tmp, "out");
+  mkdirSync(inDir);
+  mkdirSync(outDir);
+  const names = docs.map((d, i) => {
+    const name = `doc${String(i).padStart(4, "0")}.xml`;
+    copyFileSync(d.file, path.join(inDir, name));
+    return name;
+  });
+  try {
+    execFileSync(
+      "java",
+      [
+        "-jar",
+        path.join(ART, "kosit-validator.jar"),
+        "-s",
+        path.join(ART, "kosit-bis", "scenarios.xml"),
+        "-r",
+        path.join(ART, "kosit-bis"),
+        "-o",
+        outDir,
+        ...names.map((n) => path.join(inDir, n)),
+      ],
+      { stdio: "pipe" },
+    );
+  } catch {
+    // KoSIT exits non-zero when any document is rejected; the reports are still written.
+  }
+  return names.map((n) => {
+    const report = path.join(outDir, n.replace(/\.xml$/, "-report.xml"));
+    if (!existsSync(report)) return { errors: null as string[] | null, xsdValid: false, scenario: false };
+    const xml = readFileSync(report, "utf8");
+    const opts = { namespaceContext: { rep: REP_NS }, params: { report: xml } };
+    const errors = SaxonJS.XPath.evaluate(
+      "distinct-values(parse-xml($report)//rep:message[@level='error'][@code]/string(@code))",
+      null,
+      { ...opts, resultForm: "array" },
+    ) as string[];
+    const xsd = SaxonJS.XPath.evaluate(
+      "string((parse-xml($report)//rep:validationStepResult[@id='val-xsd']/@valid)[1])",
+      null,
+      opts,
+    ) as string;
+    const scenario = SaxonJS.XPath.evaluate(
+      "exists(parse-xml($report)//rep:scenarioMatched)",
+      null,
+      opts,
+    ) as boolean;
+    return { errors, xsdValid: xsd === "true", scenario };
+  });
+}
+
+function main() {
+  const docs = collect();
+  const oracle = oracleRun(docs);
+  const rows: object[] = [];
+  let problems = 0;
+  docs.forEach((d, i) => {
+    const app = validateUbl(readFileSync(d.file, "utf8"));
+    const appErrors = app.ok
+      ? [...new Set(app.failures.filter((f) => f.severity === "error").map((f) => f.id))].sort()
+      : null;
+    const o = oracle[i];
+    const oracleErrors = o.errors ? [...o.errors].sort() : null;
+    // KoSIT only runs Schematron when the Peppol BIS scenario matches and the XSD check passes.
+    const comparable = o.scenario && o.xsdValid;
+    const agree = comparable && JSON.stringify(appErrors) === JSON.stringify(oracleErrors);
+    const notes: string[] = [];
+    if (!o.scenario) notes.push("no Peppol BIS scenario matched (oracle skipped Schematron)");
+    else if (!o.xsdValid) notes.push("XSD INVALID");
+    else if (!agree) notes.push("LAYERS DISAGREE");
+    if (d.expectErrors) {
+      for (const id of d.expectErrors) if (!oracleErrors?.includes(id)) notes.push(`expected ${id} to fail`);
+      if (d.expectErrors.length === 0 && (oracleErrors?.length ?? 1) > 0) notes.push("expected valid");
+    }
+    for (const id of d.expectNotErrors ?? [])
+      if (oracleErrors?.includes(id)) notes.push(`${id} must not fail`);
+    if (notes.length) problems++;
+    rows.push({
+      doc: d.id,
+      agree,
+      scenario: o.scenario,
+      xsdValid: o.xsdValid,
+      app: appErrors,
+      oracle: oracleErrors,
+      notes,
+    });
+    const mark = notes.length ? "FAIL" : "ok  ";
+    console.log(
+      `${mark} ${d.id}  app=[${appErrors?.join(",") ?? "parse-error"}] oracle=[${oracleErrors?.join(",") ?? "no-report"}] xsd=${o.xsdValid ? "Y" : "N"} ${notes.join("; ")}`,
+    );
+  });
+  const jsonFlag = process.argv.indexOf("--json");
+  if (jsonFlag > 0) writeFileSync(process.argv[jsonFlag + 1], JSON.stringify(rows, null, 2));
+  console.log(`\n${docs.length} documents, ${problems} problem(s)`);
+  process.exit(problems ? 1 : 0);
+}
+
+main();

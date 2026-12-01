@@ -1,0 +1,4 @@
+# Default owner
+*            @LSUDOKO
+# Protected path: VAT math. Changes also need the tax-approved label (CI job tax-guard).
+/src/tax/    @LSUDOKO
