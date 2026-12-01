@@ -1,0 +1,86 @@
+import fc from "fast-check";
+import { describe, expect, it } from "vitest";
+import { validateUbl } from "@/validate/engine";
+import type { VatCategory } from "@/tax/categories";
+import { buildUbl } from "./build";
+import type { InvoiceDoc, Line } from "./model";
+import { sampleInvoice } from "./sample";
+
+async function errorsOf(doc: InvoiceDoc) {
+  const res = await validateUbl(buildUbl(doc));
+  if (!res.ok) throw new Error(res.error);
+  return res.failures.filter((f) => f.severity === "error").map((f) => `${f.id}: ${f.message}`);
+}
+
+describe("buildUbl", () => {
+  it("builds the sample invoice with the expected totals", () => {
+    const xml = buildUbl(sampleInvoice());
+    expect(xml).toContain('<cbc:TaxInclusiveAmount currencyID="EUR">1052.70</cbc:TaxInclusiveAmount>');
+    expect(xml).toContain('<cbc:TaxAmount currencyID="EUR">182.70</cbc:TaxAmount>');
+  });
+
+  it("escapes markup in free text", () => {
+    const doc = sampleInvoice();
+    doc.lines[0].name = 'Fish & <chips> "large"';
+    expect(buildUbl(doc)).toContain("Fish &amp; &lt;chips&gt; &quot;large&quot;");
+  });
+
+  it("the sample invoice and credit note pass every official rule", async () => {
+    expect(await errorsOf(sampleInvoice())).toEqual([]);
+    const cn: InvoiceDoc = {
+      ...sampleInvoice(),
+      kind: "CreditNote",
+      number: "NW-CN-0001",
+      precedingInvoice: "NW-2026-0001",
+    };
+    expect(await errorsOf(cn)).toEqual([]);
+  });
+
+  // Property: whatever lines the editor produces, the official validator accepts the result.
+  it("any generated invoice passes every official rule", { timeout: 300_000 }, async () => {
+    const category = fc.constantFrom<VatCategory>("S", "S", "Z", "E", "AE");
+    const decimal = (maxInt: number, maxScale: number) =>
+      fc.tuple(fc.integer({ min: 0, max: maxInt }), fc.integer({ min: 0, max: maxScale })).map(([n, s]) => {
+        const str = n.toString().padStart(s + 1, "0");
+        return s ? `${str.slice(0, -s)}.${str.slice(-s)}` : str;
+      });
+    const line: fc.Arbitrary<Line> = fc.record({
+      name: fc.constantFrom("Design work", "Hosting", "Consulting", "Licence"),
+      quantity: fc.tuple(fc.boolean(), decimal(5000, 3)).map(([neg, q]) => (neg && q !== "0" ? `-${q}` : q)),
+      unitCode: fc.constantFrom("C62", "HUR", "DAY"),
+      price: decimal(1_000_000, 4),
+      category,
+      rate: fc.constantFrom("21", "6", "12", "25", "7.7", "19", "5.5"),
+    });
+    await fc.assert(
+      fc.asyncProperty(
+        fc.array(line, { minLength: 1, maxLength: 6 }),
+        fc.constantFrom("Invoice", "CreditNote"),
+        async (lines, kind) => {
+          const doc: InvoiceDoc = {
+            ...sampleInvoice(),
+            kind: kind as InvoiceDoc["kind"],
+            lines,
+            exemptionReason: "Exempt under a synthetic test article",
+            precedingInvoice: kind === "CreditNote" ? "NW-2026-0001" : undefined,
+          };
+          expect(await errorsOf(doc)).toEqual([]);
+        },
+      ),
+      { numRuns: 60 },
+    );
+  });
+});
+
+describe("docProblems", () => {
+  it("is empty for the sample and names the rule when something is missing", async () => {
+    const { docProblems } = await import("./check");
+    expect(docProblems(sampleInvoice())).toEqual([]);
+    const d = sampleInvoice();
+    d.lines[0].category = "AE";
+    d.lines[0].rate = "0";
+    d.buyer.vatId = "";
+    d.lines[1].price = "-1";
+    expect(docProblems(d).map((x) => x.field)).toEqual(["lines.1.price", "buyer.vatId"]);
+  });
+});
