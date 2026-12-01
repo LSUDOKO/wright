@@ -18,6 +18,7 @@ describe("coverage", () => {
   it("fails loudly on an unreadable or empty XSLT", () => {
     expect(() => extractRules("<xsl:stylesheet/>", "t")).toThrow(/no <svrl:failed-assert>/);
     expect(() => extractRules(assert("BR-02", "info", "x"), "t")).toThrow(/flag info/);
+    expect(() => extractRules(assert("BR-03", "fatal", " "), "t")).toThrow(/BR-03 has an empty rule text/);
   });
 
   it("marks coverage, tags layers and sorts by id", () => {

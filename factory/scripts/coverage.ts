@@ -42,6 +42,7 @@ export function extractRules(xslt: string, source: string): Extracted[] {
       .replace(/^\s*\[[^\]]+\]\s*-?\s*/, "")
       .replace(/\s+/g, " ")
       .trim();
+    if (!text) throw new Error(`${source}: ${id} has an empty rule text`);
     const prev = seen.get(id);
     if (prev && prev.severity !== flag) throw new Error(`${source}: ${id} has two severities`);
     if (!prev) seen.set(id, { id, severity: flag, text });
