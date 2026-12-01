@@ -8,3 +8,4 @@ test-results/
 fixtures/**/*.xml
 docs/BUILD_PROMPT.md
 docs/OVERNIGHT_PROMPT.md
+.claude/

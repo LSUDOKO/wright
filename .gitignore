@@ -50,3 +50,6 @@ next-env.d.ts
 *.sef.json
 .vercel
 .qodo/
+
+# Claude Code local worktrees and settings
+.claude/
