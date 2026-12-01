@@ -7,14 +7,13 @@
  *
  * Server-only: reads the SEF files from disk.
  */
-import { readFileSync } from "node:fs";
 import path from "node:path";
 import SaxonJS from "saxon-js";
 import type { RuleFailure, ValidationResult } from "./types";
+import { BusyError, createPool, TimeoutError, TIMEOUT_MS } from "./worker-pool";
 
 export const MAX_XML_BYTES = 2 * 1024 * 1024;
 
-const SVRL_NS = "http://purl.oclc.org/dsdl/svrl";
 const UBL_NS: Record<string, "Invoice" | "CreditNote"> = {
   "urn:oasis:names:specification:ubl:schema:xsd:Invoice-2": "Invoice",
   "urn:oasis:names:specification:ubl:schema:xsd:CreditNote-2": "CreditNote",
@@ -33,20 +32,14 @@ export const SCOPE_NOTE =
   "Checks the official EN 16931 and Peppol BIS 3.0 business rules (Schematron). " +
   "XML Schema (XSD) structure is checked by the KoSIT reference validator in CI, not on this page.";
 
-let cache: { layer: RuleFailure["layer"]; label: string; sef: unknown }[] | null = null;
+let pool: ReturnType<typeof createPool> | null = null;
 
-function loadRuleSets() {
-  if (!cache) {
-    cache = RULE_SETS.map((r) => ({
-      layer: r.layer,
-      label: r.label,
-      // Shipped via outputFileTracingIncludes in next.config.ts, so tracing can skip this call.
-      sef: JSON.parse(
-        readFileSync(/*turbopackIgnore: true*/ path.join(process.cwd(), "artifacts", "sef", r.file), "utf8"),
-      ),
-    }));
-  }
-  return cache;
+function rulePool() {
+  // Shipped via outputFileTracingIncludes in next.config.ts.
+  pool ??= createPool(
+    RULE_SETS.map((r) => path.join(/*turbopackIgnore: true*/ process.cwd(), "artifacts", "sef", r.file)),
+  );
+  return pool;
 }
 
 /** Turns "/*:Invoice[namespace-uri()='…'][1]/*:TaxTotal[namespace-uri()='…'][1]" into "/Invoice/TaxTotal". */
@@ -77,9 +70,7 @@ export function precheck(xml: string): { documentType: "Invoice" | "CreditNote" 
   return { documentType: local as "Invoice" | "CreditNote" };
 }
 
-type RawFailure = { id: string; flag: string; location: string; text: string };
-
-export function validateUbl(xml: string): ValidationResult {
+export async function validateUbl(xml: string): Promise<ValidationResult> {
   const pre = precheck(xml);
   if ("error" in pre) return { ok: false, error: pre.error };
 
@@ -100,39 +91,39 @@ export function validateUbl(xml: string): ValidationResult {
 
   const started = Date.now();
   const failures: RuleFailure[] = [];
-  const ruleSets = loadRuleSets();
-  for (const rs of ruleSets) {
-    let svrl: unknown;
-    try {
-      svrl = SaxonJS.transform(
-        { stylesheetInternal: rs.sef, sourceText: xml, destination: "document" },
-        "sync",
-      ).principalResult;
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err);
-      return { ok: false, error: `The XML could not be parsed: ${msg.split("\n")[0]}` };
+  let res;
+  try {
+    res = await rulePool()(xml);
+  } catch (err) {
+    if (err instanceof BusyError)
+      return { ok: false, busy: true, error: "The validator is busy. Try again in a moment." };
+    if (err instanceof TimeoutError) {
+      return {
+        ok: false,
+        busy: true,
+        error: `Validation took longer than ${TIMEOUT_MS / 1000} s and was stopped.`,
+      };
     }
-    const raw = SaxonJS.XPath.evaluate(
-      "//svrl:failed-assert ! map{'id': string(@id), 'flag': string(@flag), 'location': string(@location), 'text': normalize-space(svrl:text)}",
-      svrl,
-      { namespaceContext: { svrl: SVRL_NS }, resultForm: "array" },
-    ) as RawFailure[];
+    throw err;
+  }
+  if (!res.ok) return { ok: false, error: `The XML could not be parsed: ${res.error}` };
+  res.sets.forEach((raw, i) => {
     for (const f of raw) {
       failures.push({
         id: f.id,
         severity: f.flag === "warning" ? "warning" : "error",
         message: f.text.replace(/^\[[^\]]+\]-?\s*/, ""),
         location: simplifyLocation(f.location),
-        layer: rs.layer,
+        layer: RULE_SETS[i].layer,
       });
     }
-  }
+  });
   return {
     ok: true,
     valid: !failures.some((f) => f.severity === "error"),
     documentType: pre.documentType,
     failures,
-    ruleSets: ruleSets.map((r) => r.label),
+    ruleSets: RULE_SETS.map((r) => r.label),
     scope: SCOPE_NOTE,
     durationMs: Date.now() - started,
   };

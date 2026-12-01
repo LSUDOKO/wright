@@ -31,4 +31,6 @@ export type ValidationResult =
       ok: false;
       /** Input was rejected before validation (too large, DOCTYPE, not well-formed, not UBL). */
       error: string;
+      /** true when the server was busy or timed out: retrying later can succeed. */
+      busy?: true;
     };

@@ -130,7 +130,7 @@ function oracleRun(docs: Doc[]) {
   });
 }
 
-function main() {
+async function main() {
   const docs = collect();
   // Never pass vacuously: the official examples must be present (pnpm artifacts --oracle).
   if (!docs.some((d) => d.id.startsWith("official:"))) {
@@ -140,8 +140,8 @@ function main() {
   const oracle = oracleRun(docs);
   const rows: object[] = [];
   let problems = 0;
-  docs.forEach((d, i) => {
-    const app = validateUbl(readFileSync(d.file, "utf8"));
+  for (const [i, d] of docs.entries()) {
+    const app = await validateUbl(readFileSync(d.file, "utf8"));
     const appErrors = app.ok
       ? [...new Set(app.failures.filter((f) => f.severity === "error").map((f) => f.id))].sort()
       : null;
@@ -176,11 +176,11 @@ function main() {
     console.log(
       `${mark} ${d.id}  app=[${appErrors?.join(",") ?? "parse-error"}] oracle=[${oracleErrors?.join(",") ?? "no-report"}] xsd=${o.xsdValid ? "Y" : "N"} ${notes.join("; ")}`,
     );
-  });
+  }
   const jsonFlag = process.argv.indexOf("--json");
   if (jsonFlag > 0) writeFileSync(process.argv[jsonFlag + 1], JSON.stringify(rows, null, 2));
   console.log(`\n${docs.length} documents, ${problems} problem(s)`);
   process.exit(problems ? 1 : 0);
 }
 
-main();
+void main();

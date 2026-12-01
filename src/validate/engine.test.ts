@@ -46,24 +46,33 @@ describe("simplifyLocation", () => {
 });
 
 describe("validateUbl (official CEN example)", () => {
-  it("passes every EN 16931 rule on the official example", () => {
-    const r = validateUbl(example);
+  it("passes every EN 16931 rule on the official example", async () => {
+    const r = await validateUbl(example);
     if (!r.ok) throw new Error(r.error);
     expect(r.failures.filter((f) => f.layer === "EN16931" && f.severity === "error")).toEqual([]);
   });
-  it("reports BR-CO-16 when the amount due is wrong", () => {
+  it("reports BR-CO-16 when the amount due is wrong", async () => {
     const broken = example.replace(/(<cbc:PayableAmount currencyID="EUR">)/, "$1" + "1");
-    const r = validateUbl(broken);
+    const r = await validateUbl(broken);
     if (!r.ok) throw new Error(r.error);
     expect(r.valid).toBe(false);
     expect(r.failures.map((f) => f.id)).toContain("BR-CO-16");
   });
-  it("rejects a namespace that only appears inside an attribute value", () => {
+  it("rejects a namespace that only appears inside an attribute value", async () => {
     const fake = `<Invoice note="xmlns='urn:oasis:names:specification:ubl:schema:xsd:Invoice-2'"/>`;
-    expect(validateUbl(fake)).toMatchObject({ ok: false });
+    expect(await validateUbl(fake)).toMatchObject({ ok: false });
   });
-  it("returns a parse error for malformed XML", () => {
-    const r = validateUbl(example.replace("</Invoice>", ""));
+  it("returns a parse error for malformed XML", async () => {
+    const r = await validateUbl(example.replace("</Invoice>", ""));
     expect(r.ok).toBe(false);
+  });
+});
+
+describe("worker pool", () => {
+  it("rejects work beyond the queue limit instead of piling it up", async () => {
+    const runs = Array.from({ length: 7 }, () => validateUbl(example));
+    const results = await Promise.all(runs);
+    expect(results.filter((r) => !r.ok && r.busy).length).toBeGreaterThan(0);
+    expect(results.filter((r) => r.ok).length).toBeGreaterThan(0);
   });
 });

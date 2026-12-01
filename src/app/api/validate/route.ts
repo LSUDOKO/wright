@@ -42,7 +42,9 @@ export async function POST(request: Request): Promise<Response> {
     return Response.json({ ok: false, error: "Empty request body." }, { status: 400 });
   }
   try {
-    const result = validateUbl(xml);
+    const result = await validateUbl(xml);
+    if (!result.ok && result.busy)
+      return Response.json(result, { status: 503, headers: { "Retry-After": "5" } });
     return Response.json(result, { status: result.ok ? 200 : 422 });
   } catch (err) {
     console.error("validation failed", err);

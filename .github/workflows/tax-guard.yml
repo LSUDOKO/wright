@@ -1,9 +1,10 @@
 name: tax-guard
 
-# Separate workflow so adding or removing the label re-runs only this check, with the
-# label set of the triggering event (works for fork PRs too: no write token needed).
+# pull_request_target runs the workflow definition from the BASE branch, so a PR cannot edit
+# this guard to pass it, and it gets a token that can remove the label even on fork PRs.
+# It never checks out or runs PR code: it only diffs commits.
 on:
-  pull_request:
+  pull_request_target:
     types: [opened, synchronize, reopened, labeled, unlabeled]
 
 permissions:
@@ -23,6 +24,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
       - name: Require the tax-approved label for changes under src/tax/**
         env:
           BASE: ${{ github.event.pull_request.base.sha }}
@@ -33,12 +35,14 @@ jobs:
           AFTER: ${{ github.event.after }}
           GH_TOKEN: ${{ github.token }}
         run: |
+          # Fetch the PR commits as data only (also works for forks). Nothing from them is executed.
+          git fetch --no-tags origin "+refs/pull/$PR/head:refs/remotes/pr/head"
           # No "|| true": if the diff cannot be computed the job fails closed (bash -e).
           changed=$(git diff --name-only "$BASE...$HEAD" -- 'src/tax/**')
           if [ -z "$changed" ]; then echo "No src/tax changes."; exit 0; fi
           echo "src/tax files changed:"; echo "$changed"
           # An approval covers the commits a human reviewed: a later push that touches src/tax
-          # withdraws it. Fails closed if the label cannot be removed (e.g. fork PR token).
+          # withdraws it. An unknown BEFORE (force push) also withdraws it: update with a merge.
           if [ "$ACTION" = "synchronize" ] && [ -n "$(git diff --name-only "$BEFORE" "$AFTER" -- 'src/tax/**' 2>/dev/null || echo unknown)" ]; then
             gh api -X DELETE "repos/$GITHUB_REPOSITORY/issues/$PR/labels/tax-approved" >/dev/null 2>&1 || true
             echo "::error::New src/tax changes since approval. A human must review and add tax-approved again."

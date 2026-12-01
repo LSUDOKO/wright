@@ -14,4 +14,8 @@ versions follow [SemVer](https://semver.org/).
 - Validation layer 2: KoSIT validator 1.6.3 as the CI oracle, with an agreement check (`pnpm oracle`).
 - Pinned, SHA-256-verified artifact download (`pnpm artifacts`).
 - CI: lint, types, format, unit tests, build, E2E, oracle, `tax-guard`.
+- Validation runs in a worker thread with a 30 s timeout and a small queue (503 / Retry-After
+  when busy), so a slow document never blocks other requests.
+- `tax-guard` runs as `pull_request_target` from the base branch; a push touching `src/tax/**`
+  after approval withdraws the `tax-approved` label.
 - AGENTS.md project rules, contribution docs, issue and PR templates.
