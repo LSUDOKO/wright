@@ -19,3 +19,9 @@ versions follow [SemVer](https://semver.org/).
 - `tax-guard` runs as `pull_request_target` from the base branch; a push touching `src/tax/**`
   after approval withdraws the `tax-approved` label.
 - AGENTS.md project rules, contribution docs, issue and PR templates.
+- Money as exact scaled-bigint decimals; the only rounding (half away from zero) in
+  `src/money/round.ts`.
+- VAT breakdown and document totals for categories S, Z, E and AE (BR-CO-10, BR-CO-13 to
+  BR-CO-17).
+- Peppol BIS 3.0 Invoice and CreditNote builder; a property test builds random documents and
+  requires both official rule sets to pass. Builder-generated BR-CO-14 fixture.
