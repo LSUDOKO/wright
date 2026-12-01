@@ -45,6 +45,8 @@ export function createPool(files: string[]) {
   let current: (Job & { timer: NodeJS.Timeout }) | null = null;
   const queue: Job[] = [];
   let nextId = 0;
+  // A stopped worker must be gone before its replacement starts, so at most one runs at a time.
+  let stopping: Promise<unknown> | null = null;
 
   function spawn(): Worker {
     const w = new Worker(WORKER_SOURCE, {
@@ -70,7 +72,12 @@ export function createPool(files: string[]) {
   function fail(err: Error) {
     const w = worker;
     worker = null;
-    void w?.terminate();
+    if (w) {
+      stopping = w.terminate().finally(() => {
+        stopping = null;
+        pump();
+      });
+    }
     if (current) {
       clearTimeout(current.timer);
       current.reject(err);
@@ -80,7 +87,7 @@ export function createPool(files: string[]) {
   }
 
   function pump() {
-    if (current || queue.length === 0) return;
+    if (current || stopping || queue.length === 0) return;
     const job = queue.shift()!;
     worker ??= spawn();
     current = { ...job, timer: setTimeout(() => fail(new TimeoutError("timeout")), TIMEOUT_MS) };

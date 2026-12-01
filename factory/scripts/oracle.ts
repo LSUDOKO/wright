@@ -156,6 +156,7 @@ async function main() {
     const notes: string[] = [];
     if (!o.scenario) notes.push("no Peppol BIS scenario matched (oracle skipped Schematron)");
     else if (!o.xsdValid) notes.push("XSD INVALID");
+    else if (!app.ok) notes.push(`APP ERROR: ${app.error}`);
     else if (!agree) notes.push("LAYERS DISAGREE");
     if (d.expectErrors) {
       for (const id of d.expectErrors) if (!oracleErrors?.includes(id)) notes.push(`expected ${id} to fail`);
@@ -175,7 +176,7 @@ async function main() {
     });
     const mark = notes.length ? "FAIL" : "ok  ";
     console.log(
-      `${mark} ${d.id}  app=[${appErrors?.join(",") ?? "parse-error"}] oracle=[${oracleErrors?.join(",") ?? "no-report"}] xsd=${o.xsdValid ? "Y" : "N"} ${notes.join("; ")}`,
+      `${mark} ${d.id}  app=[${appErrors?.join(",") ?? "error"}] oracle=[${oracleErrors?.join(",") ?? "no-report"}] xsd=${o.xsdValid ? "Y" : "N"} ${notes.join("; ")}`,
     );
   }
   const jsonFlag = process.argv.indexOf("--json");
