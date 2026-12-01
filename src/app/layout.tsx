@@ -12,9 +12,7 @@ export const metadata: Metadata = {
     "Create EN 16931 / Peppol BIS 3.0 e-invoices and check them against the official business rules.",
 };
 
-const nav = [
-  { href: "/validate", label: "Check an invoice" },
-];
+const nav = [{ href: "/validate", label: "Check an invoice" }];
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
