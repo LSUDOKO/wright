@@ -7,6 +7,20 @@ versions follow [SemVer](https://semver.org/).
 
 ### Added
 
+- `JUDGES.md`: every README claim mapped to the code and a command that checks it.
+- `pnpm qodo-stats` (`factory/scripts/qodo-stats.sh`): counts Qodo findings across PRs by status
+  and action level, so the README numbers can be reproduced.
+- Docs pages: `docs/ARCHITECTURE.md`, `docs/API.md`, `docs/TESTING.md`, `docs/DEPLOYMENT.md`,
+  `docs/INTEGRATIONS.md`, `docs/ROADMAP.md`, `docs/BUSINESS.md`.
+- README walkthrough GIFs and Qodo review screenshots under `docs/img/`.
+
+### Changed
+
+- README rewritten for the final submission: walkthrough, factory run, how Qodo is used, measured
+  numbers, where a human stepped in, and known limitations.
+
+### Added
+
 - BR-05 (Invoice currency code, BT-5): builder-generated fixture under `fixtures/rules/BR-05/`
   (invalid = no `cbc:DocumentCurrencyCode`, judged by both layers because UBL's XML Schema makes it
   optional), a property test that every generated invoice and credit note in every offered currency
