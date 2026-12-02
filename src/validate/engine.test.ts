@@ -24,6 +24,12 @@ describe("precheck", () => {
     const xxe = `<?xml version="1.0"?><!DOCTYPE x [<!ENTITY e SYSTEM "file:///etc/passwd">]>${example.replace(/^<\?xml[^>]*>/, "")}`;
     expect(precheck(xxe)).toEqual({ error: expect.stringContaining("DOCTYPE") });
   });
+  it("matches a dotted namespace prefix literally", () => {
+    const ns = "urn:oasis:names:specification:ubl:schema:xsd:Invoice-2";
+    expect(precheck(`<a.b:Invoice xmlns:a.b="${ns}"/>`)).toEqual({ documentType: "Invoice" });
+    // "a.b" must not match the attribute xmlns:aXb.
+    expect(precheck(`<a.b:Invoice xmlns:aXb="${ns}"/>`)).toHaveProperty("error");
+  });
   it("rejects a non-UBL root", () => {
     expect(precheck("<Invoice xmlns='urn:example'/>")).toEqual({
       error: expect.stringContaining("namespace"),

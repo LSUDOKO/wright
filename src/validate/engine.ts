@@ -66,7 +66,8 @@ export function precheck(xml: string): { documentType: "Invoice" | "CreditNote" 
   const root = /^<(?:([A-Za-z_][\w.-]*):)?(Invoice|CreditNote)\b([^>]*)>/.exec(prolog);
   if (!root) return { error: "Not a UBL Invoice or CreditNote document." };
   const [, prefix, local, attrs] = root;
-  const nsAttr = prefix ? `xmlns:${prefix}` : "xmlns";
+  // The prefix comes from the regex above ([A-Za-z_][\w.-]*); escape "." so it matches literally.
+  const nsAttr = prefix ? `xmlns:${prefix.replace(/\./g, "\\.")}` : "xmlns";
   const ns = new RegExp(`${nsAttr}\\s*=\\s*["']([^"']+)["']`).exec(attrs)?.[1];
   if (!ns || UBL_NS[ns] !== local) {
     return { error: `Root element ${local} is not in the UBL 2.1 ${local} namespace.` };
