@@ -71,7 +71,7 @@ export function ValidateForm() {
             rows={12}
             spellCheck={false}
             placeholder={'<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2">'}
-            className="w-full rounded-md border border-stone-300 bg-white p-3 font-mono text-xs leading-relaxed text-stone-900 placeholder:text-stone-500 focus:outline-2 focus:outline-emerald-700 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100 dark:placeholder:text-stone-400"
+            className="w-full rounded-md border border-stone-300 bg-white p-3 font-mono text-xs leading-relaxed text-stone-900 placeholder:text-stone-500 focus:outline-2 focus:outline-cobalt dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100 dark:placeholder:text-stone-400"
           />
           <p className="text-sm text-stone-600 dark:text-stone-400">
             Up to 2 MB. Invoices with several hundred lines can take up to 30 seconds.
@@ -81,11 +81,11 @@ export function ValidateForm() {
           <button
             type="submit"
             disabled={!xml.trim() || state.kind === "loading"}
-            className="rounded-md bg-emerald-800 px-4 py-2.5 text-sm font-medium text-white hover:bg-emerald-900 active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50"
+            className="btn-glass btn-sm"
           >
             {state.kind === "loading" ? "Checking…" : "Check invoice"}
           </button>
-          <label className="cursor-pointer rounded-md border border-stone-300 px-4 py-2.5 text-sm font-medium hover:bg-stone-100 dark:border-stone-700 dark:hover:bg-stone-900">
+          <label className="btn-glass btn-light btn-sm cursor-pointer focus-within:outline-3 focus-within:outline-mustard">
             Upload file
             <input
               type="file"

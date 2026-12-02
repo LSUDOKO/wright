@@ -7,14 +7,14 @@ export function AccountNav() {
   return (
     <>
       <Show when="signed-in">
-        <Link href="/account" className="hover:text-stone-900 dark:hover:text-stone-100">
+        <Link href="/account" className="rounded-full px-2 py-1 hover:bg-white/70 hover:text-cobalt-deep">
           Saved
         </Link>
         <UserButton />
       </Show>
       <Show when="signed-out">
         <SignInButton mode="modal">
-          <button type="button" className="hover:text-stone-900 dark:hover:text-stone-100">
+          <button type="button" className="btn-glass btn-sm">
             Sign in
           </button>
         </SignInButton>
