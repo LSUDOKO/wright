@@ -224,3 +224,35 @@ API endpoints: `POST /api/validate` (Next.js); `GET|POST /v1/invoices`, `GET|DEL
 | -------------------------------------------------------------- | ---------------------------------------------------------------- |
 | ![Clerk sign-in](docs/evidence/img/accounts-clerk-sign-in.jpg) | ![Saved invoices](docs/evidence/img/accounts-saved-invoices.jpg) |
 
+## Quick start
+
+Requires Node 22+ and pnpm (`corepack enable`). Java 17+ only for the oracle.
+
+```bash
+git clone https://github.com/LSUDOKO/wright.git invoicewright
+cd invoicewright
+pnpm install
+pnpm dev            # downloads the pinned validation artifacts on first run, then http://localhost:3000
+```
+
+Checks (the same ones CI runs):
+
+```bash
+pnpm lint && pnpm typecheck && pnpm format:check && pnpm test
+pnpm exec playwright install chromium     # once, for the E2E browser
+pnpm build && pnpm test:e2e
+pnpm artifacts --oracle && pnpm oracle    # agreement with the KoSIT validator (Java)
+(cd backend && go test ./...)             # Go API; DB tests need DATABASE_URL
+```
+
+Environment (all optional; without them the app stays anonymous and stateless):
+
+| Variable                                                            | Used by | Purpose                                      |
+| ------------------------------------------------------------------- | ------- | -------------------------------------------- |
+| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `NEXT_PUBLIC_API_URL`          | web     | Turn on sign-in and "Save to my account"     |
+| `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_AUTH_TOKEN` (source maps)         | web     | Error monitoring                             |
+| `DATABASE_URL`, `CLERK_SECRET_KEY`, `ALLOWED_ORIGINS`, `SENTRY_DSN` | API     | See [`backend/README.md`](backend/README.md) |
+
+A clean clone was set up by following only this guide; the transcript and the one fix it led to
+are in [docs/evidence/final.md](docs/evidence/final.md#step-2-fresh-setup-done-2026-12-02).
+
