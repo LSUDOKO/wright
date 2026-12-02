@@ -100,7 +100,7 @@ jobs:
           fetch-depth: 0
       - uses: pnpm/action-setup@v4
         if: steps.attempts.outcome == 'success' && steps.limit.outcome == 'skipped'
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v6
         if: steps.attempts.outcome == 'success' && steps.limit.outcome == 'skipped'
         with:
           node-version: 22
