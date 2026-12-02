@@ -269,3 +269,13 @@ are in [docs/evidence/final.md](docs/evidence/final.md#step-2-fresh-setup-done-2
 - **Not a Peppol access point.** It produces and checks documents; it does not send them.
 - **The Actions agent trigger is not connected** (see "Where a human stepped in").
 
+## Project docs
+
+- [JUDGES.md](JUDGES.md): every claim mapped to code and a command that proves it
+- [AGENTS.md](AGENTS.md): project rules for agents and humans
+- [docs/factory/quality-gate.md](docs/factory/quality-gate.md): definition of done, Qodo severity mapping
+- [docs/factory/README.md](docs/factory/README.md), [decisions/](docs/factory/decisions/): factory design and ADRs
+- [docs/evidence/](docs/evidence/README.md): evidence for every challenge day
+- [docs/brand.md](docs/brand.md): logo, colours, type
+- [SECURITY.md](SECURITY.md), [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
+
