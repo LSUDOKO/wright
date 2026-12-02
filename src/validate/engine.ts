@@ -51,6 +51,36 @@ export function simplifyLocation(xpath: string): string {
   return xpath.replace(/\*:([A-Za-z0-9_-]+)\[namespace-uri\(\)='[^']*'\]/g, "$1").replace(/\[1\]/g, "");
 }
 
+/**
+ * Value of attribute `name` in a start tag's attribute text, or undefined.
+ * One linear pass with indexOf: no regex, so a crafted multi-MB root tag cannot cause backtracking.
+ */
+export function attributeValue(attrs: string, name: string): string | undefined {
+  let i = 0;
+  const n = attrs.length;
+  const isSpace = (c: string) => c === " " || c === "\t" || c === "\n" || c === "\r";
+  while (i < n) {
+    while (i < n && isSpace(attrs[i])) i++;
+    const start = i;
+    while (i < n && attrs[i] !== "=" && !isSpace(attrs[i])) i++;
+    const attr = attrs.slice(start, i);
+    while (i < n && isSpace(attrs[i])) i++;
+    if (attrs[i] !== "=") {
+      if (i === start) i++; // stray character: step over it
+      continue;
+    }
+    i++;
+    while (i < n && isSpace(attrs[i])) i++;
+    const quote = attrs[i];
+    if (quote !== '"' && quote !== "'") return undefined;
+    const end = attrs.indexOf(quote, i + 1);
+    if (end < 0) return undefined;
+    if (attr === name) return attrs.slice(i + 1, end);
+    i = end + 1;
+  }
+  return undefined;
+}
+
 /** Cheap structural checks before the document reaches the XML parser. */
 export function precheck(xml: string): { documentType: "Invoice" | "CreditNote" } | { error: string } {
   if (Buffer.byteLength(xml, "utf8") > MAX_XML_BYTES) {
@@ -68,7 +98,7 @@ export function precheck(xml: string): { documentType: "Invoice" | "CreditNote" 
   const [, prefix, local, attrs] = root;
   // Compare attribute names as plain strings: no regex is built from document text.
   const nsAttr = prefix ? `xmlns:${prefix}` : "xmlns";
-  const ns = [...attrs.matchAll(/([^\s=]+)\s*=\s*(["'])(.*?)\2/g)].find((a) => a[1] === nsAttr)?.[3];
+  const ns = attributeValue(attrs, nsAttr);
   if (!ns || UBL_NS[ns] !== local) {
     return { error: `Root element ${local} is not in the UBL 2.1 ${local} namespace.` };
   }
