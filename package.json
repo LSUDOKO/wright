@@ -15,11 +15,14 @@
     "test:e2e": "playwright test",
     "artifacts": "node --import tsx factory/scripts/fetch-artifacts.ts",
     "oracle": "node --import tsx factory/scripts/oracle.ts",
+    "coverage": "node --import tsx factory/scripts/coverage.ts",
+    "rules-to-issues": "node --import tsx factory/scripts/rules-to-issues.ts",
     "check": "pnpm lint && pnpm typecheck && pnpm test"
   },
   "dependencies": {
     "next": "16.4.6",
-    "react": "19.3.0",
+    "pdf-lib": "^1.17.1",
+    "react": "19.3.1",
     "react-dom": "19.3.0",
     "saxon-js": "2.7.0",
     "zod": "^4.6.7"
@@ -32,6 +35,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "@vitest/coverage-v8": "^5.1.2",
+    "checkly": "10.5.0",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
     "fast-check": "^4.11.0",

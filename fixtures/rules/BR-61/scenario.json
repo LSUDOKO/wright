@@ -1,0 +1,10 @@
+{
+  "rule": "BR-61",
+  "ruleText": "If the Payment means type code (BT-81) means SEPA credit transfer, Local credit transfer or Non-SEPA international credit transfer, the Payment account identifier (BT-84) shall be present.",
+  "source": "CEN EN 16931 UBL validation artifacts, as bundled in the KoSIT Peppol BIS 3.0.21 configuration",
+  "note": "Synthetic data. valid.xml is buildUbl(creditNoteWithTerms()) (src/ubl/fixtures.ts), kept equal by src/ubl/fixtures.test.ts: a credit note with a due date and no IBAN, written as payment terms. invalid.xml is what the builder wrote before the fix: PaymentMeans code 30 with a due date but no payee account.",
+  "files": {
+    "valid.xml": { "valid": true },
+    "invalid.xml": { "valid": false, "mustFail": ["BR-61"] }
+  }
+}
