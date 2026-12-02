@@ -19,3 +19,15 @@ from real runs on 2026-12-02; links go to the real PRs, issues and CI runs.
 | Accessible (WCAG 2.1 A/AA, axe)                           | `e2e/a11y.spec.ts`                                                         | `pnpm build && pnpm test:e2e`                                                                                           |
 | Optional accounts: Go API scoped by user id               | `backend/api.go` (routes at lines 78–83)                                   | `(cd backend && go test ./...)`; CI job "Go API (vet, tests against Postgres)"                                          |
 
+## The factory
+
+| Claim                                                    | Code or record                                                                                        | How to check                                                                           |
+| -------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| The backlog comes from the official rules                | `factory/scripts/coverage.ts`, `factory/scripts/rules-to-issues.ts`                                   | `pnpm coverage` → `total: 9/1144 covered`; `pnpm rules-to-issues` (dry run by default) |
+| One fixture folder per rule                              | `fixtures/rules/<RULE-ID>/` with `valid.xml`, `invalid.xml`, `scenario.json`                          | `ls fixtures/rules` → BR-01..BR-06, BR-61, BR-CO-14, BR-CO-15                          |
+| The agent has a fixed prompt and tool allow-list         | `.github/workflows/agent.yml`                                                                         | Read the `prompt:` block and `allowedTools`                                            |
+| A fresh ticket went through the factory                  | [#36](https://github.com/LSUDOKO/wright/issues/36) → [#37](https://github.com/LSUDOKO/wright/pull/37) | Timings, turns and outputs in [docs/evidence/final.md](docs/evidence/final.md)         |
+| The agent stops at a real blocker instead of faking a PR | [#29 comment](https://github.com/LSUDOKO/wright/issues/29#issuecomment-7336517713)                    | No PR was opened for #29                                                               |
+| VAT code needs a human                                   | `.github/workflows/tax-guard.yml` (required check), Qodo approval guard                               | [Day 14 evidence](docs/evidence/day-14.md); a push to `src/tax/**` removes the label   |
+| Definition of done                                       | [docs/factory/quality-gate.md](docs/factory/quality-gate.md)                                          | Required checks on `main`: `ci`, `tax-guard`                                           |
+
