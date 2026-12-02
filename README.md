@@ -30,6 +30,7 @@ own opinion.
 - **Download** UBL 2.1 XML (Peppol BIS 3.0 CustomizationID) and a readable PDF.
 - **Check** any UBL invoice, pasted or uploaded, against the official CEN EN 16931 and Peppol BIS
   3.0.21 Schematron rules. Every failure shows its official rule ID and text.
+- **No accounts, no database.** Drafts stay in your browser; checked XML is not stored.
 - **Accessible:** axe WCAG 2.1 A/AA checks run in CI on every page and on a failing verdict
   (`e2e/a11y.spec.ts`). A one-off Lighthouse run on the local production build on 2026-12-02
   scored 98–100 in every category ([numbers in PR #22](https://github.com/LSUDOKO/wright/pull/22));
