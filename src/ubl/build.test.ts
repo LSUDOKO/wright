@@ -392,3 +392,32 @@ describe("BR-CO-09 VAT prefix", () => {
     expect(docProblems(d).some((x) => x.message.includes("BR-CO-09"))).toBe(false);
   });
 });
+
+describe("characters XML cannot hold", () => {
+  it("flags pasted control characters and lone surrogates, so no XML is built", () => {
+    const d = sampleInvoice();
+    d.seller.name = "Northwind\vStudio BV";
+    d.lines[0].name = "\u0007";
+    d.buyer.name = "Contoso \ud800";
+    const fields = docProblems(d)
+      .filter((x) => x.message.includes("control or broken"))
+      .map((x) => x.field);
+    expect(fields).toEqual(["seller.name", "buyer.name", "lines.0.name"]);
+  });
+  it("accepts tab, newline and emoji", () => {
+    const d = sampleInvoice();
+    d.lines[0].name = "Design\twork\nreview \u{1F4C4}";
+    expect(docProblems(d).some((x) => x.message.includes("control or broken"))).toBe(false);
+  });
+  it("names the field in the message, so fields without an inline error are still findable", () => {
+    const d = sampleInvoice();
+    d.note = "Thanks\u0001";
+    expect(docProblems(d).find((x) => x.field === "note")?.message).toMatch(/^Note: /);
+  });
+  it("ignores text the builder does not write as given", () => {
+    const d = sampleInvoice();
+    d.iban = "BE71\v0961 2345 6769"; // whitespace is stripped from the IBAN
+    d.exemptionReason = "old\u0007"; // no exempt line, so the reason is not written
+    expect(docProblems(d).some((x) => x.message.includes("control or broken"))).toBe(false);
+  });
+});

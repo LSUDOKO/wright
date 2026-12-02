@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320" viewBox="0 0 320 320" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- receipt with zigzag foot -->
+  <path d="M28 22h52v70l-6.5-6-6.5 6-6.5-6-6.5 6-6.5-6-6.5 6-6.5-6-6.5 6z"/>
+  <path d="M38 38h32M38 50h24M38 62h30"/>
+  <!-- coin -->
+  <circle cx="150" cy="44" r="20"/><path d="M150 32v24M144 37h9a4 4 0 0 1 0 8h-6a4 4 0 0 0 0 8h9"/>
+  <!-- checkmark doodle -->
+  <path d="M232 52l14 14 30-34"/>
+  <!-- pencil -->
+  <path d="M40 180l70-70 14 14-70 70-20 6z"/><path d="M100 120l14 14"/>
+  <!-- paperclip -->
+  <path d="M190 200v-60a14 14 0 0 1 28 0v70a22 22 0 0 1-44 0v-58"/>
+  <!-- stamp -->
+  <path d="M262 120h24v26h12a6 6 0 0 1 6 6v12h-60v-12a6 6 0 0 1 6-6h12z"/><path d="M246 176h56"/>
+  <!-- loop squiggle -->
+  <path d="M30 262c20-28 40 20 60-6s-10-30-18-8 30 34 50 6"/>
+  <!-- percent sign -->
+  <path d="M168 300l40-52"/><circle cx="172" cy="256" r="7"/><circle cx="204" cy="294" r="7"/>
+  <!-- star spark -->
+  <path d="M270 236v32M254 252h32M259 241l22 22M281 241l-22 22"/>
+  <!-- arrow -->
+  <path d="M120 292c10-20 26-30 44-34M152 248l12 10-10 12"/>
+</svg>

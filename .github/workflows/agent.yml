@@ -94,11 +94,11 @@ jobs:
           gh issue edit "$ISSUE" --remove-label ready-for-agent --add-label needs-human
           gh issue comment "$ISSUE" --body "The agent already failed $MAX_ATTEMPTS attempts on this issue, so it will not try again. A human needs to look at it (label \`needs-human\`). See the earlier failure comments for the run logs."
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.attempts.outcome == 'success' && steps.limit.outcome == 'skipped'
         with:
           fetch-depth: 0
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         if: steps.attempts.outcome == 'success' && steps.limit.outcome == 'skipped'
       - uses: actions/setup-node@v6
         if: steps.attempts.outcome == 'success' && steps.limit.outcome == 'skipped'
