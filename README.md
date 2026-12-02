@@ -181,20 +181,20 @@ The factory does not run itself, and this README does not pretend it does.
 
 ## Tech stack
 
-| Layer         | Choice                                                                                          |
-| ------------- | ----------------------------------------------------------------------------------------------- |
-| App           | Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Outfit + JetBrains Mono         |
-| Money and VAT | Integer minor units and scaled bigint decimals, one rounding place (`src/money/round.ts`)       |
-| E-invoice     | UBL 2.1 builder and parser (`src/ubl`), PDF with `pdf-lib` (`src/pdf`)                          |
-| Validation    | Official CEN + Peppol Schematron, compiled to SEF with `xslt3`, run by SaxonJS in a worker pool |
-| Oracle        | KoSIT reference validator (Java), in CI                                                         |
-| AI fill       | Optional: Groq (Llama) proposes draft fields from a description; `src/ai`, `/api/draft`         |
-| Accounts      | Optional: Clerk sign-in, a Go API (`net/http`, `pgx`) on Neon Postgres                          |
-| Tests         | Vitest, fast-check, Playwright, axe-core, Go `testing`                                          |
-| Review        | Qodo (PR review, rules, workflows, approval guard, CLI)                                         |
-| Agent         | Claude Code, with the prompt in `.github/workflows/agent.yml`                                   |
-| Security      | CodeQL, GitGuardian, Dependabot, Arnica scan, strict CSP, XXE rejection                         |
-| Ops           | GitHub Actions, Vercel, Checkly monitors, Sentry (off unless a DSN is set)                      |
+| Layer         | Choice                                                                                           |
+| ------------- | ------------------------------------------------------------------------------------------------ |
+| App           | Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS v4, Outfit + JetBrains Mono          |
+| Money and VAT | Integer minor units and scaled bigint decimals, one rounding place (`src/money/round.ts`)        |
+| E-invoice     | UBL 2.1 builder and parser (`src/ubl`), PDF with `pdf-lib` (`src/pdf`)                           |
+| Validation    | Official CEN + Peppol Schematron, compiled to SEF with `xslt3`, run by SaxonJS in a worker pool  |
+| Oracle        | KoSIT reference validator (Java), in CI                                                          |
+| AI fill       | Optional: Groq (`gpt-oss-120b`) proposes draft fields from a description; `src/ai`, `/api/draft` |
+| Accounts      | Optional: Clerk sign-in, a Go API (`net/http`, `pgx`) on Neon Postgres                           |
+| Tests         | Vitest, fast-check, Playwright, axe-core, Go `testing`                                           |
+| Review        | Qodo (PR review, rules, workflows, approval guard, CLI)                                          |
+| Agent         | Claude Code, with the prompt in `.github/workflows/agent.yml`                                    |
+| Security      | CodeQL, GitGuardian, Dependabot, Arnica scan, strict CSP, XXE rejection                          |
+| Ops           | GitHub Actions, Vercel, Checkly monitors, Sentry (off unless a DSN is set)                       |
 
 ## Architecture
 
