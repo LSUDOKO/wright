@@ -31,3 +31,14 @@ from real runs on 2026-12-02; links go to the real PRs, issues and CI runs.
 | VAT code needs a human                                   | `.github/workflows/tax-guard.yml` (required check), Qodo approval guard                               | [Day 14 evidence](docs/evidence/day-14.md); a push to `src/tax/**` removes the label   |
 | Definition of done                                       | [docs/factory/quality-gate.md](docs/factory/quality-gate.md)                                          | Required checks on `main`: `ci`, `tax-guard`                                           |
 
+## Qodo
+
+| Claim                                                         | Proof                                                                                                                                                                              |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 120 findings on 20 shipped PRs, 108 implemented               | For each PR: `qodo read pr-review-session findings --pr-url https://github.com/LSUDOKO/wright/pull/<N> --json`, count `attribution_status` (PR #49, a closed experiment, excluded) |
+| All 21 `action_required` findings on shipped PRs implemented  | Same command, filter `action_level == "action_required"`                                                                                                                           |
+| Findings change the design, not just the code                 | PR [#53](https://github.com/LSUDOKO/wright/pull/53) body: three findings on the first approach, then a redesign; [screenshot](docs/img/qodo/pr53-high-rule-violation.png)          |
+| Repo rules and review instructions in Qodo                    | [rules](docs/evidence/img/day-05-qodo-rules.jpg), [instructions before](docs/evidence/img/day-11-qodo-config-before.jpg) / [after](docs/evidence/img/day-11-qodo-config-after.jpg) |
+| Same code, reviewed before and after the instructions         | PR #49 re-reviews the exact code of #14: [docs/evidence/day-11.md](docs/evidence/day-11.md)                                                                                        |
+| Qodo workflow auto-approves low-risk PRs, guards `src/tax/**` | [workflow](docs/evidence/img/day-14-qodo-workflow-created.jpg), [guard](docs/evidence/img/day-14-qodo-guard-src-tax.jpg), [PR #62 approval](docs/img/qodo/pr62-approved.png)       |
+
