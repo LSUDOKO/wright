@@ -40,6 +40,9 @@ describe("coverage", () => {
     ]);
     expect(renderSvg(rules)).toContain("Business rule coverage: EN 16931 1/2, Peppol 0/1</title>");
     expect(() => buildRules(cen, cen, new Set())).toThrow(/both XSLTs/);
+    const withAppOnly = buildRules(cen, peppol, new Set(["BR-CO-15"]), new Set(["BR-CO-15", "BR-01"]));
+    expect(withAppOnly.filter((r) => r.appOnly).map((r) => r.id)).toEqual(["BR-CO-15"]); // uncovered never app-only
+    expect(renderSvg(withAppOnly)).toContain("1 of 2 rules covered (50.0%), 1 app-only");
   });
 });
 
