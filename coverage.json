@@ -10,7 +10,7 @@
     }
   },
   "total": 1144,
-  "covered": 5,
+  "covered": 6,
   "rules": [
     {
       "id": "BR-01",
@@ -22,7 +22,7 @@
       "id": "BR-02",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": true
     },
     {
       "id": "BR-03",

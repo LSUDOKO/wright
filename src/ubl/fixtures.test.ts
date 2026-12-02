@@ -4,6 +4,7 @@ import { expect, it } from "vitest";
 import { buildUbl } from "./build";
 import {
   creditNoteWithTerms,
+  invoiceNumberInvoice,
   multiCategoryInvoice,
   sellerNameInvoice,
   specificationIdInvoice,
@@ -54,4 +55,15 @@ it("BR-01 fixtures: builder output, and the invalid one lacks only the Customiza
   const id = /<cbc:CustomizationID>[^<]+<\/cbc:CustomizationID>/;
   expect(valid).toMatch(id);
   expect(readFileSync(path.join(d, "invalid.xml"), "utf8")).toBe(valid.replace(id, ""));
+});
+
+it("BR-02 fixtures: builder output, and the invalid one has only an empty Invoice number", () => {
+  const d = path.join(process.cwd(), "fixtures/rules/BR-02");
+  const valid = readFileSync(path.join(d, "valid.xml"), "utf8");
+  expect(valid).toBe(buildUbl(invoiceNumberInvoice()));
+  // The document-level cbc:ID follows ProfileID; party and line IDs come later.
+  const id = "</cbc:ProfileID><cbc:ID>NW-2026-0102</cbc:ID>";
+  expect(valid.split(id)).toHaveLength(2);
+  const invalid = readFileSync(path.join(d, "invalid.xml"), "utf8");
+  expect(invalid).toBe(valid.replace(id, "</cbc:ProfileID><cbc:ID></cbc:ID>"));
 });

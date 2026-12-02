@@ -7,6 +7,9 @@ versions follow [SemVer](https://semver.org/).
 
 ### Added
 
+- BR-02 (Invoice number, BT-1): builder-generated fixture under `fixtures/rules/BR-02/` (invalid =
+  empty `cbc:ID`, judged by both layers), a property test that any non-blank invoice number passes
+  BR-02, and a test that a blank one is blocked (#32).
 - BR-01 fixture (#29). `pnpm oracle` accepts an `appOnly` invalid file for rules KoSIT can never
   see fail (it only checks documents with a Peppol CustomizationID); the oracle verifies it really
   skipped the file and that the in-app validator reports the rule.
