@@ -1,9 +1,6 @@
 # Day 20: monitor your factory's output
 
-**Status: PARTIAL.** The check is written as code (Checkly CLI constructs) and the behaviour it
-asserts was verified by hand against production. Not done: `npx checkly test` / `deploy` (they need
-a Checkly login, which only the maintainer can complete), a scheduled passing run, and the
-controlled-failure alert. No Checkly run is claimed below.
+**Status: DONE (2026-12-02).** The checks are deployed to Checkly against production, a test session passed, a scheduled run passed, and a deliberate failure sent an alert. The earlier PARTIAL text below is kept as history.
 
 Challenge text: Discussion #22 (`.cache/challenges/d22.md`).
 
@@ -120,3 +117,15 @@ What I would investigate first when this alert fires, and why: which of the two 
 Optional: updated factory diagram or Qodo-reviewed PR for check-as-code: INCOMPLETE (no PR yet)
 If blocked: exact stopping point and missing deployment, access, or tool prerequisite: `npx checkly validate` stops at login_required; Checkly login, deploy, scheduled run and alert test are mine to do
 ```
+
+## Update 2026-12-02: deployed, scheduled, alert tested
+
+1. **Test session** (`npx checkly test --record`, commit `fc82ab4`, eu-west-1): both checks passed. "Validator accepts the known invoice (total VAT 138.61)" 2.78 s; "Validator rejects total VAT 138.62 with BR-CO-14" 2.48 s.
+   ![Checkly test session](img/day-20-checkly-test-session.jpg)
+2. **Deploy:** `npx checkly deploy --force` → `Successfully deployed project "Invoicewright"`. Both checks run every 30 minutes from eu-west-1. The alert channel is an email address passed as `CHECKLY_ALERT_EMAIL` at deploy time; it is not committed.
+3. **Scheduled run:** the BR-CO-14 rejection check shows a passing scheduled run (100 % availability, 1.07 s) on the Monitors page.
+4. **Alert test:** a temporary check `ALERT TEST: expects valid == true for the one-cent-off invoice (must fail)` was deployed at 07:50 UTC with the wrong expectation. Checkly's event log shows it "failed at location Ireland", HTTP 200, 278 ms, **"Sent 1 notifications"** (13:22 local). The temporary check was then deleted and the project redeployed with only the two real checks.
+   ![Checkly monitors with the failing alert test](img/day-20-checkly-monitors.jpg)
+   ![Checkly event: alert sent](img/day-20-checkly-alert-sent.jpg)
+
+Not verified here: the alert email in the inbox (the agent has no read access to it). The Checkly event log is the evidence that the notification was sent.

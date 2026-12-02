@@ -1,6 +1,6 @@
 # Day 14: turn your quality gate into a workflow
 
-**Status: INCOMPLETE.** Qodo Workflows and Approval guards need Qodo portal admin access, which
+**Status: PARTIAL (updated 2026-12-02, see the end of this file).** Originally: Qodo Workflows and Approval guards need Qodo portal admin access, which
 the agent does not have and the challenge says is unconfirmed for trial participants. Nothing
 below claims a workflow was configured or tested. What exists today is a **repository-level**
 guard in GitHub Actions (`tax-guard`), which is not a Qodo approval guard; it is shown only as the
@@ -127,3 +127,26 @@ What remains for my decision: whether to grant myself portal admin and run the t
 COMPLETE or INCOMPLETE, with reason: INCOMPLETE, Qodo Workflows and Approval guards were not configured (no portal admin access confirmed).
 If access was unavailable, intended policy and access blocker (not configured/tested): intended policy above; blocker: Qodo portal Workflows need admin rights.
 ```
+
+## Update 2026-12-02: workflow and approval guard configured in the Qodo portal
+
+The portal (Workflows, Beta) was available on the trial, so the intended setup was configured.
+
+- **Existing workspace workflows, read first and left unchanged:** "Auto-approve low-risk PRs"
+  (no findings of medium or higher and merge risk at most low, then auto approve) and "Label
+  clean PRs" (no findings, then add the "Qodo approved" label). No approval guards existed.
+  ![Workflows before](img/day-14-qodo-workflows-before.jpg)
+- **New workflow, scope "This repository: wright", Active:** "wright: no Medium+ findings ->
+  Qodo approved label". When Qodo finishes reviewing a PR, if there are no findings of medium
+  severity or higher, then add the "Qodo approved" label. It does not approve or merge.
+  ![Workflow created](img/day-14-qodo-workflow-created.jpg)
+- **Approval guard:** repository `lsudoko/wright`, saved ("Config updated successfully"). The
+  intended `src/tax/**` path did not persist on the first save; the readback shows **Whole
+  repository**. Narrowing it to `src/tax/**` was tried again, but the portal warned that this
+  "loosens a guard, so Qodo can approve pull requests it was holding back", so it was cancelled.
+  The whole-repo guard covers `src/tax/**` and also stops the existing workspace auto-approve
+  workflow from approving any wright PR, which matches the rule that approval and merge stay with
+  the maintainer.
+  ![Approval guard](img/day-14-qodo-approval-guard.jpg)
+- **Not yet tested:** a PR reviewed after this change, to see the label added and the guard
+  holding. The `tax-guard` Action stays as the GitHub-side check.

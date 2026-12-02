@@ -12,6 +12,16 @@ A ticket is done, and its PR may be merged, only when **all** of these hold on t
 | 6   | Human approval for `src/tax/**`                       | Required check `tax-guard`: label `tax-approved`, added by a human only. A later push that touches `src/tax/**` removes the label and fails the check until a human approves again.                           |
 | 7   | CI green                                              | Required status checks `ci` and `tax-guard` on `main`                                                                                                                                                         |
 
+## Severity mapping
+
+Qodo labels findings by action level; the gate reads them as:
+
+| Qodo `action_level`       | Gate severity | Blocks merge                                |
+| ------------------------- | ------------- | ------------------------------------------- |
+| `action_required`         | High          | Yes, until fixed or dismissed with a reason |
+| `remediation_recommended` | Medium        | Yes, until fixed or dismissed with a reason |
+| `informational`           | Low           | No; listed in the PR for the maintainer     |
+
 ## Finding triage
 
 - **Valid High/Medium** → fix in the same PR, re-run checks and review.

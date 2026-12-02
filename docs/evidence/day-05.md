@@ -110,3 +110,16 @@ PR link or portal screenshot: <PR LINK>
 Status: <PR awaiting merge / active>
 What still needs help, if anything: adding the rule in Qodo Review Standards (our rules are hand-created there, not imported from AGENTS.md, so a merged PR alone does not reach the reviewer).
 ```
+
+## Update 2026-12-02: portal checked, rule added
+
+- **Pending rules** (Qodo portal → Rules → Pending rules): empty, "There's nothing to show".
+  ![Qodo pending rules: empty](img/day-05-qodo-pending-rules.jpg)
+- **Candidate A accepted** and added to Qodo Review Standards with the CLI
+  (`qodo rules create`): rule `5062817`, "A shown verdict belongs to the exact XML or draft that
+  was checked", category Correctness, severity error (shown as High), scope
+  `/lsudoko/wright/src/app/`, state `active`. The rules list now shows 6 active user rules.
+  ![Qodo rules list with the new rule](img/day-05-qodo-rules.jpg)
+- **AGENTS.md:** the rule 6 text and the candidate B wording for rule 1 are in a separate PR on
+  branch `docs/agents-rule-6`.
+- Name and email in the screenshots are blacked out.

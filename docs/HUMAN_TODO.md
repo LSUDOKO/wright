@@ -5,19 +5,8 @@ Items the agent cannot or must not do, most urgent first. Deadline for the final
 
 ## Before the deadline
 
-1. **Deploy `main` to production.** https://invoicewright.vercel.app still serves old code
-   (`/new` returns 404). The agent's `vercel deploy --prod` was refused by its permission
-   classifier. From a clean checkout of `main`:
-   ```bash
-   git switch main && git pull && vercel deploy --prod
-   ```
-   Then open `/new` and `/validate`. For deploys on every merge, install the Vercel GitHub app for
-   this repository (Vercel dashboard → project `invoicewright` → Settings → Git → Connect).
-2. **Decide how BR-01 is covered** ([#29](https://github.com/LSUDOKO/wright/issues/29)). The
-   factory run found that KoSIT never checks a document without CustomizationID, so no fixture can
-   fail BR-01 in both validators. The agent's comment on #29 lists three options. The same applies to
-   any rule on the field KoSIT uses to pick its scenario; `rules-to-issues` should skip those.
-   (The final factory run itself is done: #29 and #36 / PR #37, see `docs/evidence/final.md`.)
+1. ~~Deploy `main` to production~~ Done 2026-12-02 (maintainer ran `vercel deploy --prod`; `/`, `/new`, `/validate` return 200).
+2. ~~Decide how BR-01 is covered~~ Done: app-only fixture (PR #40, AGENTS.md rule 4 exception).
 3. **Add the Claude subscription token as a repository secret** (no API key needed). In a
    terminal where you are logged in to the `claude` CLI (Pro/Max plan):
    ```bash
@@ -35,6 +24,11 @@ Items the agent cannot or must not do, most urgent first. Deadline for the final
 6. **Publish the Day 15 post** from `docs/evidence/day-15.md` (tag Qodo) and post its link.
 
 ## Review my decisions
+
+- **Arnica licence findings (Day 16).** 42 SCA/licence rows, mostly `@img/sharp-*` (LGPL-3.0-or-later, optional Next.js image binaries). Accept as dynamic use, or set `images.unoptimized` and drop `sharp`.
+- **Arnica SAST items kept (PR #44).** `agent.yml` keeps checkout credentials (it pushes); `tax-guard.yml` keeps `pull_request_target` by design. Confirm in review.
+- **Arnica runs on the fork `invoicewright-org/wright`** because Arnica needs an organisation. Moving the main repo into the org would let it scan every PR; do it after the hackathon if wanted.
+- **Remove the unused Arnica install on the personal account** (github.com/settings/installations/188153304) if not needed.
 
 7. **Review the `src/tax/**` code merged in PR #14.** Its `tax-approved` label was added by the
    agent under the one-time pre-authorisation (disclosed in the PR). Check the VAT category rules

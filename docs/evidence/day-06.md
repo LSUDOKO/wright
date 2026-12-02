@@ -2,11 +2,7 @@
 
 Challenge: Discussion #8. Investigation run 2026-12-01 ~23:20 UTC (2026-12-02 local time).
 
-**Status: PARTIAL.** A real Codebase Wisdom investigation was run on a real ticket and its claims
-were checked against the files. Two limits: (1) the ticket already had a first implementation PR
-(#20), so this investigates its **unbuilt part** (the agent loop and the first run), not a fresh
-ticket; (2) the revised work order is written here, but **the issue on GitHub was not edited** (human
-step).
+**Status: DONE (2026-12-02).** A real Codebase Wisdom investigation was run and checked against the files, and the revised work order was posted on issue #19 (comment linked below). Limit kept from before: the ticket already had a first implementation PR (#20), so this covers its unbuilt part.
 
 ## Connection
 
@@ -151,3 +147,7 @@ Revised ticket or implementation plan: add to #19: the agent runs `qodo review -
 What changed and why—or why I kept the original approach: kept the label trigger and the 2-attempt limit (same pattern as tax-guard, nothing better in the repo). Added the Qodo loop because without it the agent's PR is never fixed automatically, which is the point of the ticket.
 Remaining questions or blockers: Qodo credentials in CI; whether to wait for the hosted review or use a second trigger; the agent's identity versus the admin's for tax-guard.
 ```
+
+## Update 2026-12-02: work order posted
+
+The revised acceptance criteria were posted on issue #19: <https://github.com/LSUDOKO/wright/issues/19#issuecomment-7338691909>. #19 is closed by PR #20, so the work order was added as a comment rather than by rewriting the original text.

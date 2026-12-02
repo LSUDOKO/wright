@@ -3,8 +3,7 @@
 Challenge: Discussion #2. Evidence collected 2026-12-01 ~23:30 UTC (2026-12-02 local time). All work was done on 2026-12-01 UTC, after
 the challenge week; nothing here claims it was done on the day itself.
 
-**Status: PARTIAL.** The capability, the PR and the Qodo review are real and merged. Posting the
-introduction and adding a screenshot or demo are human steps.
+**Status: DONE except the post.** The capability, the PR and the Qodo review are real and merged; a screenshot of the live app is below. Posting the introduction in the Discussion is the author's step.
 
 ## Steps and evidence
 
@@ -72,3 +71,14 @@ Repository or PR link: https://github.com/LSUDOKO/wright/pull/11 (foundation and
 Screenshot or short demo: <ADD SCREENSHOT OF /validate SHOWING BR-CO-15>
 One lesson or decision from the Qodo review: Qodo caught that after editing the XML the page still showed the verdict for the old XML (finding 327a4676). Our e2e tests only submitted once, so they missed it. Fix: every edit, upload or check bumps a version and late results are dropped. On the foundation PR it also flagged that a 2 MB invoice could block the server (1f5c56b6), so validation now runs in a worker thread with a timeout.
 ```
+
+## Update 2026-12-02: screenshot of the live capability
+
+Production <https://invoicewright.vercel.app/validate>, the committed synthetic fixture `fixtures/rules/BR-CO-14/invalid.xml` uploaded (total VAT 138.62 instead of 138.61). Captured with Playwright on 2026-12-02. The page reports BR-CO-14 and BR-CO-15 with "Not legal or tax advice".
+
+![Check page rejecting a one-cent VAT error](img/day-01-validate-br-co-14.png)
+
+The editor and home page on production:
+
+![Editor](img/app-editor.png)
+![Home](img/app-home.png)
