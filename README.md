@@ -40,3 +40,26 @@ official rules, with each failure named by its official rule ID and text.
 - **Qodo** reviews every PR against the project's own rules ([AGENTS.md](AGENTS.md)),
 - and **the official validator**, not the agent, decides when a rule is done.
 
+## Walkthrough
+
+<sub>Recorded from the local production build (`pnpm build && pnpm start`) with synthetic data.</sub>
+
+### 1. Land on the desk
+
+![Home page: cobalt doodle desk, outlined wordmark, liquid glass buttons, scroll motion](docs/img/gif/home.gif)
+
+### 2. Create an invoice: totals update as you type, the official rules approve it, download XML
+
+![Editor: quantity changed to 20, amount due becomes 1960.20, "Check with official rules" passes, XML downloads](docs/img/gif/create.gif)
+
+### 3. Check any invoice: a one-line mistake is named by its rule
+
+![Check page: invalid XML pasted, the result names BR-CO-15 with the official rule text](docs/img/gif/check.gif)
+
+| Home                            | Editor, after "Check with official rules"             | Check result                                      |
+| ------------------------------- | ----------------------------------------------------- | ------------------------------------------------- |
+| ![Home page](docs/img/home.png) | ![Editor with a passing verdict](docs/img/editor.png) | ![Check page naming BR-CO-15](docs/img/check.png) |
+
+Every verdict says **"Not legal or tax advice"**, and every verdict belongs to the exact document
+that was checked: edit one character and the verdict disappears (AGENTS.md rule 6).
+
