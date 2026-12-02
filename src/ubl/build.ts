@@ -31,6 +31,10 @@ function el(name: string, value: string | undefined, attrs = ""): string {
 const amt = (name: string, value: string, currency: string) =>
   el(name, value, ` currencyID="${esc(currency)}"`);
 
+/**
+ * BR-06 / BR-07: the Seller name (BT-27) and Buyer name (BT-44) are written as
+ * PartyLegalEntity/RegistrationName; docProblems() blocks a blank name before building.
+ */
 function party(p: Party, withLegalId: boolean): string {
   return `<cac:Party>${el("cbc:EndpointID", p.endpointId, ` schemeID="${esc(p.endpointScheme.trim())}"`)}<cac:PartyName>${el("cbc:Name", p.name)}</cac:PartyName><cac:PostalAddress>${el("cbc:StreetName", p.street)}${el("cbc:CityName", p.city)}${el("cbc:PostalZone", p.postalZone)}<cac:Country>${el("cbc:IdentificationCode", p.country)}</cac:Country></cac:PostalAddress>${
     p.vatId?.trim()

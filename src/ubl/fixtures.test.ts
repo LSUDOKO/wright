@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { expect, it } from "vitest";
 import { buildUbl } from "./build";
-import { creditNoteWithTerms, multiCategoryInvoice } from "./fixtures";
+import { creditNoteWithTerms, multiCategoryInvoice, sellerNameInvoice } from "./fixtures";
 
 const OLD_PAYMENT_MEANS =
   "<cac:PaymentMeans><cbc:PaymentMeansCode>30</cbc:PaymentMeansCode><cbc:PaymentDueDate>2026-12-31</cbc:PaymentDueDate></cac:PaymentMeans>";
@@ -29,4 +29,15 @@ it("BR-61 fixtures: builder output, and the invalid one is the old credit-transf
   expect(valid).toBe(buildUbl(creditNoteWithTerms()));
   const invalid = readFileSync(path.join(d, "invalid.xml"), "utf8");
   expect(invalid).toBe(valid.replace(/<cac:PaymentTerms>.*?<\/cac:PaymentTerms>/, OLD_PAYMENT_MEANS));
+});
+
+it("BR-06 fixtures: builder output, and the invalid one lacks only the seller RegistrationName", () => {
+  const d = path.join(process.cwd(), "fixtures/rules/BR-06");
+  const valid = readFileSync(path.join(d, "valid.xml"), "utf8");
+  expect(valid).toBe(buildUbl(sellerNameInvoice()));
+  const invalid = readFileSync(path.join(d, "invalid.xml"), "utf8");
+  // The seller's RegistrationName is the first one in the document (supplier precedes customer).
+  const sellerName = "<cbc:RegistrationName>Northwind Studio BV</cbc:RegistrationName>";
+  expect(valid.split(sellerName)).toHaveLength(2);
+  expect(invalid).toBe(valid.replace(sellerName, ""));
 });

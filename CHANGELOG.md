@@ -5,6 +5,11 @@ versions follow [SemVer](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- BR-06 (Seller name, BT-27): builder-generated fixture under `fixtures/rules/BR-06/`, a property
+  test that any non-blank seller name passes BR-06, and a test that a blank one is blocked (#36).
+
 ## [0.3.0] - 2026-12-02
 
 ### Added
