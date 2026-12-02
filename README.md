@@ -273,6 +273,9 @@ are in [docs/evidence/final.md](docs/evidence/final.md#step-2-fresh-setup-done-2
 
 - [JUDGES.md](JUDGES.md): every claim mapped to code and a command that proves it
 - [AGENTS.md](AGENTS.md): project rules for agents and humans
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/API.md](docs/API.md), [docs/TESTING.md](docs/TESTING.md), [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)
+- [docs/INTEGRATIONS.md](docs/INTEGRATIONS.md): every outside tool, where it is configured, and its evidence
+- [docs/ROADMAP.md](docs/ROADMAP.md), [docs/BUSINESS.md](docs/BUSINESS.md)
 - [docs/factory/quality-gate.md](docs/factory/quality-gate.md): definition of done, Qodo severity mapping
 - [docs/factory/README.md](docs/factory/README.md), [decisions/](docs/factory/decisions/): factory design and ADRs
 - [docs/evidence/](docs/evidence/README.md): evidence for every challenge day
