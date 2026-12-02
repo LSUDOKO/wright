@@ -9,7 +9,7 @@ the surface is friendly.
 - **Mark:** an invoice sheet with a folded mustard corner and a mustard "passes" seal with a check,
   on a cobalt rounded square. Files: `public/logo-mark.svg`, `src/app/icon.svg` (favicon),
   React: `src/brand/logo.tsx` (`<LogoMark />`, `<Logo />`).
-- **Wordmark:** "Invoice" in ink + "wright" in cobalt, Syne ExtraBold. On cobalt, "wright" is white
+- **Wordmark:** "Invoice" in ink + "wright" in cobalt, Outfit ExtraBold. On cobalt, "wright" is white
   with a mustard underline (mustard text on cobalt fails contrast).
 - Keep clear space of half the mark's width. Don't recolour, rotate or outline the mark.
 
@@ -27,7 +27,7 @@ Verdict colours stay semantic (green pass, red fail) and are not brand colours.
 
 ## Type
 
-Syne (400–800) for everything; ExtraBold for display, tight tracking. Geist Mono for amounts,
+Outfit (variable, 100–900) for everything, the same type as the BoardLoop site; ExtraBold for display, tight tracking. JetBrains Mono for amounts,
 XML and rule paths.
 
 ## Components
