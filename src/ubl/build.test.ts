@@ -141,3 +141,21 @@ it("writes a padded endpoint scheme trimmed (24d957df)", () => {
   expect(docProblems(doc)).toEqual([]);
   expect(buildUbl(doc)).toContain('schemeID="0208"');
 });
+
+describe("editor review fixes", () => {
+  it("asks for a due date only when an amount is due (BR-CO-25, Qodo 59ac64a0)", () => {
+    const due = { ...sampleInvoice(), dueDate: "" };
+    expect(docProblems(due).map((p) => p.message)).toContain(
+      "Due date is required when an amount is due (BR-CO-25).",
+    );
+    const free = { ...due, lines: due.lines.map((l) => ({ ...l, price: "0" })) };
+    expect(docProblems(free)).toEqual([]);
+  });
+
+  it("names the rule in every blocking message it maps to (Qodo dd317763)", () => {
+    const doc = { ...sampleInvoice(), number: "", lines: [] };
+    const msgs = docProblems(doc).map((p) => p.message);
+    expect(msgs).toContain("Invoice number is required (BR-02).");
+    expect(msgs).toContain("Add at least one line (BR-16).");
+  });
+});
