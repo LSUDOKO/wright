@@ -102,6 +102,7 @@ export function buildUbl(doc: InvoiceDoc): string {
     el("cbc:IssueDate", doc.issueDate) +
     // Invoice only: UBL CreditNote has no DueDate element at document level.
     (root === "Invoice" ? el("cbc:DueDate", doc.dueDate) : "") +
+    // BR-04: the Invoice type code (BT-3) is always written: 380 (commercial invoice) or 381 (credit note).
     `<${typeCode}>${root === "Invoice" ? "380" : "381"}</${typeCode}>` +
     el("cbc:Note", doc.note) +
     el("cbc:DocumentCurrencyCode", c) +

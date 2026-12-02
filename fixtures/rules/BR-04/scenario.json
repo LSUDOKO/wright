@@ -1,0 +1,10 @@
+{
+  "rule": "BR-04",
+  "ruleText": "An Invoice shall have an Invoice type code (BT-3).",
+  "source": "CEN EN 16931 UBL validation artifacts, as bundled in the KoSIT Peppol BIS 3.0.21 configuration",
+  "note": "Synthetic data. valid.xml is buildUbl(invoiceTypeCodeInvoice()) (src/ubl/fixtures.ts), kept equal by src/ubl/fixtures.test.ts. invalid.xml is valid.xml without cbc:InvoiceTypeCode (BT-3). UBL's XML Schema makes InvoiceTypeCode optional, so the document still passes the XSD check and both layers judge BR-04 (normalize-space(cbc:InvoiceTypeCode) != '' or normalize-space(cbc:CreditNoteTypeCode) != ''). The builder always writes 380 or 381, so it cannot produce this case itself.",
+  "files": {
+    "valid.xml": { "valid": true },
+    "invalid.xml": { "valid": false, "mustFail": ["BR-04"] }
+  }
+}
