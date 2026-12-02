@@ -22,7 +22,7 @@ rounded up: PARTIAL and INCOMPLETE say what is missing and why.
 | [13](day-13.md)   | Teach the factory a new skill      | DONE: fresh session `f44a347e…`                                                                          |
 | [14](day-14.md)   | Quality gate as a workflow         | PARTIAL: repo workflow + whole-repo guard set; not yet tested                                            |
 | [15](day-15.md)   | Show your factory                  | INCOMPLETE: draft post ready                                                                             |
-| [16](day-16.md)   | Scan the repo with Arnica          | DONE: scanned via org fork; SAST fixes proposed in PR #44                                                |
+| [16](day-16.md)   | Scan the repo with Arnica          | DONE: scanned via org fork; SAST fixes merged in PR #44                                                  |
 | [17](day-17.md)   | What did the agent decide?         | INCOMPLETE: browser UI                                                                                   |
 | [18](day-18.md)   | Turn a red build into feedback     | PARTIAL: `/checks` posted; Qodo says deprecated                                                          |
 | [19](day-19.md)   | What is the factory learning?      | INCOMPLETE: not on the trial licence (waived by the organiser)                                           |
