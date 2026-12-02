@@ -81,3 +81,36 @@ The rule files are downloaded at build time and pinned by SHA-256
 ([`artifacts/artifacts.lock.json`](artifacts/artifacts.lock.json)). Our own unit tests could share
 our misunderstanding of a rule; the official validator cannot.
 
+## The Wrightshop factory
+
+```mermaid
+flowchart LR
+  A[Official rule files<br/>pinned, SHA-256] --> B[pnpm coverage]
+  B --> C[pnpm rules-to-issues<br/>one issue per rule ID]
+  C -->|human triages| D[Agent<br/>Claude Code, factory prompt]
+  D --> E[PR: fixture + code + test<br/>Closes #N]
+  E --> F{Quality gate}
+  F -->|CI: lint, types, unit + property tests,<br/>E2E + axe, KoSIT oracle, Go API| G[Merge]
+  F -->|Qodo review at head:<br/>no valid High/Medium| G
+  F -->|src/tax/**: human-only<br/>tax-approved label| G
+```
+
+### One fresh ticket, end to end ([#36](https://github.com/LSUDOKO/wright/issues/36) → [#37](https://github.com/LSUDOKO/wright/pull/37))
+
+| Step                     | What happened                                                                                             | Time (UTC, 2026-12-02) |
+| ------------------------ | --------------------------------------------------------------------------------------------------------- | ---------------------- |
+| Ticket                   | `pnpm rules-to-issues --apply` opened #36 for BR-06 ("An Invoice shall contain the Seller name (BT-27)")  | before 06:01           |
+| Agent run                | Headless Claude Code in a clean worktree, the prompt and tool allow-list of `.github/workflows/agent.yml` | 06:01:45 – 06:05:32    |
+| Code                     | `fixtures/rules/BR-06/` (valid + invalid), a property test with 25 generated seller names, a rule comment | 51 agent turns         |
+| Agent's own checks       | lint, typecheck, `vitest` 48/48, `pnpm oracle` → `17 documents, 0 problem(s)`                             |                        |
+| CI on head `4763ec9`     | `ci`, `tax-guard`, KoSIT oracle, CodeQL green                                                             |                        |
+| Qodo review on `4763ec9` | completed; one informational finding, no High/Medium, so the gate passed                                  |                        |
+| Merge                    | by the maintainer                                                                                         |                        |
+
+The run before it ([#29](https://github.com/LSUDOKO/wright/issues/29), BR-01) **stopped at a real
+blocker**, as the prompt tells it to: KoSIT picks its scenario by CustomizationID, so a document
+that breaks BR-01 is never checked by KoSIT. The agent posted the evidence and three options
+([comment](https://github.com/LSUDOKO/wright/issues/29#issuecomment-7336517713)) and opened no PR.
+The maintainer chose an app-only fixture, with the reason recorded (AGENTS.md rule 4, PR #40).
+Full write-up: [docs/evidence/final.md](docs/evidence/final.md).
+
