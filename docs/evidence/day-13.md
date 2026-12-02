@@ -1,9 +1,6 @@
 # Day 13: teach your factory a new skill
 
-**Status: PARTIAL.** The skill exists and every command in it was run once by the agent that
-wrote it (output below). The challenge's core step, using the skill in a **fresh** coding-agent
-session without the drafting conversation, cannot be done by that same agent. It is a human step
-with the exact prompt below. Until it is run, the Day 13 run is **INCOMPLETE**.
+**Status: DONE (2026-12-02).** The skill was used in a fresh headless Claude Code session with no shared context (details below). The earlier PARTIAL text is kept as history.
 
 Challenge text: Discussion #15 (`.cache/challenges/d15.md`).
 
@@ -123,3 +120,22 @@ What I verified myself: every command in the skill on commit 7352b61: pnpm artif
 Complete or incomplete, and why: INCOMPLETE, the fresh-session use has not been run yet.
 If blocked, stopping point and missing input: a new Claude Code session started by me.
 ```
+
+## Update 2026-12-02: fresh-session run
+
+- Command: `claude -p "/validate-invoice Validate fixtures/rules/BR-CO-14/invalid.xml locally. Expectation: it must fail BR-CO-14." --setting-sources project --strict-mcp-config` (no `--resume`, no `--continue`; project settings only).
+- Started 2026-12-02T07:48:33Z at commit `fc82ab4`. Session `f44a347e-0346-4faa-9c71-f58a670ce291`, 16 turns, exit 0.
+- Result, quoted from the session's own output:
+
+```
+ok=true valid=false busy=null type=Invoice error=null
+BR-CO-15	error	EN16931	/Invoice
+BR-CO-14	error	EN16931	/Invoice/TaxTotal
+HTTP 200
+...
+ok   fixtures/rules/BR-CO-14/invalid.xml  app=[BR-CO-14,BR-CO-15] oracle=[BR-CO-14,BR-CO-15] xsd=Y
+21 documents, 0 problem(s)
+```
+
+- The session found the expectation held, explained the extra BR-CO-15 failure from the skill's reference results, ran the KoSIT oracle, and ended with "Not legal or tax advice."
+- Two friction points it reported: it could not write `/tmp/validate.json` (sandbox) and piped curl into `jq` instead; it did not run `java -version` because that needed approval. Neither changed the result.

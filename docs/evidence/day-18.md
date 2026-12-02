@@ -1,9 +1,6 @@
 # Day 18: turn a red build into useful feedback
 
-**Status: PARTIAL / INCOMPLETE for the Qodo part.** The failed job, its source logs, the fix and the
-green follow-up run are real and linked below. Qodo's CI failure feedback (`/checks "<job URL>"`)
-has **not** been requested: it is a PR comment, and the agent does not post PR comments. The
-diagnosis below came from the source logs only, not from Qodo feedback, and is labelled that way.
+**Status: PARTIAL (Qodo part unavailable).** The failed job, its logs, the fix and the green follow-up run are real. The `/checks` request was posted on 2026-12-02, and Qodo answered that the command was deprecated on 1 October 2026 (below). So no Qodo CI feedback exists for this job; the diagnosis came from the source logs.
 
 Challenge text: Discussion #20 (`.cache/challenges/d20.md`).
 
@@ -96,3 +93,9 @@ What the subsequent logs show and what remains unresolved: typecheck passes afte
 Status (COMPLETE or INCOMPLETE) and reason: INCOMPLETE, Qodo /checks feedback not requested yet
 If blocked, what was missing and where I stopped: posting the /checks comment on the PR (maintainer step)
 ```
+
+## Update 2026-12-02: `/checks` posted, Qodo says deprecated
+
+- Posted on PR #2: <https://github.com/LSUDOKO/wright/pull/2#issuecomment-7338688377> (`/checks "https://github.com/LSUDOKO/wright/actions/runs/46747810332/job/143002313186"`).
+- Qodo's reply, 7 seconds later: the `/checks` command "was deprecated on the 1st of October 2026 and is no longer available".
+- Honest result: the CI-failure feedback step cannot be completed with `/checks`. The diagnosis in this file stays labelled "from the source logs".
