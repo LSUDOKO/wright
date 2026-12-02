@@ -98,7 +98,7 @@ jobs:
         if: steps.attempts.outcome == 'success' && steps.limit.outcome == 'skipped'
         with:
           fetch-depth: 0
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         if: steps.attempts.outcome == 'success' && steps.limit.outcome == 'skipped'
       - uses: actions/setup-node@v6
         if: steps.attempts.outcome == 'success' && steps.limit.outcome == 'skipped'
