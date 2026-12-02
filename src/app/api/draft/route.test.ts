@@ -4,7 +4,7 @@ import { POST } from "./route";
 const req = (body: unknown, ip = "203.0.113.1") =>
   new Request("http://localhost/api/draft", {
     method: "POST",
-    headers: { "content-type": "application/json", "x-forwarded-for": ip },
+    headers: { "content-type": "application/json", "x-real-ip": ip },
     body: JSON.stringify(body),
   });
 
@@ -57,5 +57,26 @@ describe("POST /api/draft", () => {
     for (let i = 0; i < 12; i++) statuses.push((await POST(req({ text: "a" }, "203.0.113.5"))).status);
     expect(statuses.slice(0, 10).every((s) => s === 200)).toBe(true);
     expect(statuses.at(-1)).toBe(429);
+  });
+
+  it("reports a broken Groq answer as a service error, not as bad input", async () => {
+    vi.stubEnv("GROQ_API_KEY", "test-key");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("<html>oops</html>", { status: 200 })),
+    );
+    expect((await POST(req({ text: "x" }, "203.0.113.6"))).status).toBe(502);
+  });
+
+  it("caps requests site-wide, whatever address a caller claims", async () => {
+    vi.stubEnv("GROQ_API_KEY", "test-key");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => groqAnswer('{"note":"Thanks"}')),
+    );
+    let status = 0;
+    for (let i = 0; i < 130 && status !== 429; i++)
+      status = (await POST(req({ text: "a" }, `198.51.100.${i}`))).status;
+    expect(status).toBe(429);
   });
 });
