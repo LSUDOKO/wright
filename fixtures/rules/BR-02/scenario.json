@@ -1,0 +1,10 @@
+{
+  "rule": "BR-02",
+  "ruleText": "An Invoice shall have an Invoice number (BT-1).",
+  "source": "CEN EN 16931 UBL validation artifacts, as bundled in the KoSIT Peppol BIS 3.0.21 configuration",
+  "note": "Synthetic data. valid.xml is buildUbl(invoiceNumberInvoice()) (src/ubl/fixtures.ts), kept equal by src/ubl/fixtures.test.ts. invalid.xml is valid.xml with an empty Invoice number (cbc:ID, BT-1). The element is kept because UBL's XML Schema requires it (a missing cbc:ID would be rejected before Schematron runs); BR-02 tests normalize-space(cbc:ID) != '', so both layers can judge the empty one.",
+  "files": {
+    "valid.xml": { "valid": true },
+    "invalid.xml": { "valid": false, "mustFail": ["BR-02"] }
+  }
+}

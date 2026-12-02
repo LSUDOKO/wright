@@ -191,3 +191,38 @@ describe("BR-06: An Invoice shall contain the Seller name (BT-27)", () => {
     expect(res.failures.map((f) => f.id)).toContain("BR-06");
   });
 });
+
+describe("BR-02: An Invoice shall have an Invoice number (BT-1)", () => {
+  // Property: any invoice number the editor accepts is written as the document's cbc:ID,
+  // and the official validator does not report BR-02.
+  it("any non-blank invoice number satisfies BR-02", { timeout: 300_000 }, async () => {
+    const char = fc.constantFrom(..."AZaz09 -/._#&<>".split(""));
+    const number = fc.string({ unit: char, minLength: 1, maxLength: 30 }).filter((s) => s.trim() !== "");
+    await fc.assert(
+      fc.asyncProperty(number, fc.constantFrom("Invoice", "CreditNote"), async (invoiceNumber, kind) => {
+        const doc: InvoiceDoc = {
+          ...sampleInvoice(),
+          kind: kind as InvoiceDoc["kind"],
+          number: invoiceNumber,
+          precedingInvoice: kind === "CreditNote" ? "NW-2026-0001" : undefined,
+        };
+        expect(docProblems(doc).filter((p) => p.message.includes("BR-02"))).toEqual([]);
+        const res = await validateUbl(buildUbl(doc));
+        if (!res.ok) throw new Error(res.error);
+        expect(res.failures.map((f) => f.id)).not.toContain("BR-02");
+      }),
+      { numRuns: 25 },
+    );
+  });
+
+  it("a blank invoice number is blocked in the editor and fails BR-02 in the validator", async () => {
+    const doc: InvoiceDoc = { ...sampleInvoice(), number: "  " };
+    expect(docProblems(doc)).toContainEqual({
+      field: "number",
+      message: "Invoice number is required (BR-02).",
+    });
+    const res = await validateUbl(buildUbl(doc));
+    if (!res.ok) throw new Error(res.error);
+    expect(res.failures.map((f) => f.id)).toContain("BR-02");
+  });
+});

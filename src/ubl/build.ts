@@ -96,6 +96,7 @@ export function buildUbl(doc: InvoiceDoc): string {
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
     `<${root} xmlns="${NS[root]}" xmlns:cac="${NS.cac}" xmlns:cbc="${NS.cbc}">` +
     `<cbc:CustomizationID>${CUSTOMIZATION_ID}</cbc:CustomizationID><cbc:ProfileID>${PROFILE_ID}</cbc:ProfileID>` +
+    // BR-02: the Invoice number (BT-1); docProblems() blocks a blank number before building.
     el("cbc:ID", doc.number) +
     el("cbc:IssueDate", doc.issueDate) +
     // Invoice only: UBL CreditNote has no DueDate element at document level.
