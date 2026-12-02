@@ -13,14 +13,11 @@ Items the agent cannot or must not do, most urgent first. Deadline for the final
    ```
    Then open `/new` and `/validate`. For deploys on every merge, install the Vercel GitHub app for
    this repository (Vercel dashboard → project `invoicewright` → Settings → Git → Connect).
-2. **Run the final factory run yourself** (Final challenge, step 1). The agent was told not to.
-   Needs items 3 and 4 first, then:
-   ```bash
-   pnpm artifacts && pnpm rules-to-issues --limit 5           # dry run: check the list
-   pnpm rules-to-issues --apply --limit 5
-   ```
-   Pick one small issue, add the `ready-for-agent` label, and follow the run (Actions → `agent`)
-   through CI and the Qodo review. Write down where you stepped in.
+2. **Decide how BR-01 is covered** ([#29](https://github.com/LSUDOKO/wright/issues/29)). The
+   factory run found that KoSIT never checks a document without CustomizationID, so no fixture can
+   fail BR-01 in both validators. The agent's comment on #29 lists three options. The same applies to
+   any rule on the field KoSIT uses to pick its scenario; `rules-to-issues` should skip those.
+   (The final factory run itself is done: #29 and #36 / PR #37, see `docs/evidence/final.md`.)
 3. **Add the Claude subscription token as a repository secret** (no API key needed). In a
    terminal where you are logged in to the `claude` CLI (Pro/Max plan):
    ```bash
@@ -88,4 +85,4 @@ Items the agent cannot or must not do, most urgent first. Deadline for the final
     run; note `codeql.yml` pins actions by SHA.
 19. **Delete the stale remote branches** `feat/editor` and `feat/invoice-editor` (left from renamed
     branches; their work is in `main`): `git push origin --delete feat/editor feat/invoice-editor`.
-20. **v1.0.0:** tag only after the final factory run (item 2) and the production deploy.
+20. **v1.0.0:** tag after the production deploy (item 1).
