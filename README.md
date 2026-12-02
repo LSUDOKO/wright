@@ -195,3 +195,32 @@ The factory does not run itself, and this README does not pretend it does.
 | Security      | CodeQL, GitGuardian, Dependabot, Arnica scan, strict CSP, XXE rejection                         |
 | Ops           | GitHub Actions, Vercel, Checkly monitors, Sentry (off unless a DSN is set)                      |
 
+## Architecture
+
+```mermaid
+flowchart LR
+  B[Browser] -->|draft in localStorage| B
+  B -->|POST XML| V["Next.js /api/validate<br/>SaxonJS + official Schematron"]
+  B -->|sign in| C[Clerk]
+  B -->|Bearer session token| G["Go API (backend/)<br/>net/http, pgx"]
+  G -->|verify JWT, azp| C
+  G -->|rows scoped by user id| N[(Neon Postgres)]
+  V -.errors.-> S[Sentry]
+  G -.errors.-> S
+```
+
+| Part                 | Owns                                                       | Notes                                                                  |
+| -------------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Next.js app (`src/`) | Editor, UBL building, VAT/tax (`src/tax`), PDF, validation | Works with no backend. Tax changes need the human `tax-approved` label |
+| Go API (`backend/`)  | Saved invoices, delete-my-data                             | Never computes tax or money                                            |
+| Clerk                | Sign-in, session JWTs                                      | Optional; on only when `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` is set      |
+| Neon Postgres        | `invoices` table, integer minor-unit amounts               | Every query is scoped by the Clerk user id                             |
+| Sentry               | Errors and traces, web and API                             | Off unless a DSN is set. No request bodies, headers, cookies or IPs    |
+
+API endpoints: `POST /api/validate` (Next.js); `GET|POST /v1/invoices`, `GET|DELETE /v1/invoices/{id}`,
+`DELETE /v1/me/data`, `GET /healthz` (Go, see [backend/README.md](backend/README.md)).
+
+| Clerk sign-in from the editor                                  | Saved invoices, served by the Go API from Neon                   |
+| -------------------------------------------------------------- | ---------------------------------------------------------------- |
+| ![Clerk sign-in](docs/evidence/img/accounts-clerk-sign-in.jpg) | ![Saved invoices](docs/evidence/img/accounts-saved-invoices.jpg) |
+
