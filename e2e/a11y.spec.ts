@@ -4,10 +4,11 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
 // WCAG 2.1 A/AA checks on every page, in the state a first-time visitor sees.
-for (const path of ["/", "/new", "/validate"]) {
-  test(`no WCAG A/AA violations on ${path}`, async ({ page }) => {
-    await page.goto(path);
-    await page.waitForLoadState("networkidle");
+for (const route of ["/", "/new", "/validate"]) {
+  test(`no WCAG A/AA violations on ${route}`, async ({ page }) => {
+    const res = await page.goto(route);
+    expect(res?.ok()).toBe(true); // never scan an error page
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     const { violations } = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
       .analyze();
