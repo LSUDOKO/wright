@@ -5,6 +5,7 @@ import { buildUbl } from "./build";
 import {
   creditNoteWithTerms,
   invoiceNumberInvoice,
+  invoiceTypeCodeInvoice,
   issueDateInvoice,
   multiCategoryInvoice,
   sellerNameInvoice,
@@ -79,4 +80,14 @@ it("BR-03 fixtures: builder output, and the invalid one lacks only the Invoice i
   const invalid = readFileSync(path.join(d, "invalid.xml"), "utf8");
   expect(invalid).toBe(valid.replace(date, ""));
   expect(invalid).toBe(buildUbl({ ...issueDateInvoice(), issueDate: "  " }));
+});
+
+it("BR-04 fixtures: builder output, and the invalid one lacks only the Invoice type code", () => {
+  const d = path.join(process.cwd(), "fixtures/rules/BR-04");
+  const valid = readFileSync(path.join(d, "valid.xml"), "utf8");
+  expect(valid).toBe(buildUbl(invoiceTypeCodeInvoice()));
+  const code = "<cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>";
+  expect(valid.split(code)).toHaveLength(2);
+  // The builder always writes a type code, so the invalid file is hand-derived: valid minus BT-3.
+  expect(readFileSync(path.join(d, "invalid.xml"), "utf8")).toBe(valid.replace(code, ""));
 });

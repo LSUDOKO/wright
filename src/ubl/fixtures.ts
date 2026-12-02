@@ -52,6 +52,11 @@ export function issueDateInvoice(): InvoiceDoc {
   return { ...sampleInvoice(), number: "NW-2026-0103" };
 }
 
+/** Plain invoice; the builder always writes the Invoice type code (BT-3) as cbc:InvoiceTypeCode 380: fixtures/rules/BR-04/valid.xml. */
+export function invoiceTypeCodeInvoice(): InvoiceDoc {
+  return { ...sampleInvoice(), number: "NW-2026-0104" };
+}
+
 /** Credit note with a due date and no IBAN: fixtures/rules/BR-61/valid.xml (payment terms, no PaymentMeans). */
 export function creditNoteWithTerms(): InvoiceDoc {
   return {
