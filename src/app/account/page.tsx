@@ -6,8 +6,10 @@ export const metadata: Metadata = { title: "Saved invoices | Invoicewright" };
 
 export default function AccountPage() {
   return (
-    <main className="mx-auto max-w-6xl px-4 py-12">
-      <h1 className="text-3xl font-semibold tracking-tight">Saved invoices</h1>
+    <main className="mx-auto max-w-6xl px-4 py-14">
+      <h1 className="text-4xl font-extrabold tracking-tight sm:text-5xl">
+        <span className="mark">Saved</span> invoices
+      </h1>
       <p className="mt-3 max-w-[65ch] text-stone-600 dark:text-stone-400">
         Invoices you saved while signed in. They are stored in your account so you can download them again.
         You can delete one, or everything, at any time.

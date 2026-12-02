@@ -17,6 +17,8 @@ own opinion.
 **Live:** [invoicewright.vercel.app](https://invoicewright.vercel.app) · Built for the Qodo
 "Build your software factory" hackathon (November–December 2026).
 
+![Invoicewright home page: cobalt doodle desk, outlined wordmark, liquid glass buttons](docs/evidence/img/ui-home-hero.jpg)
+
 | Create an invoice                                           | Check any invoice                                        |
 | ----------------------------------------------------------- | -------------------------------------------------------- |
 | ![Invoice editor with live VAT totals](docs/img/editor.png) | ![Validation result naming BR-CO-15](docs/img/check.png) |
