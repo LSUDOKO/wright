@@ -226,3 +226,47 @@ describe("BR-02: An Invoice shall have an Invoice number (BT-1)", () => {
     expect(res.failures.map((f) => f.id)).toContain("BR-02");
   });
 });
+
+describe("BR-03: An Invoice shall have an Invoice issue date (BT-2)", () => {
+  // Property: any real calendar date the editor accepts is written as cbc:IssueDate,
+  // and the official validator does not report BR-03.
+  it("any valid issue date satisfies BR-03", { timeout: 300_000 }, async () => {
+    const day = fc
+      .date({
+        min: new Date("1900-01-01T00:00:00Z"),
+        max: new Date("2099-12-31T00:00:00Z"),
+        noInvalidDate: true,
+      })
+      .map((d) => d.toISOString().slice(0, 10));
+    await fc.assert(
+      fc.asyncProperty(day, fc.constantFrom("Invoice", "CreditNote"), async (issueDate, kind) => {
+        const doc: InvoiceDoc = {
+          ...sampleInvoice(),
+          kind: kind as InvoiceDoc["kind"],
+          issueDate,
+          precedingInvoice: kind === "CreditNote" ? "NW-2026-0001" : undefined,
+        };
+        expect(docProblems(doc).filter((p) => p.field === "issueDate")).toEqual([]);
+        const xml = buildUbl(doc);
+        expect(xml).toContain(`<cbc:IssueDate>${issueDate}</cbc:IssueDate>`);
+        const res = await validateUbl(xml);
+        if (!res.ok) throw new Error(res.error);
+        expect(res.failures.map((f) => f.id)).not.toContain("BR-03");
+      }),
+      { numRuns: 25 },
+    );
+  });
+
+  it("a blank issue date is blocked in the editor and fails BR-03 in the validator", async () => {
+    const doc: InvoiceDoc = { ...sampleInvoice(), issueDate: "  " };
+    expect(docProblems(doc)).toContainEqual({
+      field: "issueDate",
+      message: "Issue date is required (BR-03).",
+    });
+    const xml = buildUbl(doc);
+    expect(xml).not.toContain("<cbc:IssueDate>");
+    const res = await validateUbl(xml);
+    if (!res.ok) throw new Error(res.error);
+    expect(res.failures.map((f) => f.id)).toContain("BR-03");
+  });
+});

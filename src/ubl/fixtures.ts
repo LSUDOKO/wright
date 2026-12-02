@@ -47,6 +47,11 @@ export function invoiceNumberInvoice(): InvoiceDoc {
   return { ...sampleInvoice(), number: "NW-2026-0102" };
 }
 
+/** Plain invoice; the builder writes the Invoice issue date (BT-2) as cbc:IssueDate: fixtures/rules/BR-03/valid.xml. */
+export function issueDateInvoice(): InvoiceDoc {
+  return { ...sampleInvoice(), number: "NW-2026-0103" };
+}
+
 /** Credit note with a due date and no IBAN: fixtures/rules/BR-61/valid.xml (payment terms, no PaymentMeans). */
 export function creditNoteWithTerms(): InvoiceDoc {
   return {

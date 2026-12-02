@@ -5,6 +5,7 @@ import { buildUbl } from "./build";
 import {
   creditNoteWithTerms,
   invoiceNumberInvoice,
+  issueDateInvoice,
   multiCategoryInvoice,
   sellerNameInvoice,
   specificationIdInvoice,
@@ -66,4 +67,16 @@ it("BR-02 fixtures: builder output, and the invalid one has only an empty Invoic
   expect(valid.split(id)).toHaveLength(2);
   const invalid = readFileSync(path.join(d, "invalid.xml"), "utf8");
   expect(invalid).toBe(valid.replace(id, "</cbc:ProfileID><cbc:ID></cbc:ID>"));
+});
+
+it("BR-03 fixtures: builder output, and the invalid one lacks only the Invoice issue date", () => {
+  const d = path.join(process.cwd(), "fixtures/rules/BR-03");
+  const valid = readFileSync(path.join(d, "valid.xml"), "utf8");
+  expect(valid).toBe(buildUbl(issueDateInvoice()));
+  const date = "<cbc:IssueDate>2026-12-01</cbc:IssueDate>";
+  expect(valid.split(date)).toHaveLength(2);
+  // A blank issue date is what the builder omits, so the invalid file is the builder's output for one.
+  const invalid = readFileSync(path.join(d, "invalid.xml"), "utf8");
+  expect(invalid).toBe(valid.replace(date, ""));
+  expect(invalid).toBe(buildUbl({ ...issueDateInvoice(), issueDate: "  " }));
 });
