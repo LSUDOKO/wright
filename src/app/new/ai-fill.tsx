@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { applyPatch, MAX_PROMPT_CHARS, type DraftPatch } from "@/ai/draft";
 import { sampleInvoice } from "@/ubl/sample";
 import { getSnapshot, parseDraft, saveDraft } from "./draft-store";
@@ -14,9 +14,12 @@ export function AiFill() {
     kind: "idle",
   });
   const latest = useRef(0);
+  // Leaving the page drops any answer still on its way.
+  useEffect(() => () => void latest.current++, []);
 
   async function fill() {
     const id = ++latest.current;
+    const startedWith = getSnapshot();
     setState({ kind: "loading" });
     let next: typeof state;
     try {
@@ -30,6 +33,11 @@ export function AiFill() {
       if (!body) throw new Error(`The server answered ${res.status}.`);
       if (!body.ok) throw new Error(body.error);
       if (id !== latest.current) return; // a newer request owns the result
+      // The draft was reset ("Start again") while waiting: do not refill it.
+      if (startedWith !== null && getSnapshot() === null) {
+        setState({ kind: "idle" });
+        return;
+      }
       // Merge into the draft as it is now, so edits made while waiting are kept where the AI is silent.
       saveDraft(applyPatch(parseDraft(getSnapshot()) ?? sampleInvoice(), body.patch));
       next = { kind: "done" };
