@@ -102,7 +102,7 @@ export default function Home() {
           </p>
         </div>
         <div aria-hidden="true" className="parallax-slow">
-          <p className="wordmark anim-wordmark mt-4 text-center text-[7.6vw] font-extrabold uppercase select-none">
+          <p className="wordmark anim-wordmark mt-4 text-center text-[7.1vw] font-extrabold uppercase select-none">
             Invoicewright
           </p>
         </div>
