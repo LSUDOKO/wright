@@ -1,0 +1,10 @@
+{
+  "rule": "BR-06",
+  "ruleText": "An Invoice shall contain the Seller name (BT-27).",
+  "source": "CEN EN 16931 UBL validation artifacts, as bundled in the KoSIT Peppol BIS 3.0.21 configuration",
+  "note": "Synthetic data. valid.xml is buildUbl(sellerNameInvoice()) (src/ubl/fixtures.ts), kept equal by src/ubl/fixtures.test.ts. invalid.xml is valid.xml without the seller's cac:PartyLegalEntity/cbc:RegistrationName (BT-27); the trade name (BT-28, cac:PartyName) is still present, which does not satisfy BR-06.",
+  "files": {
+    "valid.xml": { "valid": true },
+    "invalid.xml": { "valid": false, "mustFail": ["BR-06"] }
+  }
+}

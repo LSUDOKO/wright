@@ -32,6 +32,11 @@ export function multiCategoryInvoice(): InvoiceDoc {
   };
 }
 
+/** Plain invoice whose Seller name (BT-27) is written as RegistrationName: fixtures/rules/BR-06/valid.xml. */
+export function sellerNameInvoice(): InvoiceDoc {
+  return { ...sampleInvoice(), number: "NW-2026-0006" };
+}
+
 /** Credit note with a due date and no IBAN: fixtures/rules/BR-61/valid.xml (payment terms, no PaymentMeans). */
 export function creditNoteWithTerms(): InvoiceDoc {
   return {
