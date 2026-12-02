@@ -4,9 +4,13 @@ import { accountsEnabled, apiUrl, clerkHost } from "./src/accounts/config";
 
 // Optional accounts (Clerk + Go API) and Sentry widen the CSP only when they are configured.
 const clerk = accountsEnabled ? `https://${clerkHost()}` : "";
-const sentry = process.env.NEXT_PUBLIC_SENTRY_DSN
-  ? "https://*.ingest.sentry.io https://*.ingest.us.sentry.io"
-  : "";
+const sentry = (() => {
+  try {
+    return process.env.NEXT_PUBLIC_SENTRY_DSN ? new URL(process.env.NEXT_PUBLIC_SENTRY_DSN).origin : "";
+  } catch {
+    return "";
+  }
+})();
 const extra = (...xs: string[]) =>
   xs
     .filter(Boolean)

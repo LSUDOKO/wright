@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { Show, SignInButton, useAuth } from "@clerk/nextjs";
 import type { Dec } from "@/money/decimal";
@@ -25,11 +25,17 @@ type State =
 export function SaveButton(p: Props) {
   const { getToken } = useAuth();
   const [state, setState] = useState<State>({ kind: "idle" });
+  const latest = useRef(0);
   // A status belongs to the XML it was about: an edit hides it.
   const shown = state.kind !== "idle" && state.xml === p.xml ? state : null;
 
   async function save() {
     const xml = p.xml;
+    const run = ++latest.current;
+    // Only the most recent save may report; an older response is dropped (rule 6).
+    const finish = (s: State) => {
+      if (run === latest.current) setState(s);
+    };
     setState({ kind: "saving", xml });
     try {
       // Rule 1: integer minor units. payable is rounded to the currency exponent by src/tax.
@@ -54,9 +60,9 @@ export function SaveButton(p: Props) {
         },
       };
       await call(await getToken(), "/v1/invoices", { method: "POST", body: JSON.stringify(body) });
-      setState({ kind: "saved", xml, text: "Saved to your account." });
+      finish({ kind: "saved", xml, text: "Saved to your account." });
     } catch (e) {
-      setState({ kind: "error", xml, text: e instanceof Error ? e.message : "Saving failed." });
+      finish({ kind: "error", xml, text: e instanceof Error ? e.message : "Saving failed." });
     }
   }
 

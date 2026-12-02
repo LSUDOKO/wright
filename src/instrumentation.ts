@@ -14,6 +14,9 @@ export function register() {
       httpHeaders: false,
       httpBodies: [],
       urlQueryParams: false,
+      // Stack-frame locals and source lines could hold uploaded XML (names, VAT numbers, IBANs).
+      stackFrameVariables: false,
+      frameContextLines: 0,
     },
   });
 }
