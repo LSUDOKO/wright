@@ -12,7 +12,7 @@ export default function NewInvoicePage() {
       <p className="mt-3 max-w-[65ch] text-stone-600 dark:text-stone-400">
         Fill in the invoice. Totals and VAT update as you type. Your draft is saved in this browser only.
       </p>
-      <Editor />
+      <Editor aiFill={Boolean(process.env.GROQ_API_KEY)} />
     </main>
   );
 }
