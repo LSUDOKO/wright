@@ -374,3 +374,17 @@ describe("BR-05: An Invoice shall have an Invoice currency code (BT-5)", () => {
     }
   });
 });
+
+describe("XML-forbidden characters", () => {
+  it("drops pasted control characters so the document stays well-formed", async () => {
+    const d = sampleInvoice();
+    d.seller.name = "Northwind\vStudio\u0000 BV";
+    d.lines[0].name = "Design\u0007 work\tand\nreview";
+    const xml = buildUbl(d);
+    expect(xml).toContain("NorthwindStudio BV");
+    expect(xml).toContain("Design work\tand\nreview");
+    expect(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(xml)).toBe(false);
+    const result = await validateUbl(xml);
+    expect(result.ok).toBe(true);
+  }, 30_000);
+});

@@ -18,8 +18,21 @@ const NS = {
 const CUSTOMIZATION_ID = "urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0";
 const PROFILE_ID = "urn:fdc:peppol.eu:2017:poacc:billing:01:1.0";
 
+/** XML 1.0 allows tab, LF and CR but no other C0 control (and not U+FFFE/U+FFFF). */
+function xmlChar(c: string): boolean {
+  const n = c.codePointAt(0) ?? 0;
+  return n >= 0x20 ? n !== 0xfffe && n !== 0xffff : n === 0x9 || n === 0xa || n === 0xd;
+}
+
+/** Escapes text for XML and drops characters XML 1.0 forbids (pasted text, e.g. Word's vertical tab, can carry them). */
 function esc(s: string): string {
-  return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  return [...s]
+    .filter(xmlChar)
+    .join("")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
 /** PEPPOL-EN16931-R008: never write an empty element, so optional values are skipped when blank. */
