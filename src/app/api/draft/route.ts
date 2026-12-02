@@ -4,18 +4,26 @@ export const runtime = "nodejs";
 
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
 
-// ponytail: per-instance limit, resets on cold start; move to a shared store if abuse shows up.
+// ponytail: per-instance limits, reset on cold start; move to a shared store if abuse shows up.
+// The site-wide cap bounds Groq spend even if a client rotates the address it appears from.
 const WINDOW_MS = 60_000;
-const MAX_PER_WINDOW = 10;
+const MAX_PER_CLIENT = 10;
+const MAX_PER_SITE = 120;
 const hits = new Map<string, number[]>();
+let site: number[] = [];
 
 function limited(ip: string): boolean {
   const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  const fresh = (ts: number[]) => ts.filter((t) => now - t < WINDOW_MS);
+  site = fresh(site);
+  if (site.length >= MAX_PER_SITE) return true;
+  if (hits.size > 5000) for (const [k, ts] of hits) if (!fresh(ts).length) hits.delete(k);
+  const recent = fresh(hits.get(ip) ?? []);
+  if (recent.length >= MAX_PER_CLIENT) return true;
   recent.push(now);
   hits.set(ip, recent);
-  if (hits.size > 5000) hits.clear();
-  return recent.length > MAX_PER_WINDOW;
+  site.push(now);
+  return false;
 }
 
 const fail = (status: number, error: string) => Response.json({ ok: false, error }, { status });
@@ -28,7 +36,8 @@ const fail = (status: number, error: string) => Response.json({ ok: false, error
 export async function POST(request: Request): Promise<Response> {
   const key = process.env.GROQ_API_KEY;
   if (!key) return fail(503, "AI fill is not turned on for this site.");
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "local";
+  // On Vercel, x-real-ip is set by the platform; the site-wide cap covers anything else.
+  const ip = request.headers.get("x-real-ip") || "unknown";
   if (limited(ip)) return fail(429, "Too many AI requests. Wait a minute and try again.");
 
   const body = (await request.json().catch(() => null)) as { text?: unknown } | null;
@@ -63,6 +72,8 @@ export async function POST(request: Request): Promise<Response> {
   const data = (await res.json().catch(() => null)) as {
     choices?: { message?: { content?: string } }[];
   } | null;
-  const parsed = parsePatch(data?.choices?.[0]?.message?.content ?? "");
+  const content = data?.choices?.[0]?.message?.content;
+  if (typeof content !== "string") return fail(502, "The AI service sent an unreadable answer.");
+  const parsed = parsePatch(content);
   return parsed.ok ? Response.json({ ok: true, patch: parsed.patch }) : fail(422, parsed.error);
 }
