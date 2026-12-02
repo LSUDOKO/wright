@@ -121,5 +121,5 @@ What still needs help, if anything: adding the rule in Qodo Review Standards (ou
   `/lsudoko/wright/src/app/`, state `active`. The rules list now shows 6 active user rules.
   ![Qodo rules list with the new rule](img/day-05-qodo-rules.jpg)
 - **AGENTS.md:** the rule 6 text and the candidate B wording for rule 1 are in a separate PR on
-  branch `docs/agents-rule-6`.
+  branch `docs/agents-rule-6`, merged as PR #47.
 - Name and email in the screenshots are blacked out.
