@@ -2,7 +2,14 @@
 
 Challenge: Discussion #6. Evidence collected 2026-12-01 ~23:30 UTC (2026-12-02 local time).
 
-**Status: INCOMPLETE.** The trigger and workflow are written and reviewed, but **the automation has
+**Status: PARTIAL** (updated 2026-12-02 06:30 UTC). The workflow is on `main` (PR #20) and, since
+PR #31, runs on a Claude subscription token (`CLAUDE_CODE_OAUTH_TOKEN`) as well as an API key. It
+has still **never run in Actions**: the secret and the Claude GitHub App are not set up yet. The
+same agent prompt and allow-list did run twice from the maintainer's local Claude Code CLI on fresh
+tickets (#29: blocker reported; #36: PR #37 merged), see [final.md](final.md). The original
+write-up below describes the state on 2026-12-01.
+
+**Original status (2026-12-01): INCOMPLETE.** The trigger and workflow are written and reviewed, but **the automation has
 never run**: the workflow is not on `main`, the `ANTHROPIC_API_KEY` secret is not set, and no ticket
 was labelled. Step 3 ("Try it") has not happened.
 

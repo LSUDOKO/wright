@@ -5,7 +5,7 @@
   returns 404 there. The agent's `vercel deploy --prod` was refused by its permission classifier.
   Deploying is item 1 in [HUMAN_TODO](HUMAN_TODO.md).
 - **Releases:** v0.1.0, v0.2.0 and v0.3.0 are tagged from `main` (see [CHANGELOG](../CHANGELOG.md)).
-  v1.0.0 is left for you, after the final factory run.
+  v1.0.0 is left for you, after the production deploy.
 
 ## Checks on `main` (143ecfd), run by the test-runner agent
 
@@ -28,22 +28,23 @@ Other checks run tonight:
 
 ## Phases and challenge days
 
-| Item                                               | Status                                                | Evidence                                    |
-| -------------------------------------------------- | ----------------------------------------------------- | ------------------------------------------- |
-| Product: check page, builder, editor, XML + PDF    | DONE (live after you deploy)                          | PRs #11, #14, #18                           |
-| Factory: coverage, rules-to-issues, agent workflow | DONE in code; the workflow has never run (no API key) | PR #20, [factory README](factory/README.md) |
-| Quality: CodeQL, axe, Lighthouse, Qodo on every PR | DONE                                                  | PRs #16, #22                                |
-| README, screenshots, repo homepage and topics      | DONE                                                  | PR #26                                      |
-| Checkly checks as code                             | PARTIAL: never run on Checkly (needs login)           | PR #24, `__checks__/`                       |
-| Days 2, 3, 12                                      | DONE                                                  | [evidence index](evidence/README.md)        |
-| Days 1, 5–11, 13, 18, 20                           | PARTIAL                                               | [evidence index](evidence/README.md)        |
-| Days 4, 14–17, 19                                  | INCOMPLETE (portal, account, API key or your post)    | [evidence index](evidence/README.md)        |
-| Final: fresh setup                                 | DONE                                                  | [evidence/final.md](evidence/final.md)      |
-| Final: fresh-ticket factory run                    | INCOMPLETE: not run, as instructed                    | HUMAN_TODO item 2                           |
+| Item                                               | Status                                                                               | Evidence                                    |
+| -------------------------------------------------- | ------------------------------------------------------------------------------------ | ------------------------------------------- |
+| Product: check page, builder, editor, XML + PDF    | DONE (live after you deploy)                                                         | PRs #11, #14, #18                           |
+| Factory: coverage, rules-to-issues, agent workflow | DONE in code; the workflow has never run (no API key)                                | PR #20, [factory README](factory/README.md) |
+| Quality: CodeQL, axe, Lighthouse, Qodo on every PR | DONE                                                                                 | PRs #16, #22                                |
+| README, screenshots, repo homepage and topics      | DONE                                                                                 | PR #26                                      |
+| Checkly checks as code                             | PARTIAL: never run on Checkly (needs login)                                          | PR #24, `__checks__/`                       |
+| Days 2, 3, 12                                      | DONE                                                                                 | [evidence index](evidence/README.md)        |
+| Days 1, 5–11, 13, 18, 20                           | PARTIAL                                                                              | [evidence index](evidence/README.md)        |
+| Day 4                                              | PARTIAL: agent ran from the local CLI, not yet from Actions                          | [day-04.md](evidence/day-04.md)             |
+| Days 14–17, 19                                     | INCOMPLETE (portal, account, API key or your post)                                   | [evidence index](evidence/README.md)        |
+| Final: fresh setup                                 | DONE                                                                                 | [evidence/final.md](evidence/final.md)      |
+| Final: fresh-ticket factory run                    | DONE after the maintainer asked: local Claude CLI, #29 blocker, #36 merged as PR #37 | [evidence/final.md](evidence/final.md)      |
 
 ## Pull requests
 
-**Merged tonight:** #18 editor, #20 factory automation, #22 accessibility checks, #23 evidence for
+**Merged tonight:** #31 agent workflow on a Claude subscription token, #37 BR-06 (factory run), #18 editor, #20 factory automation, #22 accessibility checks, #23 evidence for
 days 1–10, #24 evidence for days 11–20 with the skill and Checkly checks, #26 README. Every one was
 merged with `ci` and `tax-guard` green and a completed Qodo review on its head commit, with every
 valid finding fixed. Earlier: #2, #11, #14, #16.
@@ -72,15 +73,16 @@ No dismissals or "mark implemented" writes were made in Qodo.
 [HUMAN_TODO.md](HUMAN_TODO.md), in priority order, with exact commands:
 
 1. deploy;
-2. the final factory run, after 3. the API key and 4. the Claude GitHub App;
-3. post the Discussion replies before **2026-12-03 07:59 UTC**;
-4. publish the Day 15 post;
-5. then reviews, portal steps and housekeeping.
+2. decide how BR-01 is covered (#29);
+3. optionally the `CLAUDE_CODE_OAUTH_TOKEN` secret and 4. the Claude GitHub App, so the agent runs from Actions;
+4. post the Discussion replies before **2026-12-03 07:59 UTC**;
+5. publish the Day 15 post;
+6. then reviews, portal steps and housekeeping.
 
 ## Not verified
 
 - The production deploy of the current code (blocked, see above).
-- The agent workflow (`agent.yml`) has never run.
+- The agent workflow (`agent.yml`) has never run in Actions; its prompt ran from the local CLI.
 - The Checkly checks have never run on Checkly.
 - The Mermaid diagrams were not render-checked on GitHub.
 - The fresh setup ran on the author's machine, which already had Chromium cached and part of the
