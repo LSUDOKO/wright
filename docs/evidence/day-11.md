@@ -114,3 +114,20 @@ Anything still unhelpful or useful feedback lost: INCOMPLETE
 Keep, adjust, or undo, and why: INCOMPLETE
 If blocked, the intended setup and what stopped me: the configuration change and the re-run need the Qodo portal and a PR comment, which I (the maintainer) do by hand; intended instructions are in docs/evidence/day-11.md.
 ```
+
+## Update 2026-12-02: configuration applied; same-code re-review not possible
+
+- **Before:** Qodo portal → Configurations → Repository `LSUDOKO/wright` → Custom instructions:
+  both the issue finding agent and the rule enforcer agent boxes were empty (workspace default,
+  preset "Recall").
+  ![Before: empty repo instructions](img/day-11-qodo-config-before.jpg)
+- **After:** the three instructions above were saved in the **issue finding agent** box at
+  **repository scope only** (the portal marks it "Overridden"; workspace and other repositories
+  unchanged). The rule enforcer box was left empty.
+  ![After: repo instructions saved](img/day-11-qodo-config-after.jpg)
+- **Re-run on PR #14:** `/review` was commented
+  (<https://github.com/LSUDOKO/wright/pull/14#issuecomment-7339159691>). Qodo recorded the
+  session as `skipped` at `9a5c32c`, because PR #14 is already merged. The earlier findings (16,
+  all `implemented`) are unchanged. **So the same-code before/after comparison is INCOMPLETE**:
+  it needs an open PR that was reviewed before the change. The new instructions apply to reviews
+  started after 2026-12-02 08:20 UTC.

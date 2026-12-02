@@ -102,4 +102,4 @@ Did the task meet my quality gate? Why or why not? #14: yes for findings and che
 
 ## Update 2026-12-02: severity mapping written down
 
-`docs/factory/quality-gate.md` now has a "Severity mapping" table: Qodo `action_required` = High and `remediation_recommended` = Medium both block merge until fixed or dismissed with a reason; `informational` = Low does not block and is listed in the PR. The factory's merge script already applied exactly this rule (it holds on any open `action_required` or `remediation_recommended` finding).
+`docs/factory/quality-gate.md` now has a "Severity mapping" table: Qodo `action_required` = High and `remediation_recommended` = Medium both block merge until fixed or dismissed with a reason; `informational` = Low does not block and is listed in the PR. The merge helper used in this session (a local script, not committed to the repo) applied the same rule: it held on any open `action_required` or `remediation_recommended` finding.

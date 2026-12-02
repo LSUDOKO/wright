@@ -65,11 +65,11 @@ Blocker, exact step and redacted error, if any: step 1, Arnica SSO sign-in and t
 
 | Severity | Where                                  | Finding                                            | Action                                                                                                                           |
 | -------- | -------------------------------------- | -------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Medium   | `.github/workflows/ci.yml#L22`, `#L57` | GitHub Actions artipacked                          | Fixed in PR #44: `persist-credentials: false`                                                                                    |
-| Medium   | `.github/workflows/codeql.yml#L22`     | artipacked                                         | Fixed in PR #44                                                                                                                  |
+| Medium   | `.github/workflows/ci.yml#L22`, `#L57` | GitHub Actions artipacked                          | Fix in PR #44 (open until merged): `persist-credentials: false`                                                                  |
+| Medium   | `.github/workflows/codeql.yml#L22`     | artipacked                                         | Fix in PR #44 (open until merged)                                                                                                |
 | Medium   | `.github/workflows/agent.yml#L97`      | artipacked                                         | Kept: the agent job pushes its branch; it runs only after a human adds `ready-for-agent`                                         |
 | Medium   | `.github/workflows/tax-guard.yml#L7`   | Dangerous workflow trigger (`pull_request_target`) | Kept on purpose: runs from the base branch so a PR cannot edit the guard; never checks out PR code; `persist-credentials: false` |
-| Low      | `src/validate/engine.ts#L70`           | Non-literal RegExp                                 | Fixed in PR #44: the `.` in the namespace prefix is escaped, with a test                                                         |
+| Low      | `src/validate/engine.ts#L70`           | Non-literal RegExp                                 | Fix in PR #44: the namespace attribute is matched by name, no RegExp built from input; with a test                               |
 
 ![Arnica SAST findings](img/day-16-arnica-sast.jpg)
 
