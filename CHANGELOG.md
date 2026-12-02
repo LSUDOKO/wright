@@ -7,6 +7,11 @@ versions follow [SemVer](https://semver.org/).
 
 ### Added
 
+- BR-05 (Invoice currency code, BT-5): builder-generated fixture under `fixtures/rules/BR-05/`
+  (invalid = no `cbc:DocumentCurrencyCode`, judged by both layers because UBL's XML Schema makes it
+  optional), a property test that every generated invoice and credit note in every offered currency
+  carries exactly one matching currency code and passes BR-05, and a test that a document without
+  one fails BR-05 (#35).
 - BR-04 (Invoice type code, BT-3): builder-generated fixture under `fixtures/rules/BR-04/` (invalid =
   no `cbc:InvoiceTypeCode`, judged by both layers because UBL's XML Schema makes it optional), a
   property test that every generated invoice and credit note carries exactly one type code (380 / 381)

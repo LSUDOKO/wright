@@ -57,6 +57,11 @@ export function invoiceTypeCodeInvoice(): InvoiceDoc {
   return { ...sampleInvoice(), number: "NW-2026-0104" };
 }
 
+/** Plain invoice; the builder writes the Invoice currency code (BT-5) as cbc:DocumentCurrencyCode EUR: fixtures/rules/BR-05/valid.xml. */
+export function currencyCodeInvoice(): InvoiceDoc {
+  return { ...sampleInvoice(), number: "NW-2026-0105" };
+}
+
 /** Credit note with a due date and no IBAN: fixtures/rules/BR-61/valid.xml (payment terms, no PaymentMeans). */
 export function creditNoteWithTerms(): InvoiceDoc {
   return {

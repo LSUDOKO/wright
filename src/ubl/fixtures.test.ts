@@ -4,6 +4,7 @@ import { expect, it } from "vitest";
 import { buildUbl } from "./build";
 import {
   creditNoteWithTerms,
+  currencyCodeInvoice,
   invoiceNumberInvoice,
   invoiceTypeCodeInvoice,
   issueDateInvoice,
@@ -89,5 +90,15 @@ it("BR-04 fixtures: builder output, and the invalid one lacks only the Invoice t
   const code = "<cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>";
   expect(valid.split(code)).toHaveLength(2);
   // The builder always writes a type code, so the invalid file is hand-derived: valid minus BT-3.
+  expect(readFileSync(path.join(d, "invalid.xml"), "utf8")).toBe(valid.replace(code, ""));
+});
+
+it("BR-05 fixtures: builder output, and the invalid one lacks only the Invoice currency code", () => {
+  const d = path.join(process.cwd(), "fixtures/rules/BR-05");
+  const valid = readFileSync(path.join(d, "valid.xml"), "utf8");
+  expect(valid).toBe(buildUbl(currencyCodeInvoice()));
+  const code = "<cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>";
+  expect(valid.split(code)).toHaveLength(2);
+  // The builder always writes a currency code, so the invalid file is hand-derived: valid minus BT-5.
   expect(readFileSync(path.join(d, "invalid.xml"), "utf8")).toBe(valid.replace(code, ""));
 });

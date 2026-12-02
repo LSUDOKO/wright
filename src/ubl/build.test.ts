@@ -1,5 +1,6 @@
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
+import { CURRENCIES } from "@/money/currency";
 import { validateUbl } from "@/validate/engine";
 import type { VatCategory } from "@/tax/categories";
 import { vatBreakdown } from "@/tax/breakdown";
@@ -317,6 +318,59 @@ describe("BR-04: An Invoice shall have an Invoice type code (BT-3)", () => {
       const res = await validateUbl(xml);
       if (!res.ok) throw new Error(res.error);
       expect(res.failures.map((f) => f.id)).toContain("BR-04");
+    }
+  });
+});
+
+describe("BR-05: An Invoice shall have an Invoice currency code (BT-5)", () => {
+  // Property: for every currency the editor offers, on an invoice or a credit note, the builder
+  // writes exactly one cbc:DocumentCurrencyCode equal to that currency, every amount carries the
+  // same currencyID, and the official validator does not report BR-05.
+  it("every generated invoice and credit note satisfies BR-05", { timeout: 300_000 }, async () => {
+    await fc.assert(
+      fc.asyncProperty(
+        fc.constantFrom(...(Object.keys(CURRENCIES) as (keyof typeof CURRENCIES)[])),
+        fc.constantFrom("Invoice", "CreditNote"),
+        async (currency, kind) => {
+          const doc: InvoiceDoc = {
+            ...sampleInvoice(),
+            currency,
+            kind: kind as InvoiceDoc["kind"],
+            precedingInvoice: kind === "CreditNote" ? "NW-2026-0001" : undefined,
+          };
+          expect(docProblems(doc).filter((p) => p.field === "currency")).toEqual([]);
+          const xml = buildUbl(doc);
+          expect(xml.split("<cbc:DocumentCurrencyCode>")).toHaveLength(2);
+          expect(xml).toContain(`<cbc:DocumentCurrencyCode>${currency}</cbc:DocumentCurrencyCode>`);
+          const ids = [...xml.matchAll(/currencyID="([^"]*)"/g)].map((m) => m[1]);
+          expect(ids.length).toBeGreaterThan(0);
+          expect(new Set(ids)).toEqual(new Set([currency]));
+          const res = await validateUbl(xml);
+          if (!res.ok) throw new Error(res.error);
+          expect(res.failures.map((f) => f.id)).not.toContain("BR-05");
+        },
+      ),
+      { numRuns: 25 },
+    );
+  });
+
+  it("a document without a currency code fails BR-05 in the validator", async () => {
+    for (const kind of ["Invoice", "CreditNote"] as const) {
+      const xml = buildUbl({
+        ...sampleInvoice(),
+        kind,
+        precedingInvoice: kind === "CreditNote" ? "NW-2026-0001" : undefined,
+      }).replace(/<cbc:DocumentCurrencyCode>[A-Z]{3}<\/cbc:DocumentCurrencyCode>/, "");
+      expect(xml).not.toContain("<cbc:DocumentCurrencyCode>");
+      const res = await validateUbl(xml);
+      if (!res.ok) throw new Error(res.error);
+      expect(res.failures.map((f) => f.id)).toContain("BR-05");
+    }
+  });
+
+  it("the editor blocks an unsupported currency before building", () => {
+    for (const currency of ["", "XXX", "toString"]) {
+      expect(docProblems({ ...sampleInvoice(), currency }).map((p) => p.field)).toContain("currency");
     }
   });
 });

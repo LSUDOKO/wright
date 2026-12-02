@@ -1,0 +1,10 @@
+{
+  "rule": "BR-05",
+  "ruleText": "An Invoice shall have an Invoice currency code (BT-5).",
+  "source": "CEN EN 16931 UBL validation artifacts, as bundled in the KoSIT Peppol BIS 3.0.21 configuration",
+  "note": "Synthetic data. valid.xml is buildUbl(currencyCodeInvoice()) (src/ubl/fixtures.ts), kept equal by src/ubl/fixtures.test.ts. invalid.xml is valid.xml without cbc:DocumentCurrencyCode (BT-5); the amounts keep currencyID=\"EUR\". UBL's XML Schema makes DocumentCurrencyCode optional, so the document still passes the XSD check and both layers judge BR-05 (normalize-space(cbc:DocumentCurrencyCode) != ''). PEPPOL-EN16931-R051 (amounts' currencyID must equal the document currency) fires too, in both layers; only BR-05 is required. The builder always writes the editor's currency, so it cannot produce this case itself.",
+  "files": {
+    "valid.xml": { "valid": true },
+    "invalid.xml": { "valid": false, "mustFail": ["BR-05"] }
+  }
+}
