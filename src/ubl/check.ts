@@ -23,8 +23,52 @@ function withinR120(quantity: string, price: string, net: ReturnType<typeof line
   return compare(abs, parseDec("0.02")) <= 0;
 }
 
+/**
+ * True when text holds a character XML 1.0 cannot carry: a C0 control other than tab, LF and CR,
+ * U+FFFE/U+FFFF, or a lone surrogate. Pasted text (e.g. Word's vertical tab) can carry them.
+ */
+function hasNonXmlChar(s: string): boolean {
+  for (const c of s) {
+    const n = c.codePointAt(0) ?? 0;
+    const control = n < 0x20 && n !== 0x9 && n !== 0xa && n !== 0xd;
+    if (control || (n >= 0xd800 && n <= 0xdfff) || n === 0xfffe || n === 0xffff) return true;
+  }
+  return false;
+}
+
+/** "lines.0.name" -> "Line 1 name", "seller.vatId" -> "Seller vat id": readable without the form. */
+function fieldLabel(path: string): string {
+  const words = path
+    .replace(/^lines\.(\d+)/, (_, i) => `line ${Number(i) + 1}`)
+    .split(".")
+    .join(" ")
+    .replace(/([a-z])([A-Z])/g, "$1 $2")
+    .toLowerCase();
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
 export function docProblems(doc: InvoiceDoc): Problem[] {
   const p: Problem[] = [];
+  // Well-formed output: every text field the builder writes must be legal XML 1.0 text.
+  // Skip what the builder does not write as given: whitespace leaves the IBAN, and the exemption
+  // reason is only written for an exempt (E) line.
+  const written = (path: string, v: string) =>
+    path === "iban"
+      ? v.replace(/\s+/g, "")
+      : path === "exemptionReason" && !doc.lines.some((l) => l.category === "E")
+        ? ""
+        : v;
+  const walk = (v: unknown, path: string) => {
+    if (typeof v === "string") {
+      if (hasNonXmlChar(written(path, v)))
+        p.push({
+          field: path,
+          message: `${fieldLabel(path)}: remove the hidden control or broken character (pasted text?).`,
+        });
+    } else if (v && typeof v === "object")
+      for (const [k, x] of Object.entries(v)) walk(x, path ? `${path}.${k}` : k);
+  };
+  walk(doc, "");
   // Every message names the official rule it protects, so the user can look it up.
   const need = (field: string, value: string | undefined, label: string, rule?: string) => {
     if (!value?.trim()) p.push({ field, message: `${label} is required${rule ? ` (${rule})` : ""}.` });

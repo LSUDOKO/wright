@@ -23,6 +23,14 @@ Items the agent cannot or must not do, most urgent first. Deadline for the final
    INCOMPLETE once you have done the matching step.
 6. **Publish the Day 15 post** from `docs/evidence/day-15.md` (tag Qodo) and post its link.
 
+7a. **Redeploy production before filming the video.** Production was last deployed by hand, before
+the new UI (#62), the Outfit type (#64) and the Dependabot updates. Run `vercel deploy --prod`
+from an up-to-date `main`, then open `/`, `/new` and `/validate`.
+7b. **Open Qodo finding on `src/tax/breakdown.ts` (found on #49):** "Yen invoices can charge the
+wrong VAT". VAT is rounded to the currency exponent (0 for JPY) where BR-CO-17 asks for two
+decimals. It is under the protected path, so it needs your decision and the `tax-approved`
+label. Listed in README → Known limitations.
+
 ## Review my decisions
 
 - **Arnica licence findings (Day 16).** 42 SCA/licence rows, mostly `@img/sharp-*` (LGPL-3.0-or-later, optional Next.js image binaries). Accept as dynamic use, or set `images.unoptimized` and drop `sharp`.

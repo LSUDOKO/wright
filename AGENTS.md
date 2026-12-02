@@ -5,7 +5,10 @@ Billing 3.0 e-invoices (UBL 2.1 XML + PDF) and to check any UBL invoice against 
 business rules. It is built by **the Wrightshop**: an agent software factory whose backlog comes
 from the official business rules and whose definition of done is the official validator.
 
-Stateless server, no accounts, no database. Drafts live in the browser (localStorage).
+Anonymous and stateless by default: drafts live in the browser (localStorage) and validation stores
+nothing. Optional accounts (Clerk) save invoices through the Go API in `backend/` (Neon Postgres).
+They are on only when their env vars are set. The Go API never computes tax or money; that stays
+in `src/tax` behind the protected path.
 
 ## Layout
 
@@ -17,6 +20,8 @@ Stateless server, no accounts, no database. Drafts live in the browser (localSto
 | `src/pdf/`               | PDF rendering                                                             |
 | `src/validate/`          | Runs the official Schematron rules (SaxonJS, compiled SEF)                |
 | `src/app/`               | Next.js App Router pages and API routes                                   |
+| `src/accounts/`          | Optional sign-in (Clerk) and calls to the Go API                          |
+| `backend/`               | Go API: saved invoices in Neon Postgres (`go test ./...`)                 |
 | `fixtures/rules/<RULE>/` | One folder per business rule: `valid.xml`, `invalid.xml`, `scenario.json` |
 | `factory/`               | Factory scripts (artifacts, oracle, coverage, rules-to-issues)            |
 | `artifacts/`             | Downloaded validation artifacts. Never committed; only the lock file      |

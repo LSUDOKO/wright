@@ -10,14 +10,14 @@ import { docProblems, type Problem } from "@/ubl/check";
 import type { InvoiceDoc, Line, Party } from "@/ubl/model";
 import { sampleInvoice } from "@/ubl/sample";
 import type { ValidationResult } from "@/validate/types";
+import { accountsEnabled } from "@/accounts/config";
+import { SaveButton } from "@/accounts/save-button";
 import { getServerSnapshot, getSnapshot, parseDraft, saveDraft, subscribe } from "./draft-store";
 
 const input =
-  "w-full rounded-md border border-stone-300 bg-white px-2.5 py-1.5 text-sm text-stone-900 focus:outline-2 focus:outline-emerald-700 aria-[invalid=true]:border-red-600 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100";
-const button =
-  "rounded-md px-4 py-2.5 text-sm font-medium active:translate-y-px disabled:cursor-not-allowed disabled:opacity-50";
-const primary = `${button} bg-emerald-800 text-white hover:bg-emerald-900`;
-const secondary = `${button} border border-stone-300 hover:bg-stone-100 dark:border-stone-700 dark:hover:bg-stone-900`;
+  "w-full rounded-md border border-stone-300 bg-white px-2.5 py-1.5 text-sm text-stone-900 focus:outline-2 focus:outline-cobalt aria-[invalid=true]:border-red-600 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100";
+const primary = "btn-glass btn-sm";
+const secondary = "btn-glass btn-light btn-sm";
 
 const UNITS = [
   ["C62", "Piece"],
@@ -345,6 +345,17 @@ export function Editor() {
             >
               {shown.kind === "loading" ? "Checking…" : "Check with official rules"}
             </button>
+            {accountsEnabled && xml && t && (
+              <SaveButton
+                number={doc.number}
+                kind={doc.kind}
+                currency={doc.currency}
+                payable={t.payable}
+                xml={xml}
+                verdict={shown.kind === "done" ? shown.result : null}
+                className={secondary}
+              />
+            )}
           </div>
 
           <div aria-live="polite">

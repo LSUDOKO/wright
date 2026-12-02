@@ -17,13 +17,16 @@
     "oracle": "node --import tsx factory/scripts/oracle.ts",
     "coverage": "node --import tsx factory/scripts/coverage.ts",
     "rules-to-issues": "node --import tsx factory/scripts/rules-to-issues.ts",
+    "qodo-stats": "bash factory/scripts/qodo-stats.sh",
     "check": "pnpm lint && pnpm typecheck && pnpm test"
   },
   "dependencies": {
+    "@clerk/nextjs": "^7.10.11",
+    "@sentry/nextjs": "^11.21.0",
     "next": "16.4.6",
     "pdf-lib": "^1.17.1",
     "react": "19.3.1",
-    "react-dom": "19.3.0",
+    "react-dom": "19.3.1",
     "saxon-js": "2.7.0",
     "zod": "^4.6.7"
   },
