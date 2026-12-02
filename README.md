@@ -166,3 +166,16 @@ The 11 open findings are 6 informational ones and 5 the maintainer kept open on 
 [Known limitations](#known-limitations)). PR #49, a closed re-review experiment on the code of PR #14,
 is left out of the totals; its one `action_required` finding is listed below too.
 
+## Where a human stepped in
+
+The factory does not run itself, and this README does not pretend it does.
+
+1. **Triage.** A human picks which generated tickets the agent works.
+2. **Blockers.** When the BR-01 run stopped, the human chose how to cover the rule.
+3. **VAT code.** Since PR #14, only the human adds the `tax-approved` label to `src/tax/**` changes.
+   PR #14 itself was approved by the agent under a one-time pre-authorisation, disclosed in
+   [the PR](https://github.com/LSUDOKO/wright/pull/14).
+4. **Merges.** The human merges after CI and Qodo are green on the head commit.
+5. **Trigger.** The agent ran as the maintainer's Claude Code CLI with the workflow's prompt. The
+   Actions trigger (`ready-for-agent` label) needs a token secret that is not set yet.
+
