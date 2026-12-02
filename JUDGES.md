@@ -56,3 +56,7 @@ pnpm coverage             # EN16931: 9/979 covered (2 app-only); PEPPOL: 0/165; 
 
 CI runs the same on every PR: [Actions](https://github.com/LSUDOKO/wright/actions/workflows/ci.yml).
 
+## What is not done
+
+See [README → Known limitations](README.md#known-limitations) and
+[README → Where a human stepped in](README.md#where-a-human-stepped-in).
