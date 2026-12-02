@@ -3,6 +3,7 @@
 **E-invoices built by agents, approved by the official validator.**
 
 [![CI](https://github.com/LSUDOKO/wright/actions/workflows/ci.yml/badge.svg)](https://github.com/LSUDOKO/wright/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/LSUDOKO/wright/actions/workflows/codeql.yml/badge.svg)](https://github.com/LSUDOKO/wright/actions/workflows/codeql.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Peppol BIS 3.0.21](https://img.shields.io/badge/Peppol%20BIS-3.0.21-0b5cad)
 ![EN 16931](https://img.shields.io/badge/EN-16931-0b5cad)
@@ -13,7 +14,24 @@ plain language. It is built by **the Wrightshop**, an agent software factory who
 the official business rules and whose definition of done is the official validator, not the agent's
 own opinion.
 
-> Work in progress for the Qodo "Build your software factory" hackathon (November–December 2026).
+**Live:** [invoicewright.vercel.app](https://invoicewright.vercel.app) · Built for the Qodo
+"Build your software factory" hackathon (November–December 2026).
+
+| Create an invoice                                           | Check any invoice                                        |
+| ----------------------------------------------------------- | -------------------------------------------------------- |
+| ![Invoice editor with live VAT totals](docs/img/editor.png) | ![Validation result naming BR-CO-15](docs/img/check.png) |
+
+<sub>Screenshots from the production build (`pnpm build && pnpm start`), synthetic data.</sub>
+
+## What it does
+
+- **Create** an Invoice or Credit Note with VAT categories S, Z, E and AE. Totals and the VAT
+  breakdown update as you type, using integer minor-unit money with one rounding place.
+- **Download** UBL 2.1 XML (Peppol BIS 3.0 CustomizationID) and a readable PDF.
+- **Check** any UBL invoice, pasted or uploaded, against the official CEN EN 16931 and Peppol BIS
+  3.0.21 Schematron rules. Every failure shows its official rule ID and text.
+- **No accounts, no database.** Drafts stay in your browser; checked XML is not stored.
+- **Accessible:** axe WCAG 2.1 A/AA checks run in CI; Lighthouse 98–100 in every category.
 
 ## Why
 
@@ -35,6 +53,26 @@ independent layers that run the same rule files:
 1. **In the app**: SaxonJS runs the official XSLT, compiled to SEF (`POST /api/validate`).
 2. **In CI**: the KoSIT reference validator (Java) runs XML Schema + the same XSLT. CI fails if the
    two layers disagree on any fixture or official example.
+
+## The Wrightshop factory
+
+```mermaid
+flowchart LR
+  A[Official XSLT rules<br/>pinned, SHA-256] --> B[pnpm coverage]
+  B --> C[pnpm rules-to-issues<br/>one issue per rule]
+  C -->|human triages,<br/>adds ready-for-agent| D[Agent workflow<br/>Claude Code]
+  D --> E[PR: fixture + code<br/>Closes #N]
+  E --> F{Quality gate}
+  F -->|CI: lint, types, tests,<br/>E2E, KoSIT oracle| G[Merge]
+  F -->|Qodo review:<br/>no valid High/Medium| G
+  F -->|src/tax/**: human<br/>tax-approved label| G
+```
+
+![Business rule coverage](docs/factory/coverage.svg)
+
+Coverage counts rules with a fixture in `fixtures/rules/<RULE-ID>/` that both validation layers agree
+on. The backlog is the rest. Details: [docs/factory/README.md](docs/factory/README.md),
+[quality gate](docs/factory/quality-gate.md), [challenge evidence](docs/evidence/).
 
 ## Quick start
 

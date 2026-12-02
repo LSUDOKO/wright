@@ -2,7 +2,7 @@ import Link from "next/link";
 
 export default function Home() {
   return (
-    <main className="mx-auto max-w-5xl px-4">
+    <main className="mx-auto max-w-6xl px-4">
       <section className="grid gap-10 py-16 md:grid-cols-[3fr_2fr] md:py-24">
         <div>
           <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">
