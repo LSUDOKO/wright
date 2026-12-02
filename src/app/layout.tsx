@@ -1,18 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Geist_Mono, Syne } from "next/font/google";
+import { JetBrains_Mono, Outfit } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import { Logo } from "@/brand/logo";
 import { AccountNav } from "@/accounts/account-nav";
 import { accountsEnabled } from "@/accounts/config";
 import "./globals.css";
 
-const syne = Syne({
-  variable: "--font-syne",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-});
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+// Same type as the BoardLoop site: Outfit (variable 100-900) for text, JetBrains Mono for amounts and XML.
+const outfit = Outfit({ variable: "--font-outfit", subsets: ["latin"] });
+const jetbrainsMono = JetBrains_Mono({ variable: "--font-jetbrains-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "Invoicewright: EN 16931 / Peppol e-invoices",
@@ -27,7 +24,7 @@ const nav = [
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   const page = (
-    <html lang="en" className={`${syne.variable} ${geistMono.variable} h-full antialiased`}>
+    <html lang="en" className={`${outfit.variable} ${jetbrainsMono.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col">
         <header className="glass-bar sticky top-0 z-40">
           <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4">
