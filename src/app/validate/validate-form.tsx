@@ -163,7 +163,7 @@ function FailureList({ title, items }: { title: string; items: RuleFailure[] }) 
             <span className="font-mono text-sm font-medium">{f.id}</span>
             <div>
               <p className="text-sm">{f.message}</p>
-              <p className="mt-0.5 font-mono text-xs break-all text-stone-500 dark:text-stone-400">
+              <p className="mt-0.5 font-mono text-xs break-all text-stone-600 dark:text-stone-400">
                 {f.location}
               </p>
             </div>

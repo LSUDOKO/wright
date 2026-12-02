@@ -286,7 +286,7 @@ export default function Home() {
                   </span>
                   {r.star && (
                     <span className="absolute top-3 right-3 z-10 rotate-6 rounded-md border-2 border-cobalt px-2 text-lg font-extrabold text-cobalt">
-                      #1
+                      Σ
                     </span>
                   )}
                   <Image src={r.img} alt="" width={400} height={400} className="h-auto w-full rounded-2xl" />

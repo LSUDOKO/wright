@@ -15,13 +15,13 @@ the surface is friendly.
 
 ## Colour
 
-| Role | Hex | Use |
-|---|---|---|
-| Cobalt | `#2f5bd3` | Brand, wallpaper, primary buttons, links |
-| Cobalt deep | `#2247ad` | Pressed states, text on white tags |
-| Mustard | `#e0a82e` | Highlights, labels, seal. Only with ink text, never on cobalt as text |
-| Paper | `#f3f2ee` | Page and card background |
-| Ink | `#111111` | Text, outlines |
+| Role        | Hex       | Use                                                                   |
+| ----------- | --------- | --------------------------------------------------------------------- |
+| Cobalt      | `#2f5bd3` | Brand, wallpaper, primary buttons, links                              |
+| Cobalt deep | `#2247ad` | Pressed states, text on white tags                                    |
+| Mustard     | `#e0a82e` | Highlights, labels, seal. Only with ink text, never on cobalt as text |
+| Paper       | `#f3f2ee` | Page and card background                                              |
+| Ink         | `#111111` | Text, outlines                                                        |
 
 Verdict colours stay semantic (green pass, red fail) and are not brand colours.
 
