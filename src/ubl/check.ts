@@ -36,13 +36,35 @@ function hasNonXmlChar(s: string): boolean {
   return false;
 }
 
+/** "lines.0.name" -> "Line 1 name", "seller.vatId" -> "Seller vat id": readable without the form. */
+function fieldLabel(path: string): string {
+  const words = path
+    .replace(/^lines\.(\d+)/, (_, i) => `line ${Number(i) + 1}`)
+    .split(".")
+    .join(" ")
+    .replace(/([a-z])([A-Z])/g, "$1 $2")
+    .toLowerCase();
+  return words.charAt(0).toUpperCase() + words.slice(1);
+}
+
 export function docProblems(doc: InvoiceDoc): Problem[] {
   const p: Problem[] = [];
   // Well-formed output: every text field the builder writes must be legal XML 1.0 text.
+  // Skip what the builder does not write as given: whitespace leaves the IBAN, and the exemption
+  // reason is only written for an exempt (E) line.
+  const written = (path: string, v: string) =>
+    path === "iban"
+      ? v.replace(/\s+/g, "")
+      : path === "exemptionReason" && !doc.lines.some((l) => l.category === "E")
+        ? ""
+        : v;
   const walk = (v: unknown, path: string) => {
     if (typeof v === "string") {
-      if (hasNonXmlChar(v))
-        p.push({ field: path, message: "Remove the hidden control or broken character (pasted text?)." });
+      if (hasNonXmlChar(written(path, v)))
+        p.push({
+          field: path,
+          message: `${fieldLabel(path)}: remove the hidden control or broken character (pasted text?).`,
+        });
     } else if (v && typeof v === "object")
       for (const [k, x] of Object.entries(v)) walk(x, path ? `${path}.${k}` : k);
   };
@@ -140,6 +162,17 @@ export function docProblems(doc: InvoiceDoc): Problem[] {
       [...cats].map((c) => `BR-${c}-02`).join(", "),
     );
   if (cats.has("AE")) need("buyer.vatId", doc.buyer.vatId, "Buyer VAT number (reverse charge)", "BR-AE-02");
+  // BR-CO-09: a VAT identifier starts with its ISO 3166-1 alpha-2 country prefix (Greece uses EL).
+  // ponytail: shape check only; the official validator also rejects unknown codes such as "XX".
+  for (const [field, value] of [
+    ["seller.vatId", doc.seller.vatId],
+    ["buyer.vatId", doc.buyer.vatId],
+  ] as const)
+    if (value?.trim() && !/^[A-Z]{2}/.test(value.trim()))
+      p.push({
+        field,
+        message: "VAT number must start with its two-letter country code, e.g. BE (BR-CO-09).",
+      });
   if (cats.has("E")) need("exemptionReason", doc.exemptionReason, "Exemption reason", "BR-E-10");
   // BR-CO-25: a positive amount due needs a payment due date or payment terms. The editor asks for
   // the due date; nothing is due on a zero (or negative) total, so it is optional then.

@@ -375,6 +375,24 @@ describe("BR-05: An Invoice shall have an Invoice currency code (BT-5)", () => {
   });
 });
 
+describe("BR-CO-09 VAT prefix", () => {
+  it("flags a seller or buyer VAT number without a country code", () => {
+    const d = sampleInvoice();
+    d.seller.vatId = "0000000097";
+    d.buyer.vatId = "be0000000097";
+    expect(
+      docProblems(d)
+        .filter((x) => x.message.includes("BR-CO-09"))
+        .map((x) => x.field),
+    ).toEqual(["seller.vatId", "buyer.vatId"]);
+  });
+  it("accepts prefixed numbers, including EL for Greece", () => {
+    const d = sampleInvoice();
+    d.seller.vatId = "EL000000000";
+    expect(docProblems(d).some((x) => x.message.includes("BR-CO-09"))).toBe(false);
+  });
+});
+
 describe("characters XML cannot hold", () => {
   it("flags pasted control characters and lone surrogates, so no XML is built", () => {
     const d = sampleInvoice();
@@ -389,6 +407,17 @@ describe("characters XML cannot hold", () => {
   it("accepts tab, newline and emoji", () => {
     const d = sampleInvoice();
     d.lines[0].name = "Design\twork\nreview \u{1F4C4}";
+    expect(docProblems(d).some((x) => x.message.includes("control or broken"))).toBe(false);
+  });
+  it("names the field in the message, so fields without an inline error are still findable", () => {
+    const d = sampleInvoice();
+    d.note = "Thanks\u0001";
+    expect(docProblems(d).find((x) => x.field === "note")?.message).toMatch(/^Note: /);
+  });
+  it("ignores text the builder does not write as given", () => {
+    const d = sampleInvoice();
+    d.iban = "BE71\v0961 2345 6769"; // whitespace is stripped from the IBAN
+    d.exemptionReason = "old\u0007"; // no exempt line, so the reason is not written
     expect(docProblems(d).some((x) => x.message.includes("control or broken"))).toBe(false);
   });
 });
