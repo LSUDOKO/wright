@@ -114,3 +114,36 @@ that breaks BR-01 is never checked by KoSIT. The agent posted the evidence and t
 The maintainer chose an app-only fixture, with the reason recorded (AGENTS.md rule 4, PR #40).
 Full write-up: [docs/evidence/final.md](docs/evidence/final.md).
 
+## How Qodo is used
+
+Qodo is the reviewer in the quality gate, at three levels.
+
+**1. It reviews every PR against this repo's own rules.** The Qodo portal holds the
+[AGENTS.md](AGENTS.md) rules (integer money, one rounding place, cite the rule, the validator is
+the judge, synthetic data), plus repo-scoped review instructions. Rule 6, "a verdict belongs to its
+document", came from a Qodo finding that shipped twice.
+
+| Rules in the Qodo portal                               | Repo-scoped review instructions                                      |
+| ------------------------------------------------------ | -------------------------------------------------------------------- |
+| ![Qodo rules](docs/evidence/img/day-05-qodo-rules.jpg) | ![Qodo instructions](docs/evidence/img/day-11-qodo-config-after.jpg) |
+
+**2. Its findings are worked, not ignored.** Example from PR #53 (itself a fix for a Qodo finding
+on #49): the first version silently stripped control characters inside the XML builder. Qodo
+flagged a **High "Rule violation"** (generated XML changed without a fixture, AGENTS.md rule 4) and
+two Medium bugs in that approach. The fix was redesigned: the builder stays unchanged, and the
+editor names the field that holds the bad character instead. Each finding was then marked
+implemented with the Qodo CLI (`qodo pr-review-session mark-implemented`).
+
+| PR #53: High rule violation and four Medium bugs, all resolved        | PR #62: four findings resolved, then approved by a Qodo workflow                                                      |
+| --------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| ![Qodo findings on PR 53](docs/img/qodo/pr53-high-rule-violation.png) | ![Qodo findings on PR 62](docs/img/qodo/pr62-findings-resolved.png) ![Qodo approval](docs/img/qodo/pr62-approved.png) |
+
+**3. It guards the protected path.** A Qodo workflow auto-approves low-risk PRs, but an approval
+guard on `src/tax/**` holds any VAT change for a human
+([guard](docs/evidence/img/day-14-qodo-guard-src-tax.jpg),
+[#50 held](docs/evidence/img/day-14-qodo-triage-pr50-guard.jpg),
+[#51 approved](docs/evidence/img/day-14-qodo-triage-pr51.jpg)). The required CI check `tax-guard`
+enforces the same rule on GitHub.
+
+Severity mapping and triage rules: [docs/factory/quality-gate.md](docs/factory/quality-gate.md).
+
