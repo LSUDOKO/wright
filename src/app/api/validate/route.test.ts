@@ -4,10 +4,8 @@ import { describe, expect, it } from "vitest";
 import { MAX_XML_BYTES } from "@/validate/engine";
 import { POST } from "./route";
 
-const example = readFileSync(
-  path.join(process.cwd(), "artifacts/en16931/examples/ubl-tc434-example1.xml"),
-  "utf8",
-);
+// A committed fixture, so the file read works on a fresh checkout (validation itself still needs `pnpm artifacts`).
+const example = readFileSync(path.join(process.cwd(), "fixtures/rules/BR-CO-14/valid.xml"), "utf8");
 
 const post = (body: BodyInit | null, headers: Record<string, string> = {}) =>
   POST(
@@ -34,8 +32,19 @@ function chunked(totalBytes: number, chunk = 64 * 1024): ReadableStream<Uint8Arr
 
 describe("POST /api/validate", () => {
   it("rejects a declared Content-Length over 2 MB without reading the body", async () => {
-    const res = await post("x", { "content-length": String(MAX_XML_BYTES + 1) });
+    let pulled = false;
+    const body = new ReadableStream<Uint8Array>(
+      {
+        pull(c) {
+          pulled = true;
+          c.close();
+        },
+      },
+      { highWaterMark: 0 }, // no eager pull: pulled is set only by a real read
+    );
+    const res = await post(body, { "content-length": String(MAX_XML_BYTES + 1) });
     expect(res.status).toBe(413);
+    expect(pulled).toBe(false);
   });
 
   it("stops reading a chunked body once it passes 2 MB", async () => {
@@ -55,11 +64,11 @@ describe("POST /api/validate", () => {
     expect((await res.json()).ok).toBe(false);
   });
 
-  it("validates a real UBL invoice", async () => {
+  it("validates a valid UBL invoice", async () => {
     const res = await post(example, { "content-type": "application/xml" });
     expect(res.status).toBe(200);
     const json = await res.json();
-    expect(json).toMatchObject({ ok: true, documentType: "Invoice" });
+    expect(json).toMatchObject({ ok: true, documentType: "Invoice", valid: true });
     expect(Array.isArray(json.failures)).toBe(true);
   }, 30_000);
 });
