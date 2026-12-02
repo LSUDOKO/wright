@@ -92,6 +92,7 @@ Checks:
 
 ```bash
 pnpm lint && pnpm typecheck && pnpm test
+pnpm exec playwright install chromium     # once, for the E2E browser
 pnpm build && pnpm test:e2e
 pnpm artifacts --oracle && pnpm oracle    # agreement with the KoSIT validator (Java)
 ```
