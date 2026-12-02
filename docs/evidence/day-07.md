@@ -99,3 +99,8 @@ Checks run and their results: CI on afce383 — lint, types, unit, build, e2e, K
 Latest Qodo review and commit it covers: completed on afce383, 14 implemented, 1 pending (d7fe8bb3).
 Anything still unresolved or needing my decision: d7fe8bb3 (memory fallback vs "localStorage only").
 ```
+
+## Update, 2026-12-02
+
+PR #18 merged as `ea1746d` after the hosted review on `9aa583e`. d7fe8bb3 is still `pending` in
+Qodo: no dismissal was recorded, because that write needs the author's decision.

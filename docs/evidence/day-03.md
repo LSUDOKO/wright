@@ -122,7 +122,7 @@ shows only caa888f). Most findings were input validation in `src/ubl/check.ts` l
 
 ## Human steps
 
-1. Edit the bodies of PR #18 and #20 to `Closes #17` / `Closes #19`.
+1. ~~Edit the bodies of PR #18 and #20 to `Closes #17` / `Closes #19`.~~ Done on 2026-12-02: GitHub now lists #17 and #19 as the PRs' closing issues.
 2. Post the reply below in Discussion #5.
 
 ## Discussion reply (paste into Discussion #5)
@@ -148,5 +148,5 @@ Other tickets: #9 → feat/import-validate → https://github.com/LSUDOKO/wright
 ## What I learned
 
 Did the factory deliver what the tickets asked for? Yes for #9, #10 and #15 (merged, CI green, Qodo review on the merged head with no open findings). A clean review was not the proof: the oracle and the property test were.
-What I updated in the rules, skills, or review setup, and why (or why no update was needed): nothing yet. Most findings were editor checks lagging behind the builder; I am considering a rule for that. I also found that two open PRs wrote "Closes 17" without "#", so those tickets would not close; the PR bodies still need fixing.
+What I updated in the rules, skills, or review setup, and why (or why no update was needed): nothing yet. Most findings were editor checks lagging behind the builder; I am considering a rule for that. I also found that two open PRs wrote "Closes 17" without "#", so those tickets would not close; both PR bodies are now fixed and GitHub links the issues.
 ```
