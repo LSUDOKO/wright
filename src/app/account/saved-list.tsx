@@ -71,8 +71,8 @@ function List() {
     await load();
   }
 
-  // The saved verdict was sent by the browser when saving, so it is labelled as such. "Check again"
-  // runs the official rules on the server for the stored XML and shows that verdict instead.
+  // A stored verdict came from the browser at save time, so it is never shown as a pass here.
+  // This runs the official rules on the server for the stored XML; only that verdict is shown.
   async function recheck(inv: SavedInvoice) {
     const full = await call<SavedInvoice>(await getToken(), `/v1/invoices/${inv.id}`);
     const xml = full.xml ?? "";
@@ -134,19 +134,13 @@ function List() {
               </p>
               <p className="text-sm text-stone-600 dark:text-stone-400">
                 {amount(inv)} · saved {new Date(inv.createdAt).toLocaleString()} ·{" "}
-                {checked[inv.id]?.sha === inv.xmlSha256
-                  ? checked[inv.id].text
-                  : inv.verdict && inv.verdict.xmlSha256 === inv.xmlSha256
-                    ? inv.verdict.valid
-                      ? "passed when checked before saving"
-                      : `failed ${inv.verdict.errors ?? 0} official rule(s) when checked before saving`
-                    : "not checked"}{" "}
-                (not legal or tax advice)
+                {checked[inv.id]?.sha === inv.xmlSha256 ? checked[inv.id].text : "not checked here yet"} (not
+                legal or tax advice)
               </p>
             </div>
             <div className="flex gap-2">
               <button type="button" className={btn} onClick={() => act(() => recheck(inv))}>
-                Check again
+                Check with official rules
               </button>
               <button type="button" className={btn} onClick={() => act(() => downloadXml(inv))}>
                 Download XML
