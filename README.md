@@ -256,3 +256,16 @@ Environment (all optional; without them the app stays anonymous and stateless):
 A clean clone was set up by following only this guide; the transcript and the one fix it led to
 are in [docs/evidence/final.md](docs/evidence/final.md#step-2-fresh-setup-done-2026-12-02).
 
+## Known limitations
+
+- **Rule coverage is 9 of 1,144.** The app runs every official rule on every check; "coverage"
+  means a rule also has its own fixture that both layers agree on. The rest is the backlog.
+- **Open Qodo finding, escalated to the maintainer:** "Yen invoices can charge the wrong VAT"
+  (`src/tax/breakdown.ts`, found on #49). VAT is rounded to the currency's exponent (0 for JPY),
+  where BR-CO-17 calls for two decimals. It is under the protected path, so it waits for a human.
+- **Kept open on purpose:** the in-memory draft fallback when localStorage is blocked (#18), and four
+  findings on the first PR (#2) about the `ci` aggregate check and the tax approval label, left for
+  the maintainer to judge.
+- **Not a Peppol access point.** It produces and checks documents; it does not send them.
+- **The Actions agent trigger is not connected** (see "Where a human stepped in").
+
