@@ -1,0 +1,193 @@
+import fc from "fast-check";
+import { describe, expect, it } from "vitest";
+import { validateUbl } from "@/validate/engine";
+import type { VatCategory } from "@/tax/categories";
+import { vatBreakdown } from "@/tax/breakdown";
+import { buildUbl } from "./build";
+import { docProblems } from "./check";
+import type { InvoiceDoc, Line } from "./model";
+import { sampleInvoice } from "./sample";
+
+async function errorsOf(doc: InvoiceDoc) {
+  const res = await validateUbl(buildUbl(doc));
+  if (!res.ok) throw new Error(res.error);
+  return res.failures.filter((f) => f.severity === "error").map((f) => `${f.id}: ${f.message}`);
+}
+
+describe("buildUbl", () => {
+  it("builds the sample invoice with the expected totals", () => {
+    const xml = buildUbl(sampleInvoice());
+    expect(xml).toContain('<cbc:TaxInclusiveAmount currencyID="EUR">1052.70</cbc:TaxInclusiveAmount>');
+    expect(xml).toContain('<cbc:TaxAmount currencyID="EUR">182.70</cbc:TaxAmount>');
+  });
+
+  it("escapes markup in free text", () => {
+    const doc = sampleInvoice();
+    doc.lines[0].name = 'Fish & <chips> "large"';
+    expect(buildUbl(doc)).toContain("Fish &amp; &lt;chips&gt; &quot;large&quot;");
+  });
+
+  it("the sample invoice and credit note pass every official rule", async () => {
+    expect(await errorsOf(sampleInvoice())).toEqual([]);
+    const cn: InvoiceDoc = {
+      ...sampleInvoice(),
+      kind: "CreditNote",
+      number: "NW-CN-0001",
+      precedingInvoice: "NW-2026-0001",
+    };
+    expect(await errorsOf(cn)).toEqual([]);
+  });
+
+  // Property: whatever lines the editor produces, the official validator accepts the result.
+  it("any generated invoice passes every official rule", { timeout: 300_000 }, async () => {
+    const category = fc.constantFrom<VatCategory>("S", "S", "Z", "E", "AE");
+    const decimal = (maxInt: number, maxScale: number) =>
+      fc.tuple(fc.integer({ min: 0, max: maxInt }), fc.integer({ min: 0, max: maxScale })).map(([n, s]) => {
+        const str = n.toString().padStart(s + 1, "0");
+        return s ? `${str.slice(0, -s)}.${str.slice(-s)}` : str;
+      });
+    const line: fc.Arbitrary<Line> = fc.record({
+      name: fc.constantFrom("Design work", "Hosting", "Consulting", "Licence"),
+      quantity: fc.tuple(fc.boolean(), decimal(5000, 3)).map(([neg, q]) => (neg && q !== "0" ? `-${q}` : q)),
+      unitCode: fc.constantFrom("C62", "HUR", "DAY"),
+      price: decimal(1_000_000, 4),
+      category,
+      rate: fc.constantFrom("21", "6", "12", "25", "7.7", "19", "5.5"),
+    });
+    await fc.assert(
+      fc.asyncProperty(
+        fc.array(line, { minLength: 1, maxLength: 6 }),
+        fc.constantFrom("Invoice", "CreditNote"),
+        async (lines, kind) => {
+          const doc: InvoiceDoc = {
+            ...sampleInvoice(),
+            kind: kind as InvoiceDoc["kind"],
+            lines,
+            exemptionReason: "Exempt under a synthetic test article",
+            precedingInvoice: kind === "CreditNote" ? "NW-2026-0001" : undefined,
+          };
+          expect(await errorsOf(doc)).toEqual([]);
+        },
+      ),
+      { numRuns: 60 },
+    );
+  });
+});
+
+describe("docProblems", () => {
+  it("is empty for the sample and names the rule when something is missing", async () => {
+    const { docProblems } = await import("./check");
+    expect(docProblems(sampleInvoice())).toEqual([]);
+    const d = sampleInvoice();
+    d.lines[0].category = "AE";
+    d.lines[0].rate = "0";
+    d.buyer.vatId = "";
+    d.lines[1].price = "-1";
+    expect(docProblems(d).map((x) => x.field)).toEqual(["lines.1.price", "buyer.vatId"]);
+  });
+});
+
+describe("review fixes", () => {
+  it("keeps rates that differ in the 7th decimal apart and merges 21 with 21.00", () => {
+    const doc = sampleInvoice();
+    doc.lines = [
+      { ...doc.lines[0], rate: "21" },
+      { ...doc.lines[0], rate: "21.00" },
+      { ...doc.lines[0], rate: "21.0000001" },
+      { ...doc.lines[0], rate: "21.0000002" },
+    ];
+    expect(vatBreakdown(doc.lines, doc.currency)).toHaveLength(3);
+  });
+
+  it("flags bad dates, codes and yen lines that R120 would reject", () => {
+    const doc = sampleInvoice();
+    doc.issueDate = "2026-02-30";
+    doc.seller.country = "Belgium";
+    doc.currency = "JPY";
+    doc.lines = [{ ...doc.lines[0], quantity: "1", price: "1.3375", unitCode: "" }];
+    const fields = docProblems(doc).map((p) => p.field);
+    expect(fields).toEqual(
+      expect.arrayContaining(["issueDate", "seller.country", "lines.0.unitCode", "lines.0.price"]),
+    );
+  });
+
+  it("a credit note with a due date but no IBAN passes every official rule", async () => {
+    const doc = {
+      ...sampleInvoice(),
+      kind: "CreditNote" as const,
+      precedingInvoice: "NW-2026-0001",
+      iban: "",
+    };
+    const r = await validateUbl(buildUbl(doc));
+    expect(r.ok && r.failures.filter((f) => f.severity === "error")).toEqual([]);
+  });
+});
+
+describe("second review fixes", () => {
+  it("rejects inherited object keys as currencies, year 0000 and bad schemes; requires a due date", () => {
+    const doc = { ...sampleInvoice(), currency: "constructor", issueDate: "0000-01-01", dueDate: "" };
+    doc.seller = { ...doc.seller, endpointScheme: "not-a-scheme", country: " BE " };
+    const fields = docProblems(doc).map((p) => p.field);
+    expect(fields).toEqual(
+      expect.arrayContaining(["currency", "issueDate", "dueDate", "seller.endpointScheme"]),
+    );
+    expect(fields).not.toContain("seller.country");
+  });
+});
+
+it("writes a padded endpoint scheme trimmed (24d957df)", () => {
+  const doc = sampleInvoice();
+  doc.seller = { ...doc.seller, endpointScheme: " 0208 " };
+  expect(docProblems(doc)).toEqual([]);
+  expect(buildUbl(doc)).toContain('schemeID="0208"');
+});
+
+describe("editor review fixes", () => {
+  it("asks for a due date only when an amount is due (BR-CO-25, Qodo 59ac64a0)", () => {
+    const due = { ...sampleInvoice(), dueDate: "" };
+    expect(docProblems(due).map((p) => p.message)).toContain(
+      "Due date is required when an amount is due (BR-CO-25).",
+    );
+    const free = { ...due, lines: due.lines.map((l) => ({ ...l, price: "0" })) };
+    expect(docProblems(free)).toEqual([]);
+  });
+
+  it("names the rule in every blocking message it maps to (Qodo dd317763)", () => {
+    const doc = { ...sampleInvoice(), number: "", lines: [] };
+    const msgs = docProblems(doc).map((p) => p.message);
+    expect(msgs).toContain("Invoice number is required (BR-02).");
+    expect(msgs).toContain("Add at least one line (BR-16).");
+  });
+});
+
+describe("BR-06: An Invoice shall contain the Seller name (BT-27)", () => {
+  // Property: any seller name the editor accepts ends up as the seller's RegistrationName,
+  // and the official validator does not report BR-06.
+  it("any non-blank seller name satisfies BR-06", { timeout: 300_000 }, async () => {
+    const char = fc.constantFrom(..."AZaz09 -.,&'\"<>éßøÅ".split(""));
+    const name = fc.string({ unit: char, minLength: 1, maxLength: 40 }).filter((s) => s.trim() !== "");
+    await fc.assert(
+      fc.asyncProperty(name, fc.constantFrom("Invoice", "CreditNote"), async (sellerName, kind) => {
+        const doc: InvoiceDoc = {
+          ...sampleInvoice(),
+          kind: kind as InvoiceDoc["kind"],
+          precedingInvoice: kind === "CreditNote" ? "NW-2026-0001" : undefined,
+          seller: { ...sampleInvoice().seller, name: sellerName },
+        };
+        expect(docProblems(doc).filter((p) => p.message.includes("BR-06"))).toEqual([]);
+        const res = await validateUbl(buildUbl(doc));
+        if (!res.ok) throw new Error(res.error);
+        expect(res.failures.map((f) => f.id)).not.toContain("BR-06");
+      }),
+      { numRuns: 25 },
+    );
+  });
+
+  it("a blank seller name is blocked in the editor and fails BR-06 in the validator", async () => {
+    const doc: InvoiceDoc = { ...sampleInvoice(), seller: { ...sampleInvoice().seller, name: "   " } };
+    expect(docProblems(doc)).toContainEqual({ field: "seller.name", message: "Name is required (BR-06)." });
+    const res = await validateUbl(buildUbl(doc));
+    if (!res.ok) throw new Error(res.error);
+    expect(res.failures.map((f) => f.id)).toContain("BR-06");
+  });
+});
