@@ -42,3 +42,17 @@ from real runs on 2026-12-02; links go to the real PRs, issues and CI runs.
 | Same code, reviewed before and after the instructions         | PR #49 re-reviews the exact code of #14: [docs/evidence/day-11.md](docs/evidence/day-11.md)                                                                                        |
 | Qodo workflow auto-approves low-risk PRs, guards `src/tax/**` | [workflow](docs/evidence/img/day-14-qodo-workflow-created.jpg), [guard](docs/evidence/img/day-14-qodo-guard-src-tax.jpg), [PR #62 approval](docs/img/qodo/pr62-approved.png)       |
 
+## Test runs (local, 2026-12-02)
+
+```
+pnpm lint                 # clean
+pnpm typecheck            # clean
+pnpm format:check         # All matched files use Prettier code style!
+pnpm test                 # Test Files 10 passed (10), Tests 83 passed (83)
+pnpm build && pnpm test:e2e   # 13 passed
+(cd backend && go test ./...) # ok github.com/LSUDOKO/wright/backend
+pnpm coverage             # EN16931: 9/979 covered (2 app-only); PEPPOL: 0/165; total: 9/1144
+```
+
+CI runs the same on every PR: [Actions](https://github.com/LSUDOKO/wright/actions/workflows/ci.yml).
+
