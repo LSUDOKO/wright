@@ -147,3 +147,22 @@ enforces the same rule on GitHub.
 
 Severity mapping and triage rules: [docs/factory/quality-gate.md](docs/factory/quality-gate.md).
 
+## Measured, not claimed
+
+Numbers read from GitHub, the Qodo CLI and local runs on 2026-12-02. How to reproduce each one:
+[JUDGES.md](JUDGES.md).
+
+| What                            | Number                                                                                                    |
+| ------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Qodo findings on shipped PRs    | **120** on 20 PRs: **108 implemented (90 %)**, 11 open, 1 outdated                                        |
+| Qodo `action_required` findings | **21 of 21** implemented on shipped PRs                                                                   |
+| Unit + property tests           | **83** passing (Vitest + fast-check)                                                                      |
+| End-to-end tests                | **13** passing (Playwright), including axe WCAG 2.1 A/AA on every page                                    |
+| Go API tests                    | 7 test functions, run in CI against a real Postgres                                                       |
+| Official rules with a fixture   | **9 of 1,144** (EN 16931 9/979, Peppol 0/165; 2 of the 9 are app-only). The rest is the factory's backlog |
+| Validator agreement             | `pnpm oracle`: both layers agree on every fixture and official example                                    |
+
+The 11 open findings are 6 informational ones and 5 the maintainer kept open on purpose (listed in
+[Known limitations](#known-limitations)). PR #49, a closed re-review experiment on the code of PR #14,
+is left out of the totals; its one `action_required` finding is listed below too.
+
