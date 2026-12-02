@@ -54,4 +54,22 @@ describe("AI fill", () => {
     );
     expect(r.ok && r.patch.lines?.[0].rate).toBe("0");
   });
+
+  it("never pairs a new buyer name with the old buyer's address, VAT or Peppol IDs", () => {
+    const r = parsePatch(JSON.stringify({ buyer: { name: "Contoso Garden SRL", country: "BE" } }));
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    const doc = applyPatch(sampleInvoice(), r.patch);
+    expect(doc.buyer).toMatchObject({
+      name: "Contoso Garden SRL",
+      country: "BE",
+      street: "",
+      endpointId: "",
+    });
+    expect(doc.buyer.vatId).toBeUndefined();
+    expect(docProblems(doc).some((p) => p.field.startsWith("buyer."))).toBe(true); // the editor asks for the rest
+    // Same buyer named again: their details stay.
+    const same = applyPatch(sampleInvoice(), { buyer: { name: "Aurelia Bakery BV", city: "Ghent" } });
+    expect(same.buyer.vatId).toBe("BE0000000196");
+  });
 });
