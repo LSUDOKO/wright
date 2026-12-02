@@ -270,3 +270,53 @@ describe("BR-03: An Invoice shall have an Invoice issue date (BT-2)", () => {
     expect(res.failures.map((f) => f.id)).toContain("BR-03");
   });
 });
+
+describe("BR-04: An Invoice shall have an Invoice type code (BT-3)", () => {
+  // Property: whatever the editor holds, the builder writes exactly one type code
+  // (380 for an Invoice, 381 for a CreditNote) and the official validator does not report BR-04.
+  it("every generated invoice and credit note satisfies BR-04", { timeout: 300_000 }, async () => {
+    const text = fc.string({ maxLength: 20 });
+    await fc.assert(
+      fc.asyncProperty(
+        fc.constantFrom("Invoice", "CreditNote"),
+        text,
+        fc.option(text, { nil: undefined }),
+        fc.option(fc.constant("2027-01-31"), { nil: undefined }),
+        async (kind, buyerReference, note, dueDate) => {
+          const doc: InvoiceDoc = {
+            ...sampleInvoice(),
+            kind: kind as InvoiceDoc["kind"],
+            buyerReference,
+            note,
+            dueDate,
+            precedingInvoice: kind === "CreditNote" ? "NW-2026-0001" : undefined,
+          };
+          const xml = buildUbl(doc);
+          const tag = kind === "Invoice" ? "cbc:InvoiceTypeCode" : "cbc:CreditNoteTypeCode";
+          const code = kind === "Invoice" ? "380" : "381";
+          expect(xml.split(`<${tag}>`)).toHaveLength(2);
+          expect(xml).toContain(`<${tag}>${code}</${tag}>`);
+          const res = await validateUbl(xml);
+          if (!res.ok) throw new Error(res.error);
+          expect(res.failures.map((f) => f.id)).not.toContain("BR-04");
+        },
+      ),
+      { numRuns: 25 },
+    );
+  });
+
+  it("a document without a type code fails BR-04 in the validator", async () => {
+    for (const kind of ["Invoice", "CreditNote"] as const) {
+      const tag = kind === "Invoice" ? "cbc:InvoiceTypeCode" : "cbc:CreditNoteTypeCode";
+      const xml = buildUbl({
+        ...sampleInvoice(),
+        kind,
+        precedingInvoice: kind === "CreditNote" ? "NW-2026-0001" : undefined,
+      }).replace(new RegExp(`<${tag}>\\d+</${tag}>`), "");
+      expect(xml).not.toContain(`<${tag}>`);
+      const res = await validateUbl(xml);
+      if (!res.ok) throw new Error(res.error);
+      expect(res.failures.map((f) => f.id)).toContain("BR-04");
+    }
+  });
+});
