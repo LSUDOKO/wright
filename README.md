@@ -63,3 +63,21 @@ official rules, with each failure named by its official rule ID and text.
 Every verdict says **"Not legal or tax advice"**, and every verdict belongs to the exact document
 that was checked: edit one character and the verdict disappears (AGENTS.md rule 6).
 
+## How an invoice is judged
+
+Two independent layers run the **same official** CEN EN 16931 and Peppol BIS 3.0.21 Schematron:
+
+```mermaid
+flowchart LR
+  X[UBL XML] --> A["Layer 1, in the app<br/>SaxonJS runs the official XSLT<br/>compiled to SEF"]
+  X --> B["Layer 2, in CI<br/>KoSIT reference validator (Java)<br/>XML Schema + the same XSLT"]
+  A --> C{Same rule IDs?}
+  B --> C
+  C -->|yes| D[Fixture passes: rule covered]
+  C -->|no| E[CI fails]
+```
+
+The rule files are downloaded at build time and pinned by SHA-256
+([`artifacts/artifacts.lock.json`](artifacts/artifacts.lock.json)). Our own unit tests could share
+our misunderstanding of a rule; the official validator cannot.
+
