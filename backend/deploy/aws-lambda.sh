@@ -11,7 +11,7 @@
 #
 # Settings are merged onto what the function already has: a variable you export replaces that one
 # value, one exported empty (SENTRY_DSN=) is removed, and every variable you leave unset keeps its
-# current value. Exporting one Clerk key replaces the other. Configuration is only updated when the
+# current value. Exporting only one Clerk key replaces the other. Configuration is only updated when the
 # merged result differs from the deployed one.
 #
 #   export DATABASE_URL=...  CLERK_JWT_KEY=...   # or CLERK_SECRET_KEY; all three needed on a first deploy
@@ -39,8 +39,9 @@ exists() { aws_fn get-function >/dev/null 2>&1; }
 # --- settings: the deployed environment, with any exported value laid over it ---
 # merge_settings reads the function's live environment and revision, writes the merged result to
 # env.json and prints "<state> <revision>". It runs once before the build (to fail early when a
-# first deploy lacks a setting) and again right before the update, whose --revision-id makes Lambda
-# refuse the write if another run changed the function in between.
+# first deploy lacks a setting) and again right before the settings update. Both the code upload
+# and the settings update pass --revision-id, so Lambda refuses either write if another run changed
+# the function in between.
 env_file="$work/env.json"
 merge_settings() {
   echo '{}' >"$work/current.json"
@@ -61,9 +62,9 @@ for k in keys:
         env[k] = os.environ[k]
     else:
         env.pop(k, None)  # exported but empty: remove the setting
-# The API prefers CLERK_JWT_KEY when both are set, so exporting one Clerk key replaces the other.
+# The API prefers CLERK_JWT_KEY when both are set, so exporting only one Clerk key replaces the other.
 for a, b in (("CLERK_JWT_KEY", "CLERK_SECRET_KEY"), ("CLERK_SECRET_KEY", "CLERK_JWT_KEY")):
-    if os.environ.get(a):
+    if os.environ.get(a) and not os.environ.get(b):
         env.pop(b, None)
 env.update(SENTRY_ENVIRONMENT="production", AWS_LWA_PORT="8080", AWS_LWA_READINESS_CHECK_PATH="/healthz")
 missing = [k for k in ("DATABASE_URL", "ALLOWED_ORIGINS") if not env.get(k)]
@@ -76,11 +77,15 @@ else:
     print(("changed" if env != before else "same") + " " + (cur.get("r") or "-"))
 EOF
 }
-state="$(merge_settings)"
-case "$state" in missing:*)
-  echo "set ${state#missing:} (the function does not have it yet)" >&2
-  exit 1 ;;
-esac
+check_settings() {
+  case "$1" in missing:*)
+    echo "set ${1#missing:} (the function does not have it yet)" >&2
+    exit 1 ;;
+  esac
+}
+merged="$(merge_settings)"
+check_settings "$merged"
+read -r _ revision <<<"$merged"
 
 CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath -ldflags="-s -w" -o "$work/bootstrap" .
 (cd "$work" && zip -q fn.zip bootstrap)
@@ -96,9 +101,11 @@ role_arn="$(aws iam get-role --role-name "$ROLE" --query Role.Arn --output text)
 
 # --- function: create, or update code and (when an exported value changed) settings ---
 if exists; then
-  aws_fn update-function-code --zip-file "fileb://$work/fn.zip" >/dev/null
+  aws_fn update-function-code --zip-file "fileb://$work/fn.zip" --revision-id "$revision" >/dev/null
   aws_fn wait function-updated-v2
-  read -r state revision <<<"$(merge_settings)"
+  merged="$(merge_settings)"
+  check_settings "$merged"
+  read -r state revision <<<"$merged"
   if [ "$state" = changed ]; then
     aws_fn update-function-configuration --role "$role_arn" --layers "$LAYER" \
       --memory-size 256 --timeout 15 --environment "file://$env_file" \

@@ -38,9 +38,10 @@ backend/deploy/aws-lambda.sh      # creates or updates everything
 
 Settings are merged onto the deployed function: an exported variable replaces that one value, one
 exported empty (`SENTRY_DSN=`) is removed, and every variable left unset keeps its current value,
-so rotating one secret never drops another. Exporting one Clerk key replaces the other, because
-the API prefers `CLERK_JWT_KEY` when both are set. The update carries the function's revision ID,
-so a second deploy running at the same time fails instead of overwriting the first. `DATABASE_URL`, `ALLOWED_ORIGINS` and a Clerk key are all needed only on the
+so rotating one secret never drops another. Exporting only one Clerk key replaces the other,
+because the API prefers `CLERK_JWT_KEY` when both are set. The code upload and the settings update
+both carry the function's revision ID, so a second deploy running at the same time fails instead of
+overwriting the first. `DATABASE_URL`, `ALLOWED_ORIGINS` and a Clerk key are all needed only on the
 first deploy; with nothing exported, a run uploads new code only.
 
 | Setting         | Value                                                                    |
