@@ -175,16 +175,16 @@ The factory does not run itself, and this README does not pretend it does.
 | Validation    | Official CEN + Peppol Schematron, compiled to SEF with `xslt3`, run by SaxonJS in a worker pool  |
 | Oracle        | KoSIT reference validator (Java), in CI                                                          |
 | AI fill       | Optional: Groq (`gpt-oss-120b`) proposes draft fields from a description; `src/ai`, `/api/draft` |
-| Accounts      | Optional: Clerk sign-in, a Go API (`net/http`, `pgx`) on Neon Postgres                           |
+| Accounts      | Optional: Clerk sign-in, a Go API (`net/http`, `pgx`) on AWS Lambda, Neon Postgres               |
 | Tests         | Vitest, fast-check, Playwright, axe-core, Go `testing`                                           |
 | Review        | Qodo (PR review, rules, workflows, approval guard, CLI)                                          |
 | Agent         | Claude Code, with the prompt in `.github/workflows/agent.yml`                                    |
 | Security      | CodeQL, GitGuardian, Dependabot, Arnica scan, strict CSP, XXE rejection                          |
-| Ops           | GitHub Actions, Vercel, Checkly monitors, Sentry (off unless a DSN is set)                       |
+| Ops           | GitHub Actions, Vercel (web), AWS Lambda (API), Checkly monitors, Sentry (off unless a DSN set)  |
 
 ## Architecture
 
-![System architecture: the browser keeps the draft and computes totals; Next.js on Vercel serves /api/validate (official Schematron) and the optional /api/draft (Groq); Clerk signs in; the optional Go API stores invoices in Neon; Checkly checks production every 30 minutes](docs/diagrams/architecture.png)
+![System architecture: the browser keeps the draft and computes totals; Next.js on Vercel serves /api/validate (official Schematron) and the optional /api/draft (Groq); Clerk signs in; the optional Go API runs on AWS Lambda and stores invoices in Neon; Checkly checks production every 30 minutes](docs/diagrams/architecture.png)
 
 [Source: `architecture.excalidraw`](docs/diagrams/architecture.excalidraw)
 
@@ -193,7 +193,7 @@ _Drawn in Excalidraw; open the `.excalidraw` file at [excalidraw.com](https://ex
 | Part                 | Owns                                                       | Notes                                                                  |
 | -------------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------- |
 | Next.js app (`src/`) | Editor, UBL building, VAT/tax (`src/tax`), PDF, validation | Works with no backend. Tax changes need the human `tax-approved` label |
-| Go API (`backend/`)  | Saved invoices, delete-my-data                             | Never computes tax or money                                            |
+| Go API (`backend/`)  | Saved invoices, delete-my-data                             | Runs on AWS Lambda (arm64). Never computes tax or money                |
 | Clerk                | Sign-in, session JWTs                                      | Optional; on only when `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` is set      |
 | Neon Postgres        | `invoices` table, integer minor-unit amounts               | Every query is scoped by the Clerk user id                             |
 | Sentry               | Errors and traces, web and API                             | Off unless a DSN is set. No request bodies, headers, cookies or IPs    |

@@ -50,5 +50,8 @@ go test -race ./...             # handler tests; add TEST_DATABASE_URL to also t
 docker build -t invoicewright-api . && docker run -p 8080:8080 --env-file .env.local invoicewright-api
 ```
 
+Production runs on AWS Lambda (arm64) behind a function URL; `deploy/aws-lambda.sh` builds and
+deploys it. See [docs/DEPLOYMENT.md](../docs/DEPLOYMENT.md#account-api-go-optional-aws-lambda).
+
 The schema (`schema.sql`) is applied idempotently at startup. CI runs `gofmt`, `go vet` and the
 tests against a real `postgres:17` service.

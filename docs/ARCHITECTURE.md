@@ -4,7 +4,7 @@ Invoicewright is a Next.js app that works on its own, plus an optional Go servic
 Everything that decides whether an invoice is correct lives in the Next.js app, behind protected
 paths and the official validator.
 
-![System architecture: browser, Next.js on Vercel with /api/validate and /api/draft, Groq, Checkly, Clerk, and the optional Go API with Neon](diagrams/architecture.png)
+![System architecture: browser, Next.js on Vercel with /api/validate and /api/draft, Groq, Checkly, Clerk, and the optional Go API on AWS Lambda with Neon](diagrams/architecture.png)
 
 [Source: `architecture.excalidraw`](diagrams/architecture.excalidraw)
 
