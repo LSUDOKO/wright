@@ -47,15 +47,18 @@ export async function POST(request: Request): Promise<Response> {
   const ip = request.headers.get("x-real-ip") || "unknown";
   if (limited(ip)) return fail(429, "Too many AI requests. Wait a minute and try again.");
 
+  const model = process.env.GROQ_MODEL || "openai/gpt-oss-120b";
   let res: Response;
   try {
     res = await fetch(GROQ_URL, {
       method: "POST",
       headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
       body: JSON.stringify({
-        model: process.env.GROQ_MODEL || "llama-3.3-70b-versatile",
+        model,
+        // gpt-oss models think before answering; keep it short. Other models reject this field.
+        ...(model.startsWith("openai/gpt-oss") ? { reasoning_effort: "low" } : {}),
         temperature: 0,
-        max_tokens: 1500,
+        max_tokens: 3000,
         response_format: { type: "json_object" },
         messages: [
           { role: "system", content: SYSTEM_PROMPT },
@@ -68,7 +71,9 @@ export async function POST(request: Request): Promise<Response> {
     return fail(504, "The AI service did not answer in time.");
   }
   if (!res.ok) {
-    console.error("groq request failed", res.status);
+    // Groq's error text names the problem (e.g. an unknown model) and never contains the key.
+    const detail = await res.text().catch(() => "");
+    console.error("groq request failed", res.status, detail.slice(0, 300));
     return fail(502, "The AI service is unavailable right now.");
   }
   const data = (await res.json().catch(() => null)) as {
