@@ -119,6 +119,8 @@ flowchart TD
   I -->|more than 3 fix rounds| S{{"needs-human"}}
   C --> M{all green on same head}
   Q --> M
+  Q --> WF{"Qodo workflow: no Medium+ findings?"} -->|yes| LBL["Qodo approved label"] --> M
+  Q --> GD{"Qodo approval guard: src/tax/**?"} -->|yes| H
   M -->|src/tax changed| H{{"Gate E: admin adds tax-approved"}} --> A
   M --> A{{"Human approves + merges"}} --> MAIN[(main)]
 ```

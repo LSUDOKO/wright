@@ -17,10 +17,10 @@ rounded up: PARTIAL and INCOMPLETE say what is missing and why.
 | [8](day-08.md)    | Review before you commit           | PARTIAL: ran on a docs task                                                                              |
 | [9](day-09.md)    | Set up quality gates               | DONE: severity mapping written                                                                           |
 | [10](day-10.md)   | Factory with verification          | PARTIAL: human tax gate bypassed once (disclosed)                                                        |
-| [11](day-11.md)   | Make the reviewer yours            | PARTIAL: repo instructions applied; re-run skipped (PR merged)                                           |
+| [11](day-11.md)   | Make the reviewer yours            | DONE: same code re-reviewed (#49); 2 real bugs found, fixed in #52, #53                                  |
 | [12](day-12.md)   | Give the factory the full picture  | DONE                                                                                                     |
 | [13](day-13.md)   | Teach the factory a new skill      | DONE: fresh session `f44a347e…`                                                                          |
-| [14](day-14.md)   | Quality gate as a workflow         | PARTIAL: repo workflow + whole-repo guard set; not yet tested                                            |
+| [14](day-14.md)   | Quality gate as a workflow         | DONE: `src/tax/**` guard held #50; #51 labelled after fix                                                |
 | [15](day-15.md)   | Show your factory                  | INCOMPLETE: draft post ready                                                                             |
 | [16](day-16.md)   | Scan the repo with Arnica          | DONE: scanned via org fork; SAST fixes merged in PR #44                                                  |
 | [17](day-17.md)   | What did the agent decide?         | INCOMPLETE: browser UI                                                                                   |
