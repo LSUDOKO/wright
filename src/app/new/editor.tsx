@@ -10,6 +10,8 @@ import { docProblems, type Problem } from "@/ubl/check";
 import type { InvoiceDoc, Line, Party } from "@/ubl/model";
 import { sampleInvoice } from "@/ubl/sample";
 import type { ValidationResult } from "@/validate/types";
+import { accountsEnabled } from "@/accounts/config";
+import { SaveButton } from "@/accounts/save-button";
 import { getServerSnapshot, getSnapshot, parseDraft, saveDraft, subscribe } from "./draft-store";
 
 const input =
@@ -345,6 +347,17 @@ export function Editor() {
             >
               {shown.kind === "loading" ? "Checking…" : "Check with official rules"}
             </button>
+            {accountsEnabled && xml && t && (
+              <SaveButton
+                number={doc.number}
+                kind={doc.kind}
+                currency={doc.currency}
+                payable={t.payable}
+                xml={xml}
+                verdict={shown.kind === "done" ? shown.result : null}
+                className={secondary}
+              />
+            )}
           </div>
 
           <div aria-live="polite">

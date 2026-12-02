@@ -1,15 +1,32 @@
 import type { NextConfig } from "next";
+import { withSentryConfig } from "@sentry/nextjs/config";
+import { accountsEnabled, apiUrl, clerkHost } from "./src/accounts/config";
+
+// Optional accounts (Clerk + Go API) and Sentry widen the CSP only when they are configured.
+const clerk = accountsEnabled ? `https://${clerkHost()}` : "";
+const sentry = process.env.NEXT_PUBLIC_SENTRY_DSN
+  ? "https://*.ingest.sentry.io https://*.ingest.us.sentry.io"
+  : "";
+const extra = (...xs: string[]) =>
+  xs
+    .filter(Boolean)
+    .map((x) => ` ${x}`)
+    .join("");
 
 const securityHeaders = [
   {
     key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline'" + (process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""),
+      "script-src 'self' 'unsafe-inline'" +
+        (process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : "") +
+        extra(clerk, accountsEnabled ? "https://cdn.protect.clerk.com https://challenges.cloudflare.com" : ""),
       "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: blob:",
+      "img-src 'self' data: blob:" + extra(accountsEnabled ? "https://img.clerk.com" : ""),
       "font-src 'self' data:",
-      "connect-src 'self'",
+      "connect-src 'self'" + extra(clerk, accountsEnabled ? `https://cdn.protect.clerk.com https://*.client.protect.clerk.com:* ${apiUrl}` : "", sentry),
+      "worker-src 'self' blob:",
+      "frame-src" + (accountsEnabled ? " https://challenges.cloudflare.com" : " 'none'"),
       "frame-ancestors 'none'",
       "base-uri 'self'",
       "form-action 'self'",
@@ -41,4 +58,12 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+// Source maps upload only when a Sentry auth token is present (CI/Vercel); otherwise a no-op wrapper.
+export default withSentryConfig(nextConfig, {
+  org: process.env.SENTRY_ORG,
+  project: process.env.SENTRY_PROJECT,
+  authToken: process.env.SENTRY_AUTH_TOKEN,
+  silent: !process.env.CI,
+  sourcemaps: { disable: !process.env.SENTRY_AUTH_TOKEN },
+  telemetry: false,
+});
