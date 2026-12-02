@@ -5,7 +5,9 @@ name: agent
 #
 # Retry limit: every failed run posts a marker comment and removes `ready-for-agent`, so adding
 # the label again is the retry. After 2 failed attempts the issue gets `needs-human` instead.
-# No ANTHROPIC_API_KEY secret: the job logs a notice and ends green without doing anything.
+# Auth: a CLAUDE_CODE_OAUTH_TOKEN secret (Claude Pro/Max subscription, from `claude setup-token`)
+# or an ANTHROPIC_API_KEY secret. With neither, the job logs a notice and ends green without
+# doing anything.
 # Only a sender with the admin or maintain role may request agent work; anyone else gets the
 # label removed and a comment, and the job ends green.
 on:
@@ -31,7 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     env:
-      HAS_KEY: ${{ secrets.ANTHROPIC_API_KEY != '' }}
+      HAS_KEY: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' || secrets.ANTHROPIC_API_KEY != '' }}
       # For the bookkeeping steps. claude-code-action replaces GH_TOKEN and the checkout git
       # credentials with its own App token for Claude (src/entrypoints/run.ts, git-config.ts).
       GH_TOKEN: ${{ github.token }}
@@ -63,11 +65,11 @@ jobs:
           fi
           echo "go=true" >> "$GITHUB_OUTPUT"
 
-      - name: Skip when ANTHROPIC_API_KEY is not set
+      - name: Skip when no Claude credential is set
         if: steps.gate.outputs.go == 'true' && env.HAS_KEY != 'true'
         run: |
-          echo "::notice::ANTHROPIC_API_KEY secret is not set; the agent did not run for #$ISSUE."
-          echo "Agent skipped: add the ANTHROPIC_API_KEY repository secret to enable it." >> "$GITHUB_STEP_SUMMARY"
+          echo "::notice::Neither CLAUDE_CODE_OAUTH_TOKEN nor ANTHROPIC_API_KEY is set; the agent did not run for #$ISSUE."
+          echo "Agent skipped: add the CLAUDE_CODE_OAUTH_TOKEN (or ANTHROPIC_API_KEY) repository secret to enable it." >> "$GITHUB_STEP_SUMMARY"
 
       - name: Count failed attempts
         id: attempts
@@ -122,7 +124,11 @@ jobs:
         timeout-minutes: 50
         uses: anthropics/claude-code-action@v1
         with:
+          # The action uses whichever is set; the subscription token needs no API billing.
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          # The maintainer's rule: no AI co-author trailer or footer on commits and PRs.
+          settings: '{"includeCoAuthoredBy": false, "attribution": {"commit": "", "pr": ""}}'
           prompt: |
             REPO: ${{ github.repository }}
             ISSUE NUMBER: ${{ github.event.issue.number }}

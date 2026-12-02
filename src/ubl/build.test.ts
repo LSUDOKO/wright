@@ -159,3 +159,35 @@ describe("editor review fixes", () => {
     expect(msgs).toContain("Add at least one line (BR-16).");
   });
 });
+
+describe("BR-06: An Invoice shall contain the Seller name (BT-27)", () => {
+  // Property: any seller name the editor accepts ends up as the seller's RegistrationName,
+  // and the official validator does not report BR-06.
+  it("any non-blank seller name satisfies BR-06", { timeout: 300_000 }, async () => {
+    const char = fc.constantFrom(..."AZaz09 -.,&'\"<>éßøÅ".split(""));
+    const name = fc.string({ unit: char, minLength: 1, maxLength: 40 }).filter((s) => s.trim() !== "");
+    await fc.assert(
+      fc.asyncProperty(name, fc.constantFrom("Invoice", "CreditNote"), async (sellerName, kind) => {
+        const doc: InvoiceDoc = {
+          ...sampleInvoice(),
+          kind: kind as InvoiceDoc["kind"],
+          precedingInvoice: kind === "CreditNote" ? "NW-2026-0001" : undefined,
+          seller: { ...sampleInvoice().seller, name: sellerName },
+        };
+        expect(docProblems(doc).filter((p) => p.message.includes("BR-06"))).toEqual([]);
+        const res = await validateUbl(buildUbl(doc));
+        if (!res.ok) throw new Error(res.error);
+        expect(res.failures.map((f) => f.id)).not.toContain("BR-06");
+      }),
+      { numRuns: 25 },
+    );
+  });
+
+  it("a blank seller name is blocked in the editor and fails BR-06 in the validator", async () => {
+    const doc: InvoiceDoc = { ...sampleInvoice(), seller: { ...sampleInvoice().seller, name: "   " } };
+    expect(docProblems(doc)).toContainEqual({ field: "seller.name", message: "Name is required (BR-06)." });
+    const res = await validateUbl(buildUbl(doc));
+    if (!res.ok) throw new Error(res.error);
+    expect(res.failures.map((f) => f.id)).toContain("BR-06");
+  });
+});
