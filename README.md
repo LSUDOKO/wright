@@ -129,6 +129,8 @@ Environment (all optional; without them the app stays anonymous and stateless):
 
 ![Clerk sign-in from the editor's "Sign in to save" button (development instance)](docs/evidence/img/accounts-clerk-sign-in.jpg)
 
+![Saved invoices page after a signed-in save: the Go API verified the Clerk session and stored the invoice in Neon (synthetic test user)](docs/evidence/img/accounts-saved-invoices.jpg)
+
 ## Quick start
 
 Requires Node 22+ and pnpm (`corepack enable`). Java 17+ only for the CI oracle.
