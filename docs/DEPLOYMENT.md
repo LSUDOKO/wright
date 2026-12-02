@@ -22,12 +22,34 @@ Optional environment variables (Vercel project settings):
 
 Without them the app is anonymous and stateless, which is the default.
 
-## Account API (Go, optional)
+## Account API (Go, optional): AWS Lambda
 
-A container from `backend/Dockerfile`, with `DATABASE_URL` (Neon), `CLERK_JWT_KEY` or
-`CLERK_SECRET_KEY`, `ALLOWED_ORIGINS` and an optional `SENTRY_DSN`. The schema is applied at
-startup. The account flow was verified locally against Neon and a Clerk development instance
-(PR #56); deploying the API to production is a maintainer step.
+Production runs the Go API on **AWS Lambda** in `us-east-1`, the same region as the Neon
+database: arm64, `provided.al2023`, 256 MB, behind a public Lambda function URL. `main.go` stays a
+plain `net/http` server; the [AWS Lambda Web Adapter](https://github.com/awslabs/aws-lambda-web-adapter)
+layer runs as a Lambda extension and forwards each invocation to it on port 8080.
+
+```bash
+export DATABASE_URL=...  CLERK_JWT_KEY=...          # or CLERK_SECRET_KEY; never committed
+export ALLOWED_ORIGINS=https://invoicewright.vercel.app
+backend/deploy/aws-lambda.sh                         # first run creates role, function and URL
+backend/deploy/aws-lambda.sh                         # later runs upload new code only
+```
+
+| Setting         | Value                                                                    |
+| --------------- | ------------------------------------------------------------------------ |
+| Function        | `invoicewright-api`, arm64, `provided.al2023`, 256 MB, 15 s timeout      |
+| Entry point     | Function URL, auth `NONE`: the API verifies the Clerk session JWT itself |
+| CORS            | Answered by the API for `ALLOWED_ORIGINS` only                           |
+| Readiness       | Web Adapter waits for `GET /healthz`, which pings Neon                   |
+| Logs            | CloudWatch `/aws/lambda/invoicewright-api`, 14-day retention             |
+| Web app setting | `NEXT_PUBLIC_API_URL` on Vercel = the function URL                       |
+
+Checked after deploy: `GET /healthz` returns `200 {"status":"ok"}` from Lambda (database reached),
+`GET /v1/invoices` without a token returns `401`, and a preflight from the production origin gets
+`Access-Control-Allow-Origin: https://invoicewright.vercel.app`.
+
+The same server also runs as a container from `backend/Dockerfile`, for local use or another host:
 
 ```bash
 cd backend
