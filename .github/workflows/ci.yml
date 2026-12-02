@@ -83,10 +83,41 @@ jobs:
           path: oracle-report.json
           retention-days: 30
 
+  backend:
+    name: Go API (vet, tests against Postgres)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
+      - name: gofmt
+        run: test -z "$(gofmt -l .)"
+      - run: go vet ./...
+      - name: Tests (handlers + real Postgres store)
+        env:
+          TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres?sslmode=disable
+        run: go test -race -count=1 ./...
+
   ci:
     name: ci
     if: always()
-    needs: [checks, oracle]
+    needs: [checks, oracle, backend]
     runs-on: ubuntu-latest
     steps:
       - name: All required jobs passed
