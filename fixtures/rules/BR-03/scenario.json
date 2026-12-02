@@ -1,0 +1,14 @@
+{
+  "rule": "BR-03",
+  "ruleText": "An Invoice shall have an Invoice issue date (BT-2).",
+  "source": "CEN EN 16931 UBL validation artifacts, as bundled in the KoSIT Peppol BIS 3.0.21 configuration",
+  "note": "Synthetic data. valid.xml is buildUbl(issueDateInvoice()) (src/ubl/fixtures.ts), kept equal by src/ubl/fixtures.test.ts. invalid.xml is valid.xml without cbc:IssueDate (BT-2), which is exactly what the builder writes for a blank issue date.",
+  "files": {
+    "valid.xml": { "valid": true },
+    "invalid.xml": {
+      "valid": false,
+      "mustFail": ["BR-03"],
+      "appOnly": "UBL's XML Schema requires cbc:IssueDate and types it xs:date, so a missing, empty or blank issue date is rejected by the XSD check and KoSIT never runs Schematron on it. The in-app layer must report BR-03."
+    }
+  }
+}

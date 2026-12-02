@@ -10,6871 +10,8016 @@
     }
   },
   "total": 1144,
-  "covered": 6,
+  "covered": 9,
+  "appOnly": 2,
   "rules": [
     {
       "id": "BR-01",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": true
+      "covered": true,
+      "appOnly": true
     },
     {
       "id": "BR-02",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": true
+      "covered": true,
+      "appOnly": false
     },
     {
       "id": "BR-03",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": true,
+      "appOnly": true
     },
     {
       "id": "BR-04",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": true,
+      "appOnly": false
     },
     {
       "id": "BR-05",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": true,
+      "appOnly": false
     },
     {
       "id": "BR-06",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": true
+      "covered": true,
+      "appOnly": false
     },
     {
       "id": "BR-07",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-08",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-09",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-10",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-11",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-12",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-13",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-14",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-15",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-16",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-17",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-18",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-19",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-20",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-21",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-22",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-23",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-24",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-25",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-26",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-27",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-28",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-29",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-30",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-31",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-32",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-33",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-36",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-37",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-38",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-41",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-42",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-43",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-44",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-45",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-46",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-47",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-48",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-49",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-50",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-51",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-52",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-53",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-54",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-55",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-56",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-57",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-61",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": true
+      "covered": true,
+      "appOnly": false
     },
     {
       "id": "BR-62",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-63",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-64",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-65",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-AE-01",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-AE-02",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-AE-03",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-AE-04",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-AE-05",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-AE-06",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-AE-07",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-AE-08",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-AE-09",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-AE-10",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-AF-01",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-AF-02",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-AF-03",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-AF-04",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-AF-05",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-AF-06",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-AF-07",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-AF-08",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-AF-09",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-AF-10",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-AG-01",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-AG-02",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-AG-03",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-AG-04",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-AG-05",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-AG-06",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-AG-07",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-AG-08",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-AG-09",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-AG-10",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-B-01",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-B-02",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CL-01",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CL-03",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CL-04",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CL-05",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CL-06",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CL-07",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CL-08",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CL-10",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CL-11",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CL-13",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CL-14",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CL-15",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CL-16",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CL-17",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CL-18",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CL-19",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CL-20",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CL-21",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CL-22",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CL-23",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CL-24",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CL-25",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CL-26",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CO-03",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CO-04",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CO-05",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CO-06",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CO-07",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CO-08",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CO-09",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CO-10",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CO-11",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CO-12",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CO-13",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CO-14",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": true
+      "covered": true,
+      "appOnly": false
     },
     {
       "id": "BR-CO-15",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": true
+      "covered": true,
+      "appOnly": false
     },
     {
       "id": "BR-CO-16",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CO-17",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CO-18",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CO-19",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CO-20",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CO-21",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CO-22",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CO-23",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CO-24",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-CO-26",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-DEC-01",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-DEC-02",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-DEC-05",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-DEC-06",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-DEC-09",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-DEC-10",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-DEC-11",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-DEC-12",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-DEC-13",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-DEC-14",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-DEC-15",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-DEC-16",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-DEC-17",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-DEC-18",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-DEC-19",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-DEC-20",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-DEC-23",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-DEC-24",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-DEC-25",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-DEC-27",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-DEC-28",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-E-01",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-E-02",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-E-03",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-E-04",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-E-05",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-E-06",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-E-07",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-E-08",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-E-09",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-E-10",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-G-01",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-G-02",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-G-03",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-G-04",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-G-05",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-G-06",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-G-07",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-G-08",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-G-09",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-G-10",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-IC-01",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-IC-02",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-IC-03",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-IC-04",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-IC-05",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-IC-06",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-IC-07",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-IC-08",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-IC-09",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-IC-10",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-IC-11",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-IC-12",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-O-01",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-O-02",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-O-03",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-O-04",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-O-05",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-O-06",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-O-07",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-O-08",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-O-09",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-O-10",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-O-11",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-O-12",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-O-13",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-O-14",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-S-01",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-S-02",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-S-03",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-S-04",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-S-05",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-S-06",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-S-07",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-S-08",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-S-09",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-S-10",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-Z-01",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-Z-02",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-Z-03",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-Z-04",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-Z-05",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-Z-06",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-Z-07",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-Z-08",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-Z-09",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "BR-Z-10",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DE-R-001",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DE-R-002",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DE-R-003",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DE-R-004",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DE-R-005",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DE-R-006",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DE-R-007",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DE-R-008",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DE-R-009",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DE-R-010",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DE-R-011",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DE-R-014",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DE-R-015",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DE-R-016",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DE-R-017",
       "layer": "PEPPOL",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DE-R-018",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DE-R-019",
       "layer": "PEPPOL",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DE-R-020",
       "layer": "PEPPOL",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DE-R-022",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DE-R-023-1",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DE-R-023-2",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DE-R-024-1",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DE-R-024-2",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DE-R-025-1",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DE-R-025-2",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DE-R-026",
       "layer": "PEPPOL",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DE-R-027",
       "layer": "PEPPOL",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DE-R-028",
       "layer": "PEPPOL",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DE-R-030",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DE-R-031",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DE-R-T02",
       "layer": "PEPPOL",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DK-R-002",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DK-R-003",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DK-R-004",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DK-R-005",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DK-R-006",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DK-R-007",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DK-R-008",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DK-R-009",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DK-R-010",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DK-R-011",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DK-R-013",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DK-R-014",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DK-R-016",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "DK-R-017",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "GR-R-001-1",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "GR-R-001-2",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "GR-R-001-3",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "GR-R-001-4",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "GR-R-001-5",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "GR-R-001-6",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "GR-R-001-7",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "GR-R-002",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "GR-R-003",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "GR-R-004-1",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "GR-R-004-2",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "GR-R-005",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "GR-R-006",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "GR-R-008-2",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "GR-R-008-3",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "GR-R-009",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "GR-R-010",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "GR-S-008-1",
       "layer": "PEPPOL",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "GR-S-011",
       "layer": "PEPPOL",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "IS-R-001",
       "layer": "PEPPOL",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "IS-R-002",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "IS-R-003",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "IS-R-004",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "IS-R-005",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "IS-R-006",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "IS-R-007",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "IS-R-008",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "IS-R-009",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "IS-R-010",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "IT-R-001",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "IT-R-002",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "IT-R-003",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "IT-R-004",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "NL-R-001",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "NL-R-002",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "NL-R-003",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "NL-R-004",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "NL-R-005",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "NL-R-006",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "NL-R-007",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "NL-R-008",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "NL-R-009",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "NO-R-001",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "NO-R-002",
       "layer": "PEPPOL",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-COMMON-R040",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-COMMON-R041",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-COMMON-R042",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-COMMON-R043",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-COMMON-R044",
       "layer": "PEPPOL",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-COMMON-R045",
       "layer": "PEPPOL",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-COMMON-R046",
       "layer": "PEPPOL",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-COMMON-R047",
       "layer": "PEPPOL",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-COMMON-R049",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-COMMON-R050",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-COMMON-R052",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-COMMON-R053",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-COMMON-R054",
       "layer": "PEPPOL",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-COMMON-R055",
       "layer": "PEPPOL",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-COMMON-R056-1",
       "layer": "PEPPOL",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-COMMON-R056-2",
       "layer": "PEPPOL",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-COMMON-R057",
       "layer": "PEPPOL",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-CL001",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-CL002",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-CL003",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-CL006",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-CL007",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-CL008",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-F001",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-P0100",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-P0101",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-P0104",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-P0105",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-P0106",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-P0107",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-P0108",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-P0109",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-P0110",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-P0111",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-P0112",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-R001",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-R002",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-R003",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-R004",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-R005",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-R007",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-R008",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-R010",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-R020",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-R040",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-R041",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-R042",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-R043",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-R044",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-R046",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-R051",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-R053",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-R054",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-R055",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-R061",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-R080",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-R100",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-R101",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-R110",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-R111",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-R120",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-R121",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "PEPPOL-EN16931-R130",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "SE-R-001",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "SE-R-002",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "SE-R-003",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "SE-R-004",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "SE-R-005",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "SE-R-006",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "SE-R-007",
       "layer": "PEPPOL",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "SE-R-008",
       "layer": "PEPPOL",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "SE-R-009",
       "layer": "PEPPOL",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "SE-R-010",
       "layer": "PEPPOL",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "SE-R-011",
       "layer": "PEPPOL",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "SE-R-012",
       "layer": "PEPPOL",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "SE-R-013",
       "layer": "PEPPOL",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-001",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-002",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-003",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-004",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-005",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-006",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-007",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-008",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-009",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-010",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-011",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-012",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-013",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-014",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-015",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-016",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-017",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-018",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-019",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-020",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-021",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-022",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-023",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-024",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-025",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-026",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-027",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-028",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-029",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-030",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-031",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-032",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-033",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-034",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-035",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-036",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-037",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-038",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-039",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-040",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-041",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-042",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-043",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-044",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-045",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-046",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-047",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-048",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-049",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-050",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-051",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-052",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-053",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-054",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-055",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-056",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-057",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-058",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-059",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-060",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-061",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-062",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-063",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-064",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-065",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-066",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-067",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-068",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-069",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-070",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-071",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-072",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-073",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-074",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-075",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-076",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-077",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-078",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-079",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-080",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-081",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-082",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-083",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-084",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-085",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-086",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-087",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-088",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-089",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-090",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-091",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-092",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-093",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-094",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-095",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-096",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-097",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-098",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-099",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-100",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-101",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-102",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-103",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-104",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-105",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-106",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-107",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-108",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-109",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-110",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-111",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-112",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-113",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-114",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-115",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-116",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-117",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-118",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-119",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-121",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-122",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-123",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-124",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-125",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-126",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-127",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-128",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-129",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-130",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-131",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-132",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-133",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-134",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-135",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-136",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-137",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-138",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-139",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-140",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-141",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-142",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-143",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-144",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-145",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-146",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-147",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-148",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-149",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-150",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-151",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-152",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-153",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-154",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-155",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-156",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-157",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-158",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-159",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-160",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-161",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-162",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-163",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-164",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-165",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-166",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-167",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-168",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-169",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-170",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-171",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-172",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-173",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-174",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-175",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-176",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-177",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-178",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-179",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-180",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-181",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-182",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-183",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-184",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-185",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-186",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-187",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-188",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-189",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-190",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-191",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-192",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-193",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-194",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-195",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-196",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-197",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-198",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-199",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-200",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-201",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-202",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-203",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-204",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-205",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-206",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-207",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-208",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-209",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-210",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-211",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-212",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-213",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-214",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-215",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-216",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-217",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-218",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-219",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-220",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-221",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-222",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-223",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-224",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-225",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-226",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-227",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-228",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-229",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-230",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-231",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-232",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-233",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-234",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-235",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-236",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-237",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-238",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-239",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-240",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-241",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-242",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-243",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-244",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-245",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-246",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-247",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-248",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-249",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-250",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-251",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-252",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-253",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-254",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-255",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-256",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-257",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-258",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-259",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-260",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-261",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-262",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-263",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-264",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-265",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-266",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-267",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-268",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-269",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-270",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-271",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-272",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-273",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-274",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-275",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-276",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-277",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-278",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-279",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-280",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-281",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-282",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-283",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-284",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-285",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-286",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-287",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-288",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-289",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-290",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-291",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-292",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-293",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-294",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-295",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-296",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-297",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-298",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-299",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-300",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-301",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-302",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-303",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-304",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-305",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-306",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-307",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-308",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-309",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-310",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-311",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-312",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-313",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-314",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-315",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-316",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-317",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-318",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-319",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-320",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-321",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-322",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-323",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-324",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-325",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-326",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-327",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-328",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-329",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-330",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-331",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-332",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-333",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-334",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-335",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-336",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-337",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-338",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-339",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-340",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-341",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-342",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-343",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-344",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-345",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-346",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-347",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-348",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-349",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-350",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-351",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-352",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-353",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-354",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-355",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-356",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-357",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-358",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-359",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-360",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-361",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-362",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-363",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-364",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-365",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-366",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-367",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-368",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-369",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-370",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-371",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-372",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-373",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-374",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-375",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-376",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-377",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-378",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-379",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-380",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-381",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-382",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-383",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-384",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-385",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-386",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-387",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-388",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-389",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-390",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-391",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-392",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-393",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-394",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-395",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-396",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-397",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-398",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-399",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-400",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-401",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-402",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-403",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-404",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-405",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-406",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-407",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-408",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-409",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-410",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-411",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-412",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-413",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-414",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-415",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-416",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-417",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-418",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-419",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-420",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-421",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-422",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-424",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-425",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-426",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-427",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-428",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-429",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-430",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-431",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-432",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-433",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-434",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-435",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-436",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-437",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-438",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-439",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-440",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-441",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-442",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-443",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-444",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-445",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-446",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-447",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-448",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-449",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-450",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-451",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-452",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-453",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-454",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-455",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-456",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-457",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-458",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-459",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-460",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-461",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-462",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-463",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-464",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-465",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-466",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-467",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-468",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-469",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-470",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-471",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-472",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-473",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-474",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-475",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-476",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-477",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-478",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-479",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-480",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-481",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-482",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-483",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-484",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-485",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-486",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-487",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-488",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-489",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-490",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-491",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-492",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-493",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-494",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-495",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-496",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-497",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-498",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-499",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-500",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-501",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-502",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-503",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-504",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-505",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-506",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-507",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-508",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-509",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-510",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-511",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-512",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-513",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-514",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-515",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-516",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-517",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-518",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-519",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-520",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-521",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-522",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-523",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-524",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-525",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-526",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-527",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-528",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-529",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-530",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-531",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-532",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-533",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-534",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-535",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-537",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-538",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-539",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-540",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-541",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-542",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-543",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-544",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-545",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-546",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-547",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-548",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-549",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-550",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-551",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-552",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-553",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-554",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-555",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-556",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-557",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-558",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-559",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-560",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-561",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-562",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-563",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-564",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-565",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-566",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-567",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-568",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-569",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-570",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-571",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-572",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-573",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-574",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-575",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-576",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-577",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-578",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-579",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-580",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-581",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-582",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-583",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-584",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-585",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-586",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-587",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-588",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-589",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-590",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-591",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-592",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-593",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-594",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-595",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-596",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-597",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-598",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-599",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-600",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-601",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-602",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-603",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-604",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-605",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-606",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-607",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-608",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-609",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-610",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-611",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-612",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-613",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-614",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-615",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-616",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-617",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-618",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-619",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-620",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-621",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-622",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-623",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-624",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-625",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-626",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-627",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-628",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-629",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-630",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-632",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-633",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-634",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-635",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-636",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-637",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-638",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-639",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-640",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-641",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-642",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-643",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-644",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-645",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-646",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-647",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-648",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-649",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-650",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-651",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-652",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-653",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-654",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-655",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-656",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-657",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-658",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-659",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-660",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-661",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-662",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-663",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-664",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-665",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-666",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-667",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-668",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-669",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-670",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-671",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-672",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-673",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-674",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-675",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-676",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-677",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-678",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-679",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-680",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-681",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-CR-682",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-DT-01",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-DT-06",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-DT-07",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-DT-08",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-DT-09",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-DT-10",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-DT-11",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-DT-12",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-DT-13",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-DT-14",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-DT-15",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-DT-16",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-DT-17",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-DT-18",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-DT-19",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-DT-20",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-DT-21",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-DT-22",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-DT-23",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-DT-24",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-DT-25",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-DT-26",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-DT-27",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-DT-28",
       "layer": "EN16931",
       "severity": "warning",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-01",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-02",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-03",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-04",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-05",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-06",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-07",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-08",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-09",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-10",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-11",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-12",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-13",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-14",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-15",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-16",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-17",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-18",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-19",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-20",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-21",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-22",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-23",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-24",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-25",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-26",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-27",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-28",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-29",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-30",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-31",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-32",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-33",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-34",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-35",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-36",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-37",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-39",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-40",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-42",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-43",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-44",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-45",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-46",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-47",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-48",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-49",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-50",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-51",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-52",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-53",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-54",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-55",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     },
     {
       "id": "UBL-SR-56",
       "layer": "EN16931",
       "severity": "fatal",
-      "covered": false
+      "covered": false,
+      "appOnly": false
     }
   ]
 }

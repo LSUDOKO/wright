@@ -39,8 +39,9 @@ commit has no valid High/Medium findings (see `docs/factory/quality-gate.md`).
 ## Project rules
 
 1. **Integer money.** Applies to everything under `src/**`. Every monetary amount is an integer
-   number of minor units (cents) of its ISO 4217 currency; never store or compute money in
-   floating point, and never call `toFixed`, `Math.round` or `parseFloat` on an amount.
+   number of minor units (cents) of its ISO 4217 currency, or an exact scaled bigint decimal
+   (`src/money/decimal.ts`) before rounding; never store or compute money in floating point, and
+   never call `toFixed`, `Math.round` or `parseFloat` on an amount.
    _Why:_ floats produce one-cent errors, and one cent is enough to fail BR-CO-10 to BR-CO-16.
 
 2. **One rounding place.** Applies to `src/money/`, `src/tax/`, `src/ubl/`. Rounding happens only in
@@ -63,6 +64,12 @@ commit has no valid High/Medium findings (see `docs/factory/quality-gate.md`).
 5. **Synthetic data only.** Applies to fixtures, tests, examples, screenshots and docs. Use made-up
    parties (e.g. "Northwind Studio BV", VAT `BE0000000097`). Never real companies, real VAT
    numbers, IBANs or personal data. _Why:_ privacy, and the hackathon rules.
+
+6. **A verdict belongs to its document.** Applies to `src/app/**`. A validation result, rule
+   problem or "ready to download" state on screen must belong to the exact XML or draft that was
+   checked. An edit, upload or other-tab change clears it, and a late response for older input is
+   dropped. _Why:_ a stale PASS for an edited invoice is the worst error this app can show
+   (Qodo 327a4676 on #11 and a1e9adfb on #18: the same bug shipped twice).
 
 ## Protected path
 
