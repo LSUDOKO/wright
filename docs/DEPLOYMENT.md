@@ -11,12 +11,14 @@ vercel deploy --prod      # run by the maintainer; the build runs `pnpm build`
 
 Optional environment variables (Vercel project settings):
 
-| Variable                            | Effect                                     |
-| ----------------------------------- | ------------------------------------------ |
-| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Turns on sign-in                           |
-| `NEXT_PUBLIC_API_URL`               | Where the Go API runs; turns on "Save"     |
-| `NEXT_PUBLIC_SENTRY_DSN`            | Error monitoring in the browser and server |
-| `SENTRY_AUTH_TOKEN`                 | Source map upload at build time            |
+| Variable                            | Effect                                            |
+| ----------------------------------- | ------------------------------------------------- |
+| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Turns on sign-in                                  |
+| `NEXT_PUBLIC_API_URL`               | Where the Go API runs; turns on "Save"            |
+| `NEXT_PUBLIC_SENTRY_DSN`            | Error monitoring in the browser and server        |
+| `SENTRY_AUTH_TOKEN`                 | Source map upload at build time                   |
+| `GROQ_API_KEY`                      | Turns on "Fill with AI" on `/new`                 |
+| `GROQ_MODEL`                        | Groq model id (default `llama-3.3-70b-versatile`) |
 
 Without them the app is anonymous and stateless, which is the default.
 
