@@ -32,9 +32,14 @@ layer runs as a Lambda extension and forwards each invocation to it on port 8080
 ```bash
 export DATABASE_URL=...  CLERK_JWT_KEY=...          # or CLERK_SECRET_KEY; never committed
 export ALLOWED_ORIGINS=https://invoicewright.vercel.app
-backend/deploy/aws-lambda.sh      # creates or updates everything; also rotates secrets/origins
-(unset DATABASE_URL CLERK_JWT_KEY ALLOWED_ORIGINS; backend/deploy/aws-lambda.sh)   # code only
+export SENTRY_DSN=...                               # optional
+backend/deploy/aws-lambda.sh      # creates or updates everything
 ```
+
+Settings are merged onto the deployed function: an exported variable replaces that one value and
+every variable left unset keeps its current value, so rotating one secret never drops another (for
+example `SENTRY_DSN`). `DATABASE_URL`, `ALLOWED_ORIGINS` and a Clerk key are all needed only on the
+first deploy; with nothing exported, a run uploads new code only.
 
 | Setting         | Value                                                                    |
 | --------------- | ------------------------------------------------------------------------ |

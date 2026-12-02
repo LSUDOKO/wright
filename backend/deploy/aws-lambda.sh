@@ -9,12 +9,14 @@
 # log retention are each created if missing. Secrets are read from the caller's environment and go
 # straight into the function's configuration; nothing secret is written to the repository.
 #
-#   export DATABASE_URL=...  CLERK_JWT_KEY=...   # or CLERK_SECRET_KEY
-#   export ALLOWED_ORIGINS=https://invoicewright.vercel.app
-#   backend/deploy/aws-lambda.sh                 # first deploy, or rotate secrets / origins
+# Settings are merged onto what the function already has: a variable you export replaces that one
+# value, and every variable you leave unset keeps its current value. Configuration is only updated
+# when an exported value differs from the deployed one.
 #
-#   backend/deploy/aws-lambda.sh                 # with none of them set: new code only,
-#                                                # the function keeps its current settings
+#   export DATABASE_URL=...  CLERK_JWT_KEY=...   # or CLERK_SECRET_KEY; all three needed on a first deploy
+#   export ALLOWED_ORIGINS=https://invoicewright.vercel.app
+#   export SENTRY_DSN=...                        # optional
+#   backend/deploy/aws-lambda.sh                 # first deploy, new code, or change any of these
 set -euo pipefail
 
 REGION="${AWS_REGION:-us-east-1}"   # same region as the Neon database
@@ -33,27 +35,31 @@ umask 077
 aws_fn() { aws lambda "$@" --region "$REGION" --function-name "$FN"; }
 exists() { aws_fn get-function >/dev/null 2>&1; }
 
-# --- settings: only when secrets are given (first deploy, rotation, origin change) ---
-env_file=""
-if [ -n "${DATABASE_URL:-}${CLERK_JWT_KEY:-}${CLERK_SECRET_KEY:-}${ALLOWED_ORIGINS:-}" ]; then
-  : "${DATABASE_URL:?DATABASE_URL is required when changing settings}"
-  : "${ALLOWED_ORIGINS:?ALLOWED_ORIGINS is required when changing settings}"
-  if [ -z "${CLERK_JWT_KEY:-}" ] && [ -z "${CLERK_SECRET_KEY:-}" ]; then
-    echo "CLERK_JWT_KEY or CLERK_SECRET_KEY is required when changing settings" >&2
-    exit 1
-  fi
-  env_file="$work/env.json"
-  python3 - "$env_file" <<'EOF'
-import json, os, sys
-keys = ["DATABASE_URL", "CLERK_JWT_KEY", "CLERK_SECRET_KEY", "ALLOWED_ORIGINS", "SENTRY_DSN"]
-env = {k: os.environ[k] for k in keys if os.environ.get(k)}
-env.update(SENTRY_ENVIRONMENT="production", AWS_LWA_PORT="8080", AWS_LWA_READINESS_CHECK_PATH="/healthz")
-json.dump({"Variables": env}, open(sys.argv[1], "w"))
-EOF
-elif ! exists; then
-  echo "first deploy: set DATABASE_URL, ALLOWED_ORIGINS and CLERK_JWT_KEY (or CLERK_SECRET_KEY)" >&2
-  exit 1
+# --- settings: the deployed environment, with any exported value laid over it ---
+echo '{}' >"$work/current.json"
+if exists; then
+  aws_fn get-function-configuration --query 'Environment.Variables' --output json >"$work/current.json"
 fi
+env_file="$work/env.json"
+state="$(python3 - "$work/current.json" "$env_file" <<'EOF'
+import json, os, sys
+env = json.load(open(sys.argv[1])) or {}
+keys = ["DATABASE_URL", "CLERK_JWT_KEY", "CLERK_SECRET_KEY", "ALLOWED_ORIGINS", "SENTRY_DSN"]
+given = {k: os.environ[k] for k in keys if os.environ.get(k)}
+changed = any(env.get(k) != v for k, v in given.items())
+env.update(given)
+env.update(SENTRY_ENVIRONMENT="production", AWS_LWA_PORT="8080", AWS_LWA_READINESS_CHECK_PATH="/healthz")
+missing = [k for k in ("DATABASE_URL", "ALLOWED_ORIGINS") if not env.get(k)]
+if not (env.get("CLERK_JWT_KEY") or env.get("CLERK_SECRET_KEY")):
+    missing.append("CLERK_JWT_KEY or CLERK_SECRET_KEY")
+json.dump({"Variables": env}, open(sys.argv[2], "w"))
+print("missing: " + ", ".join(missing) if missing else ("changed" if changed else "same"))
+EOF
+)"
+case "$state" in missing:*)
+  echo "set ${state#missing: } (the function does not have it yet)" >&2
+  exit 1 ;;
+esac
 
 CGO_ENABLED=0 GOOS=linux GOARCH=arm64 go build -trimpath -ldflags="-s -w" -o "$work/bootstrap" .
 (cd "$work" && zip -q fn.zip bootstrap)
@@ -67,11 +73,11 @@ aws iam attach-role-policy --role-name "$ROLE" \
   --policy-arn arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
 role_arn="$(aws iam get-role --role-name "$ROLE" --query Role.Arn --output text)"
 
-# --- function: create, or update code and (when given) settings ---
+# --- function: create, or update code and (when an exported value changed) settings ---
 if exists; then
   aws_fn update-function-code --zip-file "fileb://$work/fn.zip" >/dev/null
   aws_fn wait function-updated-v2
-  if [ -n "$env_file" ]; then
+  if [ "$state" = changed ]; then
     aws_fn update-function-configuration --role "$role_arn" --layers "$LAYER" \
       --memory-size 256 --timeout 15 --environment "file://$env_file" >/dev/null
     aws_fn wait function-updated-v2
