@@ -279,3 +279,11 @@ are in [docs/evidence/final.md](docs/evidence/final.md#step-2-fresh-setup-done-2
 - [docs/brand.md](docs/brand.md): logo, colours, type
 - [SECURITY.md](SECURITY.md), [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)
 
+## Disclaimer
+
+Invoicewright is **not legal or tax advice**. All example data is synthetic.
+
+## License
+
+[MIT](LICENSE). Validation artifacts are third-party material, downloaded at build time and not
+included in this repository: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
