@@ -36,22 +36,29 @@ Run from the repository root.
      `curl -s -o /dev/null http://localhost:3000/` answers.
    - production: use base URL `https://invoicewright.vercel.app`.
 
+   Put the path in a single-quoted variable first, so no part of it is ever run by the shell:
+
    ```bash
-   curl -sS -X POST -H 'Content-Type: application/xml' --data-binary @<file> \
-     <base-url>/api/validate \
-     | jq -r '"ok=\(.ok) valid=\(.valid) type=\(.documentType) error=\(.error)",
-              (.failures[]? | "\(.id)\t\(.severity)\t\(.layer)\t\(.location)")'
+   FILE='path/to/invoice.xml'   # single quotes; never paste the path unquoted into the command
+   code=$(curl -sS -o /tmp/validate.json -w '%{http_code}' -X POST \
+     -H 'Content-Type: application/xml' --data-binary "@$FILE" <base-url>/api/validate)
+   echo "HTTP $code"
+   jq -r '"ok=\(.ok) valid=\(.valid) busy=\(.busy) type=\(.documentType) error=\(.error)",
+          (.failures[]? | "\(.id)\t\(.severity)\t\(.layer)\t\(.location)")' /tmp/validate.json
    ```
 
    Read the result:
-   - `ok=false`: the input was rejected before validation (not XML, not UBL, DOCTYPE, larger
-     than 2 MB). Report the `error` text. Not a rule result.
-   - `ok=true valid=true`: no error-level rule failed. Warnings may still be listed.
+   - `HTTP 503` or `busy=true`: the validator was busy or timed out. Wait 5 s and retry once.
+     This is not a verdict on the file.
+   - `ok=false` (HTTP 400/413/422, `busy=null`): the input was rejected before validation (not
+     XML, not UBL, DOCTYPE, larger than 2 MB). Report the `error` text. Not a rule result.
+   - `ok=true valid=true`: no error-level business rule failed. Warnings may still be listed.
+     This layer checks Schematron rules only, not XML Schema (XSD) structure: see step 4.
    - `ok=true valid=false`: each `error` line is a failed business rule. The order of
      failures is not meaningful; compare them as a set.
-   - HTTP 503 with `busy`: wait 5 s and retry once.
 
-3. **Compare with the expectation.** "valid" must give `valid=true`. A list of rule IDs must
+3. **Compare with the expectation.** "valid" must give `valid=true`, and when the file is not
+   run through step 4 say so: "valid against the business rules; XML Schema not checked". A list of rule IDs must
    all appear as `error` lines. Extra failed rules are a finding too (for example a one-cent
    VAT total error fails both `BR-CO-14` and `BR-CO-15`); report them, do not hide them.
 
@@ -65,8 +72,9 @@ Run from the repository root.
    ```
 
    Expected: one `ok` line per document, `app=[…]` equal to `oracle=[…]`, `xsd=Y`, and the
-   last line `N documents, 0 problem(s)`. Any line not starting with `ok` is a disagreement or
-   a broken `scenario.json` expectation: STOP and report it.
+   last line `N documents, 0 problem(s)`. Apart from that summary line, any line not starting with
+   `ok` is a disagreement or a broken `scenario.json` expectation: STOP and report it. A summary
+   with more than 0 problems is a failure too.
 
 5. **Stop the dev server** if you started one.
 
@@ -76,7 +84,7 @@ Paste into the PR "Evidence" section or the task notes, exactly as printed (trim
 edited):
 
 - the commit (`git rev-parse --short HEAD`) and where you validated (local or production),
-- the `curl … | jq` output from step 2,
+- the `HTTP` line and `jq` output from step 2,
 - the expectation and whether it held,
 - the `pnpm oracle` summary from step 4, or the reason it was not run.
 

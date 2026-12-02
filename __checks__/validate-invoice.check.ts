@@ -61,8 +61,9 @@ new ApiCheck("validate-vat-total-one-cent-off", {
       AssertionBuilder.statusCode().equals(200),
       AssertionBuilder.jsonBody("$.ok").equals(true),
       AssertionBuilder.jsonBody("$.valid").equals(false),
-      // Failure order is not meaningful, so match the rule ID anywhere in the body.
-      AssertionBuilder.textBody().contains('"id":"BR-CO-14"'),
+      // Failure order is not meaningful, so match the rule anywhere in the body, as an error
+      // (a warning would leave the VAT total unenforced). The API serialises id, then severity.
+      AssertionBuilder.textBody().contains('"id":"BR-CO-14","severity":"error"'),
     ],
   },
 });
