@@ -7,6 +7,10 @@ versions follow [SemVer](https://semver.org/).
 
 ### Added
 
+- BR-03 (Invoice issue date, BT-2): builder-generated fixture under `fixtures/rules/BR-03/` (invalid =
+  no `cbc:IssueDate`, app-only because UBL's XML Schema rejects it before KoSIT runs Schematron), a
+  property test that any real calendar issue date passes BR-03, and a test that a blank one is
+  blocked (#33).
 - BR-02 (Invoice number, BT-1): builder-generated fixture under `fixtures/rules/BR-02/` (invalid =
   empty `cbc:ID`, judged by both layers), a property test that any non-blank invoice number passes
   BR-02, and a test that a blank one is blocked (#32).
