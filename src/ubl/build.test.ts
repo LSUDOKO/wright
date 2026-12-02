@@ -375,16 +375,20 @@ describe("BR-05: An Invoice shall have an Invoice currency code (BT-5)", () => {
   });
 });
 
-describe("XML-forbidden characters", () => {
-  it("drops pasted control characters so the document stays well-formed", async () => {
+describe("characters XML cannot hold", () => {
+  it("flags pasted control characters and lone surrogates, so no XML is built", () => {
     const d = sampleInvoice();
-    d.seller.name = "Northwind\vStudio\u0000 BV";
-    d.lines[0].name = "Design\u0007 work\tand\nreview";
-    const xml = buildUbl(d);
-    expect(xml).toContain("NorthwindStudio BV");
-    expect(xml).toContain("Design work\tand\nreview");
-    expect(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(xml)).toBe(false);
-    const result = await validateUbl(xml);
-    expect(result.ok).toBe(true);
-  }, 30_000);
+    d.seller.name = "Northwind\vStudio BV";
+    d.lines[0].name = "\u0007";
+    d.buyer.name = "Contoso \ud800";
+    const fields = docProblems(d)
+      .filter((x) => x.message.includes("control or broken"))
+      .map((x) => x.field);
+    expect(fields).toEqual(["seller.name", "buyer.name", "lines.0.name"]);
+  });
+  it("accepts tab, newline and emoji", () => {
+    const d = sampleInvoice();
+    d.lines[0].name = "Design\twork\nreview \u{1F4C4}";
+    expect(docProblems(d).some((x) => x.message.includes("control or broken"))).toBe(false);
+  });
 });
