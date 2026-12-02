@@ -374,3 +374,21 @@ describe("BR-05: An Invoice shall have an Invoice currency code (BT-5)", () => {
     }
   });
 });
+
+describe("BR-CO-09 VAT prefix", () => {
+  it("flags a seller or buyer VAT number without a country code", () => {
+    const d = sampleInvoice();
+    d.seller.vatId = "0000000097";
+    d.buyer.vatId = "be0000000097";
+    expect(
+      docProblems(d)
+        .filter((x) => x.message.includes("BR-CO-09"))
+        .map((x) => x.field),
+    ).toEqual(["seller.vatId", "buyer.vatId"]);
+  });
+  it("accepts prefixed numbers, including EL for Greece", () => {
+    const d = sampleInvoice();
+    d.seller.vatId = "EL000000000";
+    expect(docProblems(d).some((x) => x.message.includes("BR-CO-09"))).toBe(false);
+  });
+});
