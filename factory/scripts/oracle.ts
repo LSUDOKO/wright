@@ -48,8 +48,11 @@ export function appOnlyNotes(
   expectErrors: string[],
   oracleJudged: boolean,
   appErrors: string[] | null,
+  reported = true,
 ): string[] {
   if (expectErrors.length === 0) return ["appOnly is only allowed on an invalid file"];
+  // A missing report is a broken oracle run, not proof that KoSIT skipped the file.
+  if (!reported) return ["no KoSIT report for this file"];
   if (oracleJudged) return ["appOnly not needed: the oracle can judge this file"];
   return expectErrors
     .filter((id) => !appErrors?.includes(id))
@@ -153,7 +156,8 @@ function oracleRun(docs: Doc[]) {
   }
   return names.map((n) => {
     const report = path.join(outDir, n.replace(/\.xml$/, "-report.xml"));
-    if (!existsSync(report)) return { errors: null as string[] | null, xsdValid: false, scenario: false };
+    if (!existsSync(report))
+      return { errors: null as string[] | null, xsdValid: false, scenario: false, reported: false };
     const xml = readFileSync(report, "utf8");
     const opts = { namespaceContext: { rep: REP_NS }, params: { report: xml } };
     const errors = SaxonJS.XPath.evaluate(
@@ -171,7 +175,7 @@ function oracleRun(docs: Doc[]) {
       null,
       opts,
     ) as boolean;
-    return { errors, xsdValid: xsd === "true", scenario };
+    return { errors, xsdValid: xsd === "true", scenario, reported: true };
   });
 }
 
@@ -198,7 +202,7 @@ async function main() {
     const comparable = o.scenario && o.xsdValid;
     const agree = comparable && JSON.stringify(appErrors) === JSON.stringify(oracleErrors);
     const notes: string[] = [];
-    if (d.appOnly) notes.push(...appOnlyNotes(d.expectErrors ?? [], comparable, appErrors));
+    if (d.appOnly) notes.push(...appOnlyNotes(d.expectErrors ?? [], comparable, appErrors, o.reported));
     else if (!o.scenario) notes.push("no Peppol BIS scenario matched (oracle skipped Schematron)");
     else if (!o.xsdValid) notes.push("XSD INVALID");
     else if (!app.ok) notes.push(`APP ERROR: ${app.error}`);

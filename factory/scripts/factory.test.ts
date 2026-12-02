@@ -75,5 +75,6 @@ describe("oracle app-only files", () => {
       "appOnly not needed: the oracle can judge this file",
     ]);
     expect(appOnlyNotes([], false, [])).toEqual(["appOnly is only allowed on an invalid file"]);
+    expect(appOnlyNotes(["BR-01"], false, ["BR-01"], false)).toEqual(["no KoSIT report for this file"]);
   });
 });
