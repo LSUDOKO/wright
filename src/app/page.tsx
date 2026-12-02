@@ -25,7 +25,7 @@ const facts = [
   { title: "Formats", body: "UBL 2.1 Invoice and CreditNote XML, plus a matching PDF.", blue: false },
   {
     title: "Privacy",
-    body: "No account needed. Drafts stay in your browser; checked XML is not stored.",
+    body: "No account needed. Drafts stay in your browser; XML you check is sent to the server for validation and not stored.",
     blue: false,
   },
 ];
@@ -33,12 +33,12 @@ const facts = [
 const principles = [
   {
     title: "Rule IDs, not vague errors",
-    body: "Every problem names the official rule it breaks, like BR-CO-15.",
+    body: "Every rule failure names the official rule it breaks, like BR-CO-15.",
     tone: "paper",
   },
   {
     title: "Integer money, no float cents",
-    body: "Amounts are whole cents, rounded in one place, so totals reconcile.",
+    body: "Amounts are whole minor units of the currency (cents, or whole yen), rounded in one place, so totals reconcile.",
     tone: "mustard",
   },
   {
@@ -52,7 +52,7 @@ const rules = [
   {
     id: "BR-CO-10",
     label: "Line sums",
-    text: "Sum of invoice line net amounts equals the sum of each line net amount.",
+    text: "Sum of Invoice line net amount (BT-106) equals the sum of every line net amount (BT-131).",
     img: "/art/obj-receipt.webp",
     place: "md:mt-10",
   },
@@ -304,7 +304,8 @@ export default function Home() {
               fail your invoice
             </h2>
             <p className="mx-auto mt-5 max-w-[44ch]">
-              Build it here, or paste the XML you already have. Free, no account, nothing stored.
+              Build it here, or paste the XML you already have. Free and no account needed. Drafts stay in
+              your browser; checked XML is validated on the server and not stored.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Link href="/new" className="btn-glass">
