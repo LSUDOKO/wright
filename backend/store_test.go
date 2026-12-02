@@ -38,7 +38,7 @@ func TestPGStore(t *testing.T) {
 		t.Fatalf("other user delete err = %v", err)
 	}
 	list, _ := s.List(ctx, user)
-	if len(list) != 1 || list[0].XML != "" {
+	if len(list) != 1 || list[0].XML != "" || list[0].Verdict.Errors != 1 || list[0].Verdict.Failures != nil {
 		t.Fatalf("list = %+v", list)
 	}
 	if n, _ := s.DeleteAll(ctx, user); n != 1 {

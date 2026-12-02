@@ -35,6 +35,11 @@ func (m *memStore) List(_ context.Context, user string) ([]Invoice, error) {
 	for id, inv := range m.rows {
 		if m.owner[id] == user {
 			inv.XML = ""
+			if inv.Verdict != nil {
+				v := *inv.Verdict
+				v.Failures = nil
+				inv.Verdict = &v
+			}
 			out = append(out, inv)
 		}
 	}
@@ -113,7 +118,7 @@ func TestCreateGetAndOwnership(t *testing.T) {
 	}
 	var made Invoice
 	_ = json.Unmarshal(w.Body.Bytes(), &made)
-	if made.XMLSHA256 != hash(xml) || made.PayableMinor != 13861 || made.Verdict == nil {
+	if made.XMLSHA256 != hash(xml) || made.PayableMinor != 13861 || made.Verdict == nil || made.Verdict.Errors != 1 {
 		t.Fatalf("unexpected created invoice %+v", made)
 	}
 	if w := do(t, h, "GET", "/v1/invoices/"+made.ID, "alice", ""); w.Code != http.StatusOK || !strings.Contains(w.Body.String(), "BR-CO-15") {
@@ -151,6 +156,8 @@ func TestValidation(t *testing.T) {
 		"bad kind":      strings.Replace(body(""), `"Invoice"`, `"Receipt"`, 1),
 		"empty number":  strings.Replace(body(""), `"INV-1"`, `"  "`, 1),
 		"unknown field": strings.Replace(body(""), `{"number"`, `{"userId":"bob","number"`, 1),
+		"trailing data": body("") + `{"number":"x"}`,
+		"huge verdict":  strings.Replace(body(hash(xml)), `"failures":[`, `"failures":[`+strings.Repeat(`{"id":"x","severity":"error"},`, maxFailures+1), 1),
 	} {
 		if w := do(t, h, "POST", "/v1/invoices", "alice", b); w.Code < 400 || w.Code >= 500 {
 			t.Errorf("%s: got %d, want 4xx", name, w.Code)

@@ -46,7 +46,9 @@ func (s *pgStore) Create(ctx context.Context, user string, in Invoice) (Invoice,
 	return in, err
 }
 
-const cols = `id, number, kind, currency, payable_minor, encode(xml_sha256, 'hex'), valid, failures, created_at`
+// Lists carry only the error count; the full failure list (and XML) comes with a single Get.
+const cols = `id, number, kind, currency, payable_minor, encode(xml_sha256, 'hex'), valid,
+	(SELECT count(*) FROM jsonb_array_elements(failures) f WHERE f->>'severity' = 'error')::int, created_at`
 
 func (s *pgStore) List(ctx context.Context, user string) ([]Invoice, error) {
 	rows, err := s.db.Query(ctx, `SELECT `+cols+` FROM invoices WHERE user_id = $1 ORDER BY created_at DESC LIMIT 200`, user)
@@ -57,7 +59,7 @@ func (s *pgStore) List(ctx context.Context, user string) ([]Invoice, error) {
 }
 
 func (s *pgStore) Get(ctx context.Context, user, id string) (Invoice, error) {
-	row := s.db.QueryRow(ctx, `SELECT `+cols+`, xml FROM invoices WHERE user_id = $1 AND id = $2`, user, id)
+	row := s.db.QueryRow(ctx, `SELECT `+cols+`, xml, failures FROM invoices WHERE user_id = $1 AND id = $2`, user, id)
 	inv, err := scan(row, true)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return inv, errNotFound
@@ -81,17 +83,24 @@ func (s *pgStore) DeleteAll(ctx context.Context, user string) (int64, error) {
 func scan(r pgx.Row, withXML bool) (Invoice, error) {
 	var inv Invoice
 	var valid *bool
+	var errs *int
 	var failures []byte
-	dest := []any{&inv.ID, &inv.Number, &inv.Kind, &inv.Currency, &inv.PayableMinor, &inv.XMLSHA256, &valid, &failures, &inv.CreatedAt}
+	dest := []any{&inv.ID, &inv.Number, &inv.Kind, &inv.Currency, &inv.PayableMinor, &inv.XMLSHA256, &valid, &errs, &inv.CreatedAt}
 	if withXML {
-		dest = append(dest, &inv.XML)
+		dest = append(dest, &inv.XML, &failures)
 	}
 	if err := r.Scan(dest...); err != nil {
 		return inv, err
 	}
 	if valid != nil {
-		inv.Verdict = &Verdict{XMLSHA256: inv.XMLSHA256, Valid: *valid, Failures: []Failure{}}
-		_ = json.Unmarshal(failures, &inv.Verdict.Failures)
+		inv.Verdict = &Verdict{XMLSHA256: inv.XMLSHA256, Valid: *valid}
+		if errs != nil {
+			inv.Verdict.Errors = *errs
+		}
+		if withXML {
+			inv.Verdict.Failures = []Failure{}
+			_ = json.Unmarshal(failures, &inv.Verdict.Failures)
+		}
 	}
 	return inv, nil
 }

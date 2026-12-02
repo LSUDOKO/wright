@@ -55,7 +55,12 @@ func run() error {
 	defer store.db.Close()
 
 	a := &api{store: store, user: clerkUser}
-	origins := strings.Split(env("ALLOWED_ORIGINS", "http://localhost:3000"), ",")
+	var origins []string
+	for _, o := range strings.Split(env("ALLOWED_ORIGINS", "http://localhost:3000"), ",") {
+		if o = strings.TrimSpace(o); o != "" {
+			origins = append(origins, o)
+		}
+	}
 	// Session tokens must come from our own web app (azp), not from another Clerk-backed site.
 	auth := clerkhttp.WithHeaderAuthorization(clerkhttp.AuthorizedPartyMatches(origins...))
 	handler := sentryhttp.New(sentryhttp.Options{Repanic: false}).Handle(cors(origins, auth(a.routes())))
@@ -90,7 +95,7 @@ func clerkUser(r *http.Request) (string, bool) {
 func cors(origins []string, next http.Handler) http.Handler {
 	allowed := map[string]bool{}
 	for _, o := range origins {
-		allowed[strings.TrimSpace(o)] = true
+		allowed[o] = true
 	}
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if o := r.Header.Get("Origin"); allowed[o] {

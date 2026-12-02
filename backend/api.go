@@ -6,6 +6,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"errors"
+	"io"
 	"log/slog"
 	"net/http"
 	"regexp"
@@ -29,9 +30,11 @@ type Invoice struct {
 
 // Verdict is the official validator's result for the XML whose SHA-256 is XMLSHA256 (rule 6).
 type Verdict struct {
-	XMLSHA256 string    `json:"xmlSha256"`
-	Valid     bool      `json:"valid"`
-	Failures  []Failure `json:"failures"`
+	XMLSHA256 string `json:"xmlSha256"`
+	Valid     bool   `json:"valid"`
+	// Errors counts error-level failures. Lists return only this; a single invoice also has Failures.
+	Errors   int       `json:"errors"`
+	Failures []Failure `json:"failures,omitempty"`
 }
 
 type Failure struct {
@@ -52,7 +55,11 @@ type Store interface {
 
 var errNotFound = errors.New("not found")
 
-const maxBody = 2 << 20 // 2 MiB: a 1 MiB XML document plus JSON escaping
+const (
+	maxBody     = 2 << 20 // 2 MiB: a 1 MiB XML document plus JSON escaping
+	maxFailures = 500     // a real report has a few dozen; caps what one list or get can return
+	maxText     = 2000
+)
 
 var (
 	currencyRe = regexp.MustCompile(`^[A-Z]{3}$`)
@@ -114,8 +121,8 @@ func (a *api) create(w http.ResponseWriter, r *http.Request, user string) {
 	var in Invoice
 	dec := json.NewDecoder(http.MaxBytesReader(w, r.Body, maxBody))
 	dec.DisallowUnknownFields()
-	if err := dec.Decode(&in); err != nil {
-		writeErr(w, http.StatusBadRequest, "invalid JSON body")
+	if err := dec.Decode(&in); err != nil || dec.Decode(&struct{}{}) != io.EOF {
+		writeErr(w, http.StatusBadRequest, "body must be exactly one JSON object")
 		return
 	}
 	in.Number = strings.TrimSpace(in.Number)
@@ -141,7 +148,21 @@ func (a *api) create(w http.ResponseWriter, r *http.Request, user string) {
 			writeErr(w, http.StatusUnprocessableEntity, "verdict belongs to different XML")
 			return
 		}
-		in.Verdict.XMLSHA256 = in.XMLSHA256
+		if len(in.Verdict.Failures) > maxFailures {
+			writeErr(w, http.StatusUnprocessableEntity, "too many failures in verdict")
+			return
+		}
+		in.Verdict.XMLSHA256, in.Verdict.Errors = in.XMLSHA256, 0
+		for i, f := range in.Verdict.Failures {
+			if len(f.ID) > 100 || len(f.Severity) > 20 || len(f.Text) > maxText || len(f.Location) > maxText {
+				writeErr(w, http.StatusUnprocessableEntity, "verdict failure field too long")
+				return
+			}
+			if f.Severity == "error" {
+				in.Verdict.Errors++
+			}
+			in.Verdict.Failures[i] = f
+		}
 		if in.Verdict.Failures == nil {
 			in.Verdict.Failures = []Failure{}
 		}

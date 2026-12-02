@@ -20,14 +20,14 @@ units, rule 1) as the web app computed it. Tax changes therefore stay behind the
 All `/v1` routes need `Authorization: Bearer <Clerk session token>`. The token's `azp` must be one
 of `ALLOWED_ORIGINS`.
 
-| Method and path            | Result                                                         |
-| -------------------------- | -------------------------------------------------------------- |
-| `GET /healthz`             | `200 {"status":"ok"}` when the database answers                |
-| `GET /v1/invoices`         | The caller's invoices, newest first (max 200), without XML     |
-| `POST /v1/invoices`        | Save one: `number, kind, currency, payableMinor, xml, verdict` |
-| `GET /v1/invoices/{id}`    | One invoice with its XML                                       |
-| `DELETE /v1/invoices/{id}` | Delete one                                                     |
-| `DELETE /v1/me/data`       | Delete everything the caller saved                             |
+| Method and path            | Result                                                                  |
+| -------------------------- | ----------------------------------------------------------------------- |
+| `GET /healthz`             | `200 {"status":"ok"}` when the database answers                         |
+| `GET /v1/invoices`         | The caller's invoices, newest first (max 200), no XML, error count only |
+| `POST /v1/invoices`        | Save one: `number, kind, currency, payableMinor, xml, verdict`          |
+| `GET /v1/invoices/{id}`    | One invoice with its XML                                                |
+| `DELETE /v1/invoices/{id}` | Delete one                                                              |
+| `DELETE /v1/me/data`       | Delete everything the caller saved                                      |
 
 ## Safety rules
 
