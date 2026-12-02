@@ -8,7 +8,7 @@
 import { z } from "zod";
 import { CURRENCIES } from "@/money/currency";
 import { VAT_CATEGORIES, type VatCategory } from "@/tax/categories";
-import type { InvoiceDoc, Line } from "@/ubl/model";
+import type { InvoiceDoc, Line, Party } from "@/ubl/model";
 
 export const MAX_PROMPT_CHARS = 2000;
 export const UNIT_CODES = ["C62", "HUR", "DAY", "MON", "KGM"] as const;
@@ -79,17 +79,33 @@ export function parsePatch(content: string): { ok: true; patch: DraftPatch } | {
   return { ok: true, patch: lines ? { ...r.data, lines } : r.data };
 }
 
-/** Merges a patch into the draft. The seller (your own details) and numbering are never touched. */
+/**
+ * Merges a patch into the draft. The seller (your own details) and numbering are never touched.
+ * A differently named buyer starts from blank: the old buyer's address, VAT number and Peppol
+ * address are never paired with a new name (the editor then asks for what is missing).
+ */
 export function applyPatch(doc: InvoiceDoc, patch: DraftPatch): InvoiceDoc {
-  const buyer = Object.fromEntries(
+  const given = Object.fromEntries(
     Object.entries(patch.buyer ?? {}).filter(([, v]) => v !== undefined && v !== ""),
   );
+  const newBuyer = given.name !== undefined && given.name !== doc.buyer.name;
+  const base: Party = newBuyer
+    ? {
+        name: "",
+        street: "",
+        city: "",
+        postalZone: "",
+        country: "",
+        endpointId: "",
+        endpointScheme: doc.buyer.endpointScheme,
+      }
+    : doc.buyer;
   return {
     ...doc,
     currency: patch.currency ?? doc.currency,
     dueDate: patch.dueDate ?? doc.dueDate,
     note: patch.note ?? doc.note,
-    buyer: { ...doc.buyer, ...buyer },
+    buyer: { ...base, ...given },
     lines: patch.lines ? patch.lines.map((l): Line => ({ ...l })) : doc.lines,
   };
 }
