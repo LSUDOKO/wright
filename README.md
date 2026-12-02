@@ -30,7 +30,10 @@ own opinion.
 - **Download** UBL 2.1 XML (Peppol BIS 3.0 CustomizationID) and a readable PDF.
 - **Check** any UBL invoice, pasted or uploaded, against the official CEN EN 16931 and Peppol BIS
   3.0.21 Schematron rules. Every failure shows its official rule ID and text.
-- **No accounts, no database.** Drafts stay in your browser; checked XML is not stored.
+- **Anonymous by default.** Drafts stay in your browser, and checked XML is not stored.
+- **Optional accounts.** When the deployment enables them, you can sign in (Clerk) and save
+  invoices to your account. Saved invoices are stored by a Go API in Neon Postgres. You can delete
+  one invoice, or all of your data, at any time. See [Architecture](#architecture).
 - **Accessible:** axe WCAG 2.1 A/AA checks run in CI on every page and on a failing verdict
   (`e2e/a11y.spec.ts`). A one-off Lighthouse run on the local production build on 2026-12-02
   scored 98–100 in every category ([numbers in PR #22](https://github.com/LSUDOKO/wright/pull/22));
@@ -93,6 +96,40 @@ Every claim below links to a real run. Full per-day evidence: [docs/evidence/](d
 | Qodo repo-scoped review instructions (Day 11)                                   | [before](docs/evidence/img/day-11-qodo-config-before.jpg), [after](docs/evidence/img/day-11-qodo-config-after.jpg)                                                                                                                                                                                                                                        |
 | Qodo workflow + approval guard for wright (Day 14)                              | [workflows before](docs/evidence/img/day-14-qodo-workflows-before.jpg), [workflow](docs/evidence/img/day-14-qodo-workflow-created.jpg), [guard on src/tax/\*\*](docs/evidence/img/day-14-qodo-guard-src-tax.jpg), [#50 held by guard](docs/evidence/img/day-14-qodo-triage-pr50-guard.jpg), [#51 approved](docs/evidence/img/day-14-qodo-triage-pr51.jpg) |
 | Qodo portal overview                                                            | [home](docs/evidence/img/qodo-portal-home.jpg)                                                                                                                                                                                                                                                                                                            |
+
+## Architecture
+
+```mermaid
+flowchart LR
+  B[Browser] -->|draft in localStorage| B
+  B -->|POST XML| V["Next.js /api/validate<br/>SaxonJS + official Schematron"]
+  B -->|sign in| C[Clerk]
+  B -->|Bearer session token| G["Go API (backend/)<br/>net/http, pgx"]
+  G -->|verify JWT, azp| C
+  G -->|rows scoped by user id| N[(Neon Postgres)]
+  V -.errors.-> S[Sentry]
+  G -.errors.-> S
+```
+
+| Part                 | Owns                                                       | Notes                                                                  |
+| -------------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------- |
+| Next.js app (`src/`) | Editor, UBL building, VAT/tax (`src/tax`), PDF, validation | Works with no backend. Tax changes need the human `tax-approved` label |
+| Go API (`backend/`)  | Saved invoices, delete-my-data                             | Never computes tax or money. Rejects a verdict for other XML (rule 6)  |
+| Clerk                | Sign-in, session JWTs                                      | Optional; on only when `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` is set      |
+| Neon Postgres        | `invoices` table, integer minor-unit amounts               | Every query is scoped by the Clerk user id                             |
+| Sentry               | Errors and traces, web and API                             | Off unless a DSN is set. No request bodies, headers, cookies or IPs    |
+
+Environment (all optional; without them the app stays anonymous and stateless):
+
+| Variable                                                            | Used by | Purpose                                      |
+| ------------------------------------------------------------------- | ------- | -------------------------------------------- |
+| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `NEXT_PUBLIC_API_URL`          | web     | Turn on sign-in and "Save to my account"     |
+| `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_AUTH_TOKEN` (source maps)         | web     | Error monitoring                             |
+| `DATABASE_URL`, `CLERK_SECRET_KEY`, `ALLOWED_ORIGINS`, `SENTRY_DSN` | API     | See [`backend/README.md`](backend/README.md) |
+
+![Clerk sign-in from the editor's "Sign in to save" button (development instance)](docs/evidence/img/accounts-clerk-sign-in.jpg)
+
+![Saved invoices page: the Go API verified the Clerk session and served the invoice from Neon; "Check with official rules" re-ran the official rules on the server (synthetic test user)](docs/evidence/img/accounts-saved-invoices.jpg)
 
 ## Quick start
 
