@@ -17,6 +17,7 @@
     "oracle": "node --import tsx factory/scripts/oracle.ts",
     "coverage": "node --import tsx factory/scripts/coverage.ts",
     "rules-to-issues": "node --import tsx factory/scripts/rules-to-issues.ts",
+    "qodo-stats": "bash factory/scripts/qodo-stats.sh",
     "check": "pnpm lint && pnpm typecheck && pnpm test"
   },
   "dependencies": {
