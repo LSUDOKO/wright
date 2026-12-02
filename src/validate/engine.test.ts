@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
-import { precheck, simplifyLocation, validateUbl } from "./engine";
+import { attributeValue, precheck, simplifyLocation, validateUbl } from "./engine";
 
 const example = readFileSync(
   path.join(process.cwd(), "artifacts/en16931/examples/ubl-tc434-example1.xml"),
@@ -23,6 +23,12 @@ describe("precheck", () => {
   it("rejects DOCTYPE (XXE guard)", () => {
     const xxe = `<?xml version="1.0"?><!DOCTYPE x [<!ENTITY e SYSTEM "file:///etc/passwd">]>${example.replace(/^<\?xml[^>]*>/, "")}`;
     expect(precheck(xxe)).toEqual({ error: expect.stringContaining("DOCTYPE") });
+  });
+  it("matches a dotted namespace prefix literally", () => {
+    const ns = "urn:oasis:names:specification:ubl:schema:xsd:Invoice-2";
+    expect(precheck(`<a.b:Invoice xmlns:a.b="${ns}"/>`)).toEqual({ documentType: "Invoice" });
+    // "a.b" must not match the attribute xmlns:aXb.
+    expect(precheck(`<a.b:Invoice xmlns:aXb="${ns}"/>`)).toHaveProperty("error");
   });
   it("rejects a non-UBL root", () => {
     expect(precheck("<Invoice xmlns='urn:example'/>")).toEqual({
@@ -88,5 +94,21 @@ describe("validateUbl (synthetic BR-CO-15 fixture)", () => {
     const r = await validateUbl(readFileSync(path.join(dir, "invalid.xml"), "utf8"));
     if (!r.ok) throw new Error(r.error);
     expect(r.failures.filter((f) => f.severity === "error").map((f) => f.id)).toEqual(["BR-CO-15"]);
+  });
+});
+
+describe("attributeValue", () => {
+  it("finds a namespace attribute by exact name", () => {
+    expect(attributeValue(' xmlns:cbc="x" xmlns:a.b="urn:u"', "xmlns:a.b")).toBe("urn:u");
+    expect(attributeValue(" xmlns:aXb='urn:u'", "xmlns:a.b")).toBeUndefined();
+    expect(attributeValue(' xmlns = "urn:d"', "xmlns")).toBe("urn:d");
+  });
+
+  it("stays linear on a huge attribute string without '='", () => {
+    const huge = " " + "a".repeat(2_000_000);
+    const t0 = Date.now();
+    expect(attributeValue(huge, "xmlns")).toBeUndefined();
+    expect(attributeValue(" =".repeat(500_000), "xmlns")).toBeUndefined();
+    expect(Date.now() - t0).toBeLessThan(1000);
   });
 });
