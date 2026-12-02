@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildRules, extractRules, renderSvg } from "./coverage";
+import { buildRules, extractRules, renderSvg, stripTags } from "./coverage";
 import { hasIssue, issueTitle, parseArgs } from "./rules-to-issues";
 
 const assert = (id: string, flag: string, text: string) => `
@@ -10,6 +10,13 @@ const assert = (id: string, flag: string, text: string) => `
   </svrl:failed-assert>`;
 
 describe("coverage", () => {
+  it("strips nested or broken markup and keeps encoded text literal", () => {
+    expect(stripTags("a<scr<x>ipt>b")).toBe("aipt>b");
+    expect(stripTags('x <xsl:value-of select="y"/> z')).toBe("x  z");
+    const [r] = extractRules(assert("BR-02", "fatal", "amount &lt; 0 <b>not</b> allowed"), "t");
+    expect(r.text).toBe("amount < 0 not allowed");
+  });
+
   it("extracts id, severity and the text without the [ID]- prefix", () => {
     const xslt = assert("BR-01", "fatal", "A &lt; B") + assert("BR-01", "fatal", "A &lt; B");
     expect(extractRules(xslt, "t")).toEqual([{ id: "BR-01", severity: "fatal", text: "A < B" }]);

@@ -24,6 +24,17 @@ export type Rule = { id: string; layer: Layer; severity: "fatal" | "warning"; co
 export type Extracted = { id: string; severity: "fatal" | "warning"; text: string };
 
 const ENTITIES: Record<string, string> = { lt: "<", gt: ">", amp: "&", quot: '"', apos: "'" };
+/** Removes every <...> span (character scan, not a regex: no partial tag can survive). */
+export function stripTags(s: string): string {
+  let out = "";
+  let inTag = false;
+  for (const ch of s) {
+    if (ch === "<") inTag = true;
+    else if (ch === ">" && inTag) inTag = false;
+    else if (!inTag) out += ch;
+  }
+  return out;
+}
 const decode = (s: string) => s.replace(/&(lt|gt|amp|quot|apos);/g, (_, e: string) => ENTITIES[e]);
 
 /** Every failed-assert in a compiled Schematron XSLT. Throws on anything it cannot read. */
@@ -38,9 +49,10 @@ export function extractRules(xslt: string, source: string): Extracted[] {
     if (!id || raw === undefined) throw new Error(`${source}: failed-assert without id or text`);
     if (flag !== "fatal" && flag !== "warning") throw new Error(`${source}: ${id} has flag ${flag}`);
     // The message starts with "[ID]-"; keep only the rule text.
-    // Drop markup, then any stray angle bracket (so no tag can survive), then decode entities:
-    // literal < and > in rule text arrive as &lt; and &gt;.
-    const text = decode(raw.replace(/<[^>]*>/g, "").replace(/[<>]/g, ""))
+    // Drop the XSLT markup inside <svrl:text>, then decode entities. Literal "<" in a rule's text
+    // (e.g. "less than") arrives as &lt; and stays as text: the result is plain data, and every
+    // consumer (GitHub issue titles/bodies) escapes it.
+    const text = decode(stripTags(raw))
       .replace(/^\s*\[[^\]]+\]\s*-?\s*/, "")
       .replace(/\s+/g, " ")
       .trim();
