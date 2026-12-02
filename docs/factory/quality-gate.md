@@ -22,3 +22,7 @@ A ticket is done, and its PR may be merged, only when **all** of these hold on t
 ## Evidence
 
 Every claim in a PR links to the real CI run, the real Qodo review or pastes real command output.
+
+## Where tickets come from
+
+`pnpm coverage` and `pnpm rules-to-issues` turn uncovered official rules into issues; `.github/workflows/agent.yml` works an issue once a human adds `ready-for-agent`. See [README.md](README.md).
