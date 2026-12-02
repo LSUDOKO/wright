@@ -9,6 +9,8 @@ Do not open a public issue. You will get an answer within 7 days.
 ## Scope and design
 
 - Validation is stateless: uploaded XML is validated in memory and never stored or logged.
+- "Fill with AI" (only when `GROQ_API_KEY` is set) sends the description the user types to Groq and
+  nothing else. The answer is schema-checked; it cannot change the seller, totals or VAT amounts.
 - Optional accounts: when a deployment enables them, a signed-in user can save invoices through the
   Go API (`backend/`). It verifies Clerk session JWTs (signature via JWKS, expiry, and an `azp`
   allow-list) and scopes every SQL statement by the user id, so another user's invoice id returns 404. Users can delete one invoice or all their data (`DELETE /v1/me/data`). Secrets stay in

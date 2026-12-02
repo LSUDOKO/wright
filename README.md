@@ -188,6 +188,7 @@ The factory does not run itself, and this README does not pretend it does.
 | E-invoice     | UBL 2.1 builder and parser (`src/ubl`), PDF with `pdf-lib` (`src/pdf`)                          |
 | Validation    | Official CEN + Peppol Schematron, compiled to SEF with `xslt3`, run by SaxonJS in a worker pool |
 | Oracle        | KoSIT reference validator (Java), in CI                                                         |
+| AI fill       | Optional: Groq (Llama) proposes draft fields from a description; `src/ai`, `/api/draft`         |
 | Accounts      | Optional: Clerk sign-in, a Go API (`net/http`, `pgx`) on Neon Postgres                          |
 | Tests         | Vitest, fast-check, Playwright, axe-core, Go `testing`                                          |
 | Review        | Qodo (PR review, rules, workflows, approval guard, CLI)                                         |
@@ -251,6 +252,7 @@ Environment (all optional; without them the app stays anonymous and stateless):
 | ------------------------------------------------------------------- | ------- | -------------------------------------------- |
 | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY`, `NEXT_PUBLIC_API_URL`          | web     | Turn on sign-in and "Save to my account"     |
 | `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_AUTH_TOKEN` (source maps)         | web     | Error monitoring                             |
+| `GROQ_API_KEY`, `GROQ_MODEL` (optional)                             | web     | Turn on "Fill with AI" in the editor         |
 | `DATABASE_URL`, `CLERK_SECRET_KEY`, `ALLOWED_ORIGINS`, `SENTRY_DSN` | API     | See [`backend/README.md`](backend/README.md) |
 
 A clean clone was set up by following only this guide; the transcript and the one fix it led to
@@ -258,6 +260,10 @@ are in [docs/evidence/final.md](docs/evidence/final.md#step-2-fresh-setup-done-2
 
 ## Known limitations
 
+- **AI fill sends the typed description to Groq.** It is off unless `GROQ_API_KEY` is set, runs only
+  when the user clicks it, and says so next to the box. The model only proposes fields; totals and VAT
+  are computed by `src/tax`, and the official rules still judge the XML. Its rate limit is per server
+  instance.
 - **Rule coverage is 9 of 1,144.** The app runs every official rule on every check; "coverage"
   means a rule also has its own fixture that both layers agree on. The rest is the backlog.
 - **Open Qodo finding, escalated to the maintainer:** "Yen invoices can charge the wrong VAT"

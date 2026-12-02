@@ -36,6 +36,15 @@ $ curl -s -X POST -H 'Content-Type: application/xml' \
 {"ok":false,"error":"Documents with a DOCTYPE or ENTITY declaration are not accepted."} 422
 ```
 
+## `POST /api/draft` (Next.js, optional)
+
+"Fill with AI": body `{ "text": "..." }` (at most 2,000 characters). The text is sent to Groq, and
+the answer is checked against a schema (`src/ai/draft.ts`) before it is returned as
+`{ ok: true, patch }`. The patch can hold the currency, buyer, lines, due date and note; never the
+seller, totals or VAT amounts. Off (503) unless `GROQ_API_KEY` is set. Other statuses: 400 empty,
+413 too long, 422 the answer did not fit, 429 more than 10 requests a minute, 502/504 Groq failed.
+Nothing is stored or logged.
+
 ## Account API (Go, optional)
 
 Saved invoices for signed-in users: `GET /healthz`, `GET|POST /v1/invoices`,
