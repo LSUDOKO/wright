@@ -10,8 +10,9 @@
 # straight into the function's configuration; nothing secret is written to the repository.
 #
 # Settings are merged onto what the function already has: a variable you export replaces that one
-# value, and every variable you leave unset keeps its current value. Configuration is only updated
-# when an exported value differs from the deployed one.
+# value, one exported empty (SENTRY_DSN=) is removed, and every variable you leave unset keeps its
+# current value. Exporting one Clerk key replaces the other. Configuration is only updated when the
+# merged result differs from the deployed one.
 #
 #   export DATABASE_URL=...  CLERK_JWT_KEY=...   # or CLERK_SECRET_KEY; all three needed on a first deploy
 #   export ALLOWED_ORIGINS=https://invoicewright.vercel.app
@@ -36,28 +37,48 @@ aws_fn() { aws lambda "$@" --region "$REGION" --function-name "$FN"; }
 exists() { aws_fn get-function >/dev/null 2>&1; }
 
 # --- settings: the deployed environment, with any exported value laid over it ---
-echo '{}' >"$work/current.json"
-if exists; then
-  aws_fn get-function-configuration --query 'Environment.Variables' --output json >"$work/current.json"
-fi
+# merge_settings reads the function's live environment and revision, writes the merged result to
+# env.json and prints "<state> <revision>". It runs once before the build (to fail early when a
+# first deploy lacks a setting) and again right before the update, whose --revision-id makes Lambda
+# refuse the write if another run changed the function in between.
 env_file="$work/env.json"
-state="$(python3 - "$work/current.json" "$env_file" <<'EOF'
+merge_settings() {
+  echo '{}' >"$work/current.json"
+  if exists; then
+    aws_fn get-function-configuration \
+      --query '{v: Environment.Variables, r: RevisionId}' --output json >"$work/current.json"
+  fi
+  python3 - "$work/current.json" "$env_file" <<'EOF'
 import json, os, sys
-env = json.load(open(sys.argv[1])) or {}
+cur = json.load(open(sys.argv[1]))
+before = cur.get("v") or {}
+env = dict(before)
 keys = ["DATABASE_URL", "CLERK_JWT_KEY", "CLERK_SECRET_KEY", "ALLOWED_ORIGINS", "SENTRY_DSN"]
-given = {k: os.environ[k] for k in keys if os.environ.get(k)}
-changed = any(env.get(k) != v for k, v in given.items())
-env.update(given)
+for k in keys:
+    if k not in os.environ:
+        continue
+    if os.environ[k]:
+        env[k] = os.environ[k]
+    else:
+        env.pop(k, None)  # exported but empty: remove the setting
+# The API prefers CLERK_JWT_KEY when both are set, so exporting one Clerk key replaces the other.
+for a, b in (("CLERK_JWT_KEY", "CLERK_SECRET_KEY"), ("CLERK_SECRET_KEY", "CLERK_JWT_KEY")):
+    if os.environ.get(a):
+        env.pop(b, None)
 env.update(SENTRY_ENVIRONMENT="production", AWS_LWA_PORT="8080", AWS_LWA_READINESS_CHECK_PATH="/healthz")
 missing = [k for k in ("DATABASE_URL", "ALLOWED_ORIGINS") if not env.get(k)]
 if not (env.get("CLERK_JWT_KEY") or env.get("CLERK_SECRET_KEY")):
     missing.append("CLERK_JWT_KEY or CLERK_SECRET_KEY")
 json.dump({"Variables": env}, open(sys.argv[2], "w"))
-print("missing: " + ", ".join(missing) if missing else ("changed" if changed else "same"))
+if missing:
+    print("missing:" + ",".join(missing))
+else:
+    print(("changed" if env != before else "same") + " " + (cur.get("r") or "-"))
 EOF
-)"
+}
+state="$(merge_settings)"
 case "$state" in missing:*)
-  echo "set ${state#missing: } (the function does not have it yet)" >&2
+  echo "set ${state#missing:} (the function does not have it yet)" >&2
   exit 1 ;;
 esac
 
@@ -77,9 +98,11 @@ role_arn="$(aws iam get-role --role-name "$ROLE" --query Role.Arn --output text)
 if exists; then
   aws_fn update-function-code --zip-file "fileb://$work/fn.zip" >/dev/null
   aws_fn wait function-updated-v2
+  read -r state revision <<<"$(merge_settings)"
   if [ "$state" = changed ]; then
     aws_fn update-function-configuration --role "$role_arn" --layers "$LAYER" \
-      --memory-size 256 --timeout 15 --environment "file://$env_file" >/dev/null
+      --memory-size 256 --timeout 15 --environment "file://$env_file" \
+      --revision-id "$revision" >/dev/null
     aws_fn wait function-updated-v2
     echo "settings updated"
   fi
