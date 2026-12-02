@@ -20,11 +20,21 @@ const securityHeaders = [
       "default-src 'self'",
       "script-src 'self' 'unsafe-inline'" +
         (process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : "") +
-        extra(clerk, accountsEnabled ? "https://cdn.protect.clerk.com https://challenges.cloudflare.com" : ""),
+        extra(
+          clerk,
+          accountsEnabled ? "https://cdn.protect.clerk.com https://challenges.cloudflare.com" : "",
+        ),
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob:" + extra(accountsEnabled ? "https://img.clerk.com" : ""),
       "font-src 'self' data:",
-      "connect-src 'self'" + extra(clerk, accountsEnabled ? `https://cdn.protect.clerk.com https://*.client.protect.clerk.com:* ${apiUrl}` : "", sentry),
+      "connect-src 'self'" +
+        extra(
+          clerk,
+          accountsEnabled
+            ? `https://cdn.protect.clerk.com https://*.client.protect.clerk.com:* ${apiUrl}`
+            : "",
+          sentry,
+        ),
       "worker-src 'self' blob:",
       "frame-src" + (accountsEnabled ? " https://challenges.cloudflare.com" : " 'none'"),
       "frame-ancestors 'none'",
