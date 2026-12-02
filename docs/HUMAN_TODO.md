@@ -21,8 +21,14 @@ Items the agent cannot or must not do, most urgent first. Deadline for the final
    ```
    Pick one small issue, add the `ready-for-agent` label, and follow the run (Actions → `agent`)
    through CI and the Qodo review. Write down where you stepped in.
-3. **Add the `ANTHROPIC_API_KEY` repository secret:** GitHub → Settings → Secrets and variables →
-   Actions → New repository secret.
+3. **Add the Claude subscription token as a repository secret** (no API key needed). In a
+   terminal where you are logged in to the `claude` CLI (Pro/Max plan):
+   ```bash
+   claude setup-token                                 # opens the browser, prints a token
+   gh secret set CLAUDE_CODE_OAUTH_TOKEN -R LSUDOKO/wright   # paste the token when asked
+   ```
+   Paste it only into that prompt; never into a file or a chat. (`ANTHROPIC_API_KEY` also works,
+   but bills API usage.)
 4. **Install the Claude GitHub App** on LSUDOKO/wright (https://github.com/apps/claude), so the
    agent's PRs trigger `ci` and `tax-guard`.
 5. **Post the Discussion replies** (qodo-hackathon/software-factory-hackathon, Day 1 = #2,
