@@ -59,6 +59,7 @@ const (
 	maxBody     = 2 << 20 // 2 MiB: a 1 MiB XML document plus JSON escaping
 	maxFailures = 500     // a real report has a few dozen; caps what one list or get can return
 	maxText     = 2000
+	maxSafeInt  = 1<<53 - 1 // Number.MAX_SAFE_INTEGER
 )
 
 var (
@@ -135,6 +136,9 @@ func (a *api) create(w http.ResponseWriter, r *http.Request, user string) {
 		return
 	case !currencyRe.MatchString(in.Currency):
 		writeErr(w, http.StatusUnprocessableEntity, "currency must be an ISO 4217 code")
+	case in.PayableMinor > maxSafeInt || in.PayableMinor < -maxSafeInt:
+		// Browsers read JSON numbers as float64: larger amounts would display rounded.
+		writeErr(w, http.StatusUnprocessableEntity, "payableMinor is out of range")
 		return
 	case in.XML == "" || len(in.XML) > 1<<20:
 		writeErr(w, http.StatusUnprocessableEntity, "xml is required (at most 1 MiB)")

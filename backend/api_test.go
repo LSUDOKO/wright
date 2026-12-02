@@ -153,6 +153,7 @@ func TestValidation(t *testing.T) {
 	for name, b := range map[string]string{
 		"float money":   strings.Replace(body(""), "13861", "138.61", 1),
 		"bad currency":  strings.Replace(body(""), `"EUR"`, `"eur"`, 1),
+		"huge amount":   strings.Replace(body(""), "13861", "9007199254740992", 1),
 		"bad kind":      strings.Replace(body(""), `"Invoice"`, `"Receipt"`, 1),
 		"empty number":  strings.Replace(body(""), `"INV-1"`, `"  "`, 1),
 		"unknown field": strings.Replace(body(""), `{"number"`, `{"userId":"bob","number"`, 1),

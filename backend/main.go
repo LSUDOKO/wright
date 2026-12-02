@@ -49,7 +49,9 @@ func run() error {
 	// ponytail: a pinned public key must be updated by hand if Clerk rotates instance keys.
 	authOpts := []clerkhttp.AuthorizationOption{}
 	if jwtKey != "" {
-		authOpts = append(authOpts, clerkhttp.JSONWebKey(jwtKey))
+		// Env files cannot hold a multi-line PEM: accept literal \n escapes, or the single-line
+		// key body that the Clerk dashboard shows (JSONWebKey adds the PEM header itself).
+		authOpts = append(authOpts, clerkhttp.JSONWebKey(normalizeKey(jwtKey)))
 	} else {
 		clerk.SetKey(secret)
 	}
@@ -133,4 +135,9 @@ func env(k, def string) string {
 		return v
 	}
 	return def
+}
+
+// normalizeKey turns literal \n escapes into newlines and trims surrounding space.
+func normalizeKey(k string) string {
+	return strings.TrimSpace(strings.ReplaceAll(k, `\n`, "\n"))
 }
