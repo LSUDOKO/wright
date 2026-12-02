@@ -13,6 +13,7 @@ import type { ValidationResult } from "@/validate/types";
 import { accountsEnabled } from "@/accounts/config";
 import { SaveButton } from "@/accounts/save-button";
 import { getServerSnapshot, getSnapshot, parseDraft, saveDraft, subscribe } from "./draft-store";
+import { AiFill } from "./ai-fill";
 
 const input =
   "w-full rounded-md border border-stone-300 bg-white px-2.5 py-1.5 text-sm text-stone-900 focus:outline-2 focus:outline-cobalt aria-[invalid=true]:border-red-600 dark:border-stone-700 dark:bg-stone-900 dark:text-stone-100";
@@ -34,7 +35,7 @@ function download(name: string, data: BlobPart, type: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-export function Editor() {
+export function Editor({ aiFill = false }: { aiFill?: boolean }) {
   const raw = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const doc = useMemo(() => parseDraft(raw) ?? sampleInvoice(), [raw]);
   const [check, setCheck] = useState<CheckState>({ kind: "idle" });
@@ -83,6 +84,7 @@ export function Editor() {
   return (
     <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_22rem]">
       <div className="grid gap-10">
+        {aiFill && <AiFill />}
         <Section title="Document">
           <div className="grid gap-4 sm:grid-cols-3">
             <Field label="Type">
