@@ -43,7 +43,7 @@ of `ALLOWED_ORIGINS`.
 ## Run
 
 ```bash
-cp .env.example .env.local      # fill in DATABASE_URL and CLERK_SECRET_KEY (never commit)
+cp .env.example .env.local      # fill in DATABASE_URL and CLERK_JWT_KEY (or CLERK_SECRET_KEY) (never commit)
 set -a; . ./.env.local; set +a
 go run .                        # http://localhost:8080/healthz
 go test -race ./...             # handler tests; add TEST_DATABASE_URL to also test Postgres

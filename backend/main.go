@@ -30,9 +30,9 @@ func main() {
 }
 
 func run() error {
-	dbURL, clerkKey := os.Getenv("DATABASE_URL"), os.Getenv("CLERK_SECRET_KEY")
-	if dbURL == "" || clerkKey == "" {
-		return errors.New("DATABASE_URL and CLERK_SECRET_KEY are required")
+	dbURL, secret, jwtKey := os.Getenv("DATABASE_URL"), os.Getenv("CLERK_SECRET_KEY"), os.Getenv("CLERK_JWT_KEY")
+	if dbURL == "" || (secret == "" && jwtKey == "") {
+		return errors.New("DATABASE_URL and one of CLERK_JWT_KEY or CLERK_SECRET_KEY are required")
 	}
 	if dsn := os.Getenv("SENTRY_DSN"); dsn != "" {
 		if err := sentry.Init(sentry.ClientOptions{
@@ -44,7 +44,15 @@ func run() error {
 		}
 		defer sentry.Flush(2 * time.Second)
 	}
-	clerk.SetKey(clerkKey)
+	// The API only verifies session tokens. CLERK_JWT_KEY (the instance's public key) does that
+	// without any secret; CLERK_SECRET_KEY instead fetches and caches the JWKS from Clerk.
+	// ponytail: a pinned public key must be updated by hand if Clerk rotates instance keys.
+	authOpts := []clerkhttp.AuthorizationOption{}
+	if jwtKey != "" {
+		authOpts = append(authOpts, clerkhttp.JSONWebKey(jwtKey))
+	} else {
+		clerk.SetKey(secret)
+	}
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
@@ -62,7 +70,7 @@ func run() error {
 		}
 	}
 	// Session tokens must come from our own web app (azp), not from another Clerk-backed site.
-	auth := clerkhttp.WithHeaderAuthorization(clerkhttp.AuthorizedPartyMatches(origins...))
+	auth := clerkhttp.WithHeaderAuthorization(append(authOpts, clerkhttp.AuthorizedPartyMatches(origins...))...)
 	handler := sentryhttp.New(sentryhttp.Options{Repanic: false}).Handle(cors(origins, auth(a.routes())))
 
 	srv := &http.Server{
