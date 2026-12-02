@@ -4,30 +4,15 @@ Invoicewright is a Next.js app that works on its own, plus an optional Go servic
 Everything that decides whether an invoice is correct lives in the Next.js app, behind protected
 paths and the official validator.
 
-```mermaid
-flowchart TB
-  subgraph Browser
-    E[Editor /new<br/>draft in localStorage]
-    K[Check page /validate]
-  end
-  subgraph "Next.js app (src/)"
-    M[src/money<br/>integer minor units,<br/>one rounding place]
-    T[src/tax<br/>VAT categories, breakdown<br/>protected path]
-    U[src/ubl<br/>UBL 2.1 builder, checks]
-    P[src/pdf<br/>pdf-lib]
-    V[src/validate<br/>SaxonJS worker pool,<br/>official SEF]
-    A[/api/validate/]
-  end
-  subgraph "Go API (backend/), optional"
-    G[net/http + pgx]
-  end
-  E --> M --> T --> U
-  U --> P
-  E -->|XML| A
-  K -->|XML| A
-  A --> V
-  E -->|save, Clerk token| G --> N[(Neon Postgres)]
-```
+![System architecture: browser, Next.js on Vercel with /api/validate and /api/draft, Groq, Checkly, Clerk, and the optional Go API with Neon](diagrams/architecture.png)
+
+[Source: `architecture.excalidraw`](diagrams/architecture.excalidraw)
+
+![Two validation layers: SaxonJS in the app and the KoSIT validator in CI must report the same rule IDs](diagrams/validation.png)
+
+[Source: `validation.excalidraw`](diagrams/validation.excalidraw)
+
+_Drawn in Excalidraw; open the `.excalidraw` file at [excalidraw.com](https://excalidraw.com) to edit. Logos are trademarks of their owners and only identify each service._
 
 ## Modules
 

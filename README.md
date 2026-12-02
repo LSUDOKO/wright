@@ -67,15 +67,9 @@ that was checked: edit one character and the verdict disappears (AGENTS.md rule 
 
 Two independent layers run the **same official** CEN EN 16931 and Peppol BIS 3.0.21 Schematron:
 
-```mermaid
-flowchart LR
-  X[UBL XML] --> A["Layer 1, in the app<br/>SaxonJS runs the official XSLT<br/>compiled to SEF"]
-  X --> B["Layer 2, in CI<br/>KoSIT reference validator (Java)<br/>XML Schema + the same XSLT"]
-  A --> C{Same rule IDs?}
-  B --> C
-  C -->|yes| D[Fixture passes: rule covered]
-  C -->|no| E[CI fails]
-```
+![How an invoice is judged: the app's SaxonJS layer and the KoSIT validator in CI run the same official Schematron; a fixture counts only when both report the same rule IDs](docs/diagrams/validation.png)
+
+[Source: `validation.excalidraw`](docs/diagrams/validation.excalidraw)
 
 The rule files are downloaded at build time and pinned by SHA-256
 ([`artifacts/artifacts.lock.json`](artifacts/artifacts.lock.json)). Our own unit tests could share
@@ -83,17 +77,9 @@ our misunderstanding of a rule; the official validator cannot.
 
 ## The Wrightshop factory
 
-```mermaid
-flowchart LR
-  A[Official rule files<br/>pinned, SHA-256] --> B[pnpm coverage]
-  B --> C[pnpm rules-to-issues<br/>one issue per rule ID]
-  C -->|human triages| D[Agent<br/>Claude Code, factory prompt]
-  D --> E[PR: fixture + code + test<br/>Closes #N]
-  E --> F{Quality gate}
-  F -->|CI: lint, types, unit + property tests,<br/>E2E + axe, KoSIT oracle, Go API| G[Merge]
-  F -->|Qodo review at head:<br/>no valid High/Medium| G
-  F -->|src/tax/**: human-only<br/>tax-approved label| G
-```
+![The Wrightshop: official rules become one issue each, a human triages, Claude Code opens one PR per ticket, and the PR must pass CI, the KoSIT oracle, a Qodo review and the human-only tax-guard before a human merges and deploys](docs/diagrams/factory.png)
+
+[Source: `factory.excalidraw`](docs/diagrams/factory.excalidraw)
 
 ### One fresh ticket, end to end ([#36](https://github.com/LSUDOKO/wright/issues/36) → [#37](https://github.com/LSUDOKO/wright/pull/37))
 
@@ -198,17 +184,11 @@ The factory does not run itself, and this README does not pretend it does.
 
 ## Architecture
 
-```mermaid
-flowchart LR
-  B[Browser] -->|draft in localStorage| B
-  B -->|POST XML| V["Next.js /api/validate<br/>SaxonJS + official Schematron"]
-  B -->|sign in| C[Clerk]
-  B -->|Bearer session token| G["Go API (backend/)<br/>net/http, pgx"]
-  G -->|verify JWT, azp| C
-  G -->|rows scoped by user id| N[(Neon Postgres)]
-  V -.errors.-> S[Sentry]
-  G -.errors.-> S
-```
+![System architecture: the browser keeps the draft and computes totals; Next.js on Vercel serves /api/validate (official Schematron) and the optional /api/draft (Groq); Clerk signs in; the optional Go API stores invoices in Neon; Checkly checks production every 30 minutes](docs/diagrams/architecture.png)
+
+[Source: `architecture.excalidraw`](docs/diagrams/architecture.excalidraw)
+
+_Drawn in Excalidraw; open the `.excalidraw` file at [excalidraw.com](https://excalidraw.com) to edit. Logos are trademarks of their owners and only identify each service._
 
 | Part                 | Owns                                                       | Notes                                                                  |
 | -------------------- | ---------------------------------------------------------- | ---------------------------------------------------------------------- |
