@@ -7,6 +7,12 @@ versions follow [SemVer](https://semver.org/).
 
 ### Added
 
+- BR-01 fixture (#29). `pnpm oracle` accepts an `appOnly` invalid file for rules KoSIT can never
+  see fail (it only checks documents with a Peppol CustomizationID); the oracle verifies it really
+  skipped the file and that the in-app validator reports the rule.
+
+### Added
+
 - BR-06 (Seller name, BT-27): builder-generated fixture under `fixtures/rules/BR-06/`, a property
   test that any non-blank seller name passes BR-06, and a test that a blank one is blocked (#36).
 

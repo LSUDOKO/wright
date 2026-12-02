@@ -1,0 +1,14 @@
+{
+  "rule": "BR-01",
+  "ruleText": "An Invoice shall have a Specification identifier (BT-24).",
+  "source": "CEN EN 16931 UBL validation artifacts, as bundled in the KoSIT Peppol BIS 3.0.21 configuration",
+  "note": "Synthetic data. valid.xml is buildUbl(specificationIdInvoice()) (src/ubl/fixtures.ts), kept equal by src/ubl/fixtures.test.ts. invalid.xml is valid.xml without cbc:CustomizationID (BT-24).",
+  "files": {
+    "valid.xml": { "valid": true },
+    "invalid.xml": {
+      "valid": false,
+      "mustFail": ["BR-01"],
+      "appOnly": "KoSIT picks the Peppol BIS scenario by CustomizationID, so it never runs Schematron on a document without one (issue #29). The in-app layer must report BR-01."
+    }
+  }
+}

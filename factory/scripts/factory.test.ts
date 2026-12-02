@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { buildRules, extractRules, renderSvg, stripTags } from "./coverage";
+import { appOnlyNotes } from "./oracle";
 import { hasIssue, issueTitle, parseArgs } from "./rules-to-issues";
 
 const assert = (id: string, flag: string, text: string) => `
@@ -57,5 +58,22 @@ describe("rules-to-issues", () => {
     expect(parseArgs([])).toEqual({ apply: false, limit: 10 });
     expect(parseArgs(["--apply", "--limit", "3"])).toEqual({ apply: true, limit: 3 });
     expect(() => parseArgs(["--limit", "0"])).toThrow();
+  });
+});
+
+describe("oracle app-only files", () => {
+  it("holds only when the oracle skipped the file and the app reports every expected rule", () => {
+    expect(appOnlyNotes(["BR-01"], false, ["BR-01", "PEPPOL-EN16931-R004"])).toEqual([]);
+    expect(appOnlyNotes(["BR-01"], false, ["PEPPOL-EN16931-R004"])).toEqual([
+      "expected BR-01 to fail in the app",
+    ]);
+    expect(appOnlyNotes(["BR-01"], false, null)).toEqual(["expected BR-01 to fail in the app"]);
+  });
+
+  it("is refused where the oracle can judge, and on valid files", () => {
+    expect(appOnlyNotes(["BR-01"], true, ["BR-01"])).toEqual([
+      "appOnly not needed: the oracle can judge this file",
+    ]);
+    expect(appOnlyNotes([], false, [])).toEqual(["appOnly is only allowed on an invalid file"]);
   });
 });
