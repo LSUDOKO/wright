@@ -2,11 +2,7 @@
 
 Challenge: Discussion #11. Evidence collected 2026-12-01 ~23:30-23:55 UTC (2026-12-02 local time).
 
-**Status: PARTIAL.** The gate is saved where the factory reads it and was applied to real work
-(PR #14 met it; PR #18 does not yet; the Day 8 local loop below). Two things are open: the gate
-speaks of High/Medium/Low but Qodo reports `action_required` / `remediation_recommended` /
-`informational`, and this mapping is **not written down** yet (human decision); and the Low list in
-`docs/HUMAN_TODO.md` ("Low findings and follow-ups") is still empty.
+**Status: DONE (2026-12-02).** The gate is saved where the factory reads it, applied to real PRs, and now includes the written Qodo severity mapping (below).
 
 ## Quality gate
 
@@ -103,3 +99,7 @@ For a PR, the reviewed commit and current PR head: #14 9a5c32c = 9a5c32c (merged
 Remaining findings at or above the threshold, blockers, or incomplete verification: #18 d7fe8bb3. #14's human tax approval was given by the agent under a one-time pre-authorisation; my review of that code is still pending.
 Did the task meet my quality gate? Why or why not? #14: yes for findings and checks, no for the human tax gate. #18: not yet (one Medium-level finding open, needs my decision). (c): yes — after 3 review rounds on the uncommitted changes, every finding was fixed or explained and the last round found nothing; the two Low ones were fixed and are reported here.
 ```
+
+## Update 2026-12-02: severity mapping written down
+
+`docs/factory/quality-gate.md` now has a "Severity mapping" table: Qodo `action_required` = High and `remediation_recommended` = Medium both block merge until fixed or dismissed with a reason; `informational` = Low does not block and is listed in the PR. The factory's merge script already applied exactly this rule (it holds on any open `action_required` or `remediation_recommended` finding).

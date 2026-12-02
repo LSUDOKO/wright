@@ -77,6 +77,19 @@ Coverage counts rules with a fixture in `fixtures/rules/<RULE-ID>/` that both va
 on. The backlog is the rest. Details: [docs/factory/README.md](docs/factory/README.md),
 [quality gate](docs/factory/quality-gate.md), [challenge evidence](docs/evidence/).
 
+## Proof (screenshots and links)
+
+Every claim below links to a real run. Full per-day evidence: [docs/evidence/](docs/evidence/README.md).
+
+| What                                                                         | Proof                                                                                                                                                                                       |
+| ---------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Live validator rejects a one-cent VAT error (BR-CO-14)                       | [screenshot](docs/evidence/img/day-01-validate-br-co-14.png)                                                                                                                                |
+| Both validation layers agree on every fixture                                | `pnpm oracle`: 21 documents, 0 problems ([Day 13 fresh session](docs/evidence/day-13.md))                                                                                                   |
+| Factory turns rule issues into merged PRs                                    | BR-01 #40, BR-02 #41, BR-03 #42 (each gated by CI and a Qodo review at head)                                                                                                                |
+| Production monitoring + alert (Checkly)                                      | [test session](docs/evidence/img/day-20-checkly-test-session.jpg), [monitors](docs/evidence/img/day-20-checkly-monitors.jpg), [alert sent](docs/evidence/img/day-20-checkly-alert-sent.jpg) |
+| Security scan (Arnica): 0 secrets, 0 IaC, 6 SAST (fixed or justified in #44) | [scan jobs](docs/evidence/img/day-16-arnica-scan-jobs.jpg), [SAST](docs/evidence/img/day-16-arnica-sast.jpg)                                                                                |
+| Quality gate with Qodo severity mapping                                      | [docs/factory/quality-gate.md](docs/factory/quality-gate.md)                                                                                                                                |
+
 ## Quick start
 
 Requires Node 22+ and pnpm (`corepack enable`). Java 17+ only for the CI oracle.
