@@ -105,6 +105,7 @@ export function buildUbl(doc: InvoiceDoc): string {
     // BR-04: the Invoice type code (BT-3) is always written: 380 (commercial invoice) or 381 (credit note).
     `<${typeCode}>${root === "Invoice" ? "380" : "381"}</${typeCode}>` +
     el("cbc:Note", doc.note) +
+    // BR-05: the Invoice currency code (BT-5); docProblems() blocks a currency outside CURRENCIES before building.
     el("cbc:DocumentCurrencyCode", c) +
     // PEPPOL-EN16931-R003: a buyer reference or an order reference must be present.
     el("cbc:BuyerReference", doc.buyerReference) +
