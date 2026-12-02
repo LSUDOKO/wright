@@ -32,21 +32,24 @@ layer runs as a Lambda extension and forwards each invocation to it on port 8080
 ```bash
 export DATABASE_URL=...  CLERK_JWT_KEY=...          # or CLERK_SECRET_KEY; never committed
 export ALLOWED_ORIGINS=https://invoicewright.vercel.app
-backend/deploy/aws-lambda.sh                         # first run creates role, function and URL
-backend/deploy/aws-lambda.sh                         # later runs upload new code only
+backend/deploy/aws-lambda.sh      # creates or updates everything; also rotates secrets/origins
+(unset DATABASE_URL CLERK_JWT_KEY ALLOWED_ORIGINS; backend/deploy/aws-lambda.sh)   # code only
 ```
 
 | Setting         | Value                                                                    |
 | --------------- | ------------------------------------------------------------------------ |
 | Function        | `invoicewright-api`, arm64, `provided.al2023`, 256 MB, 15 s timeout      |
+| Concurrency     | Reserved 10: at most 40 pooled connections to Neon, and a cost cap       |
 | Entry point     | Function URL, auth `NONE`: the API verifies the Clerk session JWT itself |
 | CORS            | Answered by the API for `ALLOWED_ORIGINS` only                           |
 | Readiness       | Web Adapter waits for `GET /healthz`, which pings Neon                   |
 | Logs            | CloudWatch `/aws/lambda/invoicewright-api`, 14-day retention             |
 | Web app setting | `NEXT_PUBLIC_API_URL` on Vercel = the function URL                       |
 
-Checked after deploy: `GET /healthz` returns `200 {"status":"ok"}` from Lambda (database reached),
-`GET /v1/invoices` without a token returns `401`, and a preflight from the production origin gets
+Every run is idempotent, so a run that failed halfway is fixed by running it again. It ends by
+calling `/healthz` and fails unless it gets `200`. Checked after deploy: `GET /healthz` returns
+`200 {"status":"ok"}` from Lambda (database reached), `GET /v1/invoices` without a token returns
+`401`, and a preflight from the production origin gets
 `Access-Control-Allow-Origin: https://invoicewright.vercel.app`.
 
 The same server also runs as a container from `backend/Dockerfile`, for local use or another host:
