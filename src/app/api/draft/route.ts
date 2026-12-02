@@ -36,14 +36,16 @@ const fail = (status: number, error: string) => Response.json({ ok: false, error
 export async function POST(request: Request): Promise<Response> {
   const key = process.env.GROQ_API_KEY;
   if (!key) return fail(503, "AI fill is not turned on for this site.");
-  // On Vercel, x-real-ip is set by the platform; the site-wide cap covers anything else.
-  const ip = request.headers.get("x-real-ip") || "unknown";
-  if (limited(ip)) return fail(429, "Too many AI requests. Wait a minute and try again.");
 
   const body = (await request.json().catch(() => null)) as { text?: unknown } | null;
   const text = typeof body?.text === "string" ? body.text.trim() : "";
   if (!text) return fail(400, "Describe the invoice first.");
   if (text.length > MAX_PROMPT_CHARS) return fail(413, `Keep it under ${MAX_PROMPT_CHARS} characters.`);
+
+  // Only requests that will reach Groq count toward the limits.
+  // On Vercel, x-real-ip is set by the platform; the site-wide cap covers anything else.
+  const ip = request.headers.get("x-real-ip") || "unknown";
+  if (limited(ip)) return fail(429, "Too many AI requests. Wait a minute and try again.");
 
   let res: Response;
   try {

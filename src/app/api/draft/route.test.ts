@@ -74,6 +74,9 @@ describe("POST /api/draft", () => {
       "fetch",
       vi.fn(async () => groqAnswer('{"note":"Thanks"}')),
     );
+    // Invalid requests never use up the shared allowance.
+    for (let i = 0; i < 200; i++) await POST(req({ text: "" }, `192.0.2.${i}`));
+    expect((await POST(req({ text: "a" }, "192.0.2.250"))).status).toBe(200);
     let status = 0;
     for (let i = 0; i < 130 && status !== 429; i++)
       status = (await POST(req({ text: "a" }, `198.51.100.${i}`))).status;
