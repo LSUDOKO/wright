@@ -2,7 +2,12 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { expect, it } from "vitest";
 import { buildUbl } from "./build";
-import { creditNoteWithTerms, multiCategoryInvoice, sellerNameInvoice } from "./fixtures";
+import {
+  creditNoteWithTerms,
+  multiCategoryInvoice,
+  sellerNameInvoice,
+  specificationIdInvoice,
+} from "./fixtures";
 
 const OLD_PAYMENT_MEANS =
   "<cac:PaymentMeans><cbc:PaymentMeansCode>30</cbc:PaymentMeansCode><cbc:PaymentDueDate>2026-12-31</cbc:PaymentDueDate></cac:PaymentMeans>";
@@ -40,4 +45,13 @@ it("BR-06 fixtures: builder output, and the invalid one lacks only the seller Re
   const sellerName = "<cbc:RegistrationName>Northwind Studio BV</cbc:RegistrationName>";
   expect(valid.split(sellerName)).toHaveLength(2);
   expect(invalid).toBe(valid.replace(sellerName, ""));
+});
+
+it("BR-01 fixtures: builder output, and the invalid one lacks only the CustomizationID", () => {
+  const d = path.join(process.cwd(), "fixtures/rules/BR-01");
+  const valid = readFileSync(path.join(d, "valid.xml"), "utf8");
+  expect(valid).toBe(buildUbl(specificationIdInvoice()));
+  const id = /<cbc:CustomizationID>[^<]+<\/cbc:CustomizationID>/;
+  expect(valid).toMatch(id);
+  expect(readFileSync(path.join(d, "invalid.xml"), "utf8")).toBe(valid.replace(id, ""));
 });

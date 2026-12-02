@@ -8,6 +8,11 @@
  * For every document it compares the set of error-level business rule IDs. Any disagreement, or
  * any fixture whose expectation (scenario.json) is not met by the oracle, fails the run.
  *
+ * App-only files: a rule the KoSIT oracle can never see fail (it guards the scenario match, like
+ * BR-01, or a field the XML Schema already requires) cannot fail "in both layers". Such an invalid
+ * file may set `"appOnly": "<reason>"` in scenario.json. It then passes only when the oracle really
+ * skipped it AND the in-app layer reports every `mustFail` rule. The valid file still needs both.
+ *
  * Usage: pnpm oracle [--json out.json]   (needs Java 17+ and `pnpm artifacts --oracle`)
  */
 import { execFileSync } from "node:child_process";
@@ -30,7 +35,29 @@ const ROOT = path.resolve(__dirname, "../..");
 const ART = path.join(ROOT, "artifacts");
 const REP_NS = "http://www.xoev.de/de/validator/varl/1";
 
-type Doc = { id: string; file: string; expectErrors?: string[]; expectNotErrors?: string[] };
+type Doc = {
+  id: string;
+  file: string;
+  expectErrors?: string[];
+  expectNotErrors?: string[];
+  appOnly?: string;
+};
+
+/** Problems with an app-only file (see the header), or [] when it holds. */
+export function appOnlyNotes(
+  expectErrors: string[],
+  oracleJudged: boolean,
+  appErrors: string[] | null,
+  reported = true,
+): string[] {
+  if (expectErrors.length === 0) return ["appOnly is only allowed on an invalid file"];
+  // A missing report is a broken oracle run, not proof that KoSIT skipped the file.
+  if (!reported) return ["no KoSIT report for this file"];
+  if (oracleJudged) return ["appOnly not needed: the oracle can judge this file"];
+  return expectErrors
+    .filter((id) => !appErrors?.includes(id))
+    .map((id) => `expected ${id} to fail in the app`);
+}
 
 function walk(dir: string, out: string[] = []): string[] {
   if (!existsSync(dir)) return out;
@@ -52,12 +79,13 @@ function collect(): Doc[] {
     {
       const scenario = JSON.parse(readFileSync(scenarioPath, "utf8")) as {
         rule: string;
-        files?: Record<string, { valid: boolean; mustFail?: string[] }>;
+        files?: Record<string, { valid: boolean; mustFail?: string[]; appOnly?: string }>;
       };
       const exp = scenario.files?.[path.basename(file)];
       if (!exp) throw new Error(`${doc.id}: not listed in ${path.relative(ROOT, scenarioPath)}`);
       doc.expectErrors = exp.valid ? [] : (exp.mustFail ?? [scenario.rule]);
       if (exp.valid) doc.expectNotErrors = [scenario.rule];
+      if (exp.appOnly) doc.appOnly = exp.appOnly;
     }
     docs.push(doc);
   }
@@ -128,7 +156,8 @@ function oracleRun(docs: Doc[]) {
   }
   return names.map((n) => {
     const report = path.join(outDir, n.replace(/\.xml$/, "-report.xml"));
-    if (!existsSync(report)) return { errors: null as string[] | null, xsdValid: false, scenario: false };
+    if (!existsSync(report))
+      return { errors: null as string[] | null, xsdValid: false, scenario: false, reported: false };
     const xml = readFileSync(report, "utf8");
     const opts = { namespaceContext: { rep: REP_NS }, params: { report: xml } };
     const errors = SaxonJS.XPath.evaluate(
@@ -146,7 +175,7 @@ function oracleRun(docs: Doc[]) {
       null,
       opts,
     ) as boolean;
-    return { errors, xsdValid: xsd === "true", scenario };
+    return { errors, xsdValid: xsd === "true", scenario, reported: true };
   });
 }
 
@@ -173,11 +202,12 @@ async function main() {
     const comparable = o.scenario && o.xsdValid;
     const agree = comparable && JSON.stringify(appErrors) === JSON.stringify(oracleErrors);
     const notes: string[] = [];
-    if (!o.scenario) notes.push("no Peppol BIS scenario matched (oracle skipped Schematron)");
+    if (d.appOnly) notes.push(...appOnlyNotes(d.expectErrors ?? [], comparable, appErrors, o.reported));
+    else if (!o.scenario) notes.push("no Peppol BIS scenario matched (oracle skipped Schematron)");
     else if (!o.xsdValid) notes.push("XSD INVALID");
     else if (!app.ok) notes.push(`APP ERROR: ${app.error}`);
     else if (!agree) notes.push("LAYERS DISAGREE");
-    if (d.expectErrors) {
+    if (d.expectErrors && !d.appOnly) {
       for (const id of d.expectErrors) if (!oracleErrors?.includes(id)) notes.push(`expected ${id} to fail`);
       if (d.expectErrors.length === 0 && (oracleErrors?.length ?? 1) > 0) notes.push("expected valid");
     }
@@ -195,7 +225,7 @@ async function main() {
     });
     const mark = notes.length ? "FAIL" : "ok  ";
     console.log(
-      `${mark} ${d.id}  app=[${appErrors?.join(",") ?? "error"}] oracle=[${oracleErrors?.join(",") ?? "no-report"}] xsd=${o.xsdValid ? "Y" : "N"} ${notes.join("; ")}`,
+      `${mark} ${d.id}${d.appOnly ? " (app-only)" : ""}  app=[${appErrors?.join(",") ?? "error"}] oracle=[${oracleErrors?.join(",") ?? "no-report"}] xsd=${o.xsdValid ? "Y" : "N"} ${notes.join("; ")}`,
     );
   }
   const jsonFlag = process.argv.indexOf("--json");
@@ -204,4 +234,4 @@ async function main() {
   process.exit(problems ? 1 : 0);
 }
 
-void main();
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) void main();

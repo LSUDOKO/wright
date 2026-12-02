@@ -56,6 +56,9 @@ commit has no valid High/Medium findings (see `docs/factory/quality-gate.md`).
    fixture under `fixtures/rules/<RULE-ID>/` and make sure `pnpm oracle` passes: both validation
    layers agree and the expectation in `scenario.json` holds. _Why:_ our own unit tests can share
    our misunderstanding of a rule; the official validator cannot.
+   Only exception: an invalid file the oracle can never judge (the rule guards KoSIT's scenario
+   match, e.g. BR-01, or the XML Schema already rejects the document) may set `appOnly` with the
+   reason; `pnpm oracle` then checks that KoSIT really skipped it and the app reports the rule.
 
 5. **Synthetic data only.** Applies to fixtures, tests, examples, screenshots and docs. Use made-up
    parties (e.g. "Northwind Studio BV", VAT `BE0000000097`). Never real companies, real VAT
