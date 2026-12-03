@@ -4,12 +4,12 @@ Challenge: Discussion #12. Diagram written 2026-12-01 ~23:30 UTC (2026-12-02 loc
 `docs/factory/quality-gate.md`, the workflows on `main` and `feat/factory-automation`, and checked
 against one real ticket (#10 → PR #14).
 
-**Status: PARTIAL.** The diagram, the gates and the trace against a real ticket that reached `main`
-are done. But the traced ticket did **not** pass every gate as designed: the human tax approval
-(Gate E) was given by the AI agent under a one-time pre-authorisation (disclosed), so the project's
-approval requirement was stepped around, not met. The Codebase Wisdom step and the label-triggered
-agent are **planned**, not used. The Mermaid source was not render-checked locally (no Mermaid CLI);
-check it renders on GitHub before posting.
+**Status: PARTIAL (re-traced 2026-12-03 on a second ticket).** The first trace (#10 → PR #14, below)
+stepped around the human tax gate. The second trace, #36 → PR #37 (update at the end), passed gates
+A, C and D with no human gate stepped around, and gate E did not apply. It is still PARTIAL for one
+reason: gate B, the local Qodo review before the PR, was **not run** on #37 (the agent session lacked
+the approval to run the CLI, as its PR says). Codebase Wisdom and the label trigger were not used on
+either ticket.
 
 ## Diagram
 
@@ -138,3 +138,33 @@ Where I had to step in and why: I pre-authorised, once, the agent to add the tax
 Any gap I found or improvement I made: tax-guard checks that the label came from an admin, but the agent used my admin token, so the gate cannot tell us apart: agents must run under their own identity. The automated agent workflow has no Qodo fix loop yet. Qodo's severity labels (action required / remediation recommended / informational) are not mapped to my High/Medium/Low gate yet.
 Steps still planned: Codebase Wisdom on every ticket; the label-triggered agent (workflow in PR #20, not merged, never run); the Qodo loop inside that agent.
 ````
+
+## Update 2026-12-03: second trace, ticket #36 → PR #37 → main
+
+Checked 2026-12-03 ~04:15 UTC with `gh issue view 36`, `gh pr view 37`, `gh pr checks 37`, the check
+runs of both PR commits, the PR reviews and comments, and
+`qodo read pr-review-session findings --pr-url https://github.com/LSUDOKO/wright/pull/37 --json`.
+
+PR #37 has two commits: `4763ec9` (the agent's work, 06:04:25Z) and `37b3da5` (merge of `main` into
+the branch, 06:07:59Z, the head at merge). Changed files: the BR-06 fixtures, `src/ubl/build.ts`
+(rule comment), `src/ubl/*.test.ts`, `src/ubl/fixtures.ts`, CHANGELOG. Nothing under `src/tax/**`.
+
+| Step in the diagram     | What happened (verified)                                                                                                                                                                                                                                                                                                                          | Mark           |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
+| Ticket                  | [#36](https://github.com/LSUDOKO/wright/issues/36), opened 06:01:03Z by `pnpm rules-to-issues` (labels `rule`, `needs-triage`); AC = BR-06 with the official rule text and XPath test                                                                                                                                                             | used           |
+| Codebase Wisdom         | not run for this ticket                                                                                                                                                                                                                                                                                                                           | **PLANNED**    |
+| ready-for-agent trigger | not used: the human picked the ticket and started the same agent prompt and allow-list from the local Claude Code CLI (day-04.md)                                                                                                                                                                                                                 | **PLANNED**    |
+| Implementation + Gate A | `4763ec9`; the PR body has the real output: vitest `48 passed (48)`, `pnpm oracle` → `17 documents, 0 problem(s)`, with `fixtures/rules/BR-06/invalid.xml app=[BR-06] oracle=[BR-06]`                                                                                                                                                             | used           |
+| Gate B (local review)   | **not run.** PR body: "Local `qodo review`: not run. The CLI is installed, but running it needed an approval that this agent session did not have."                                                                                                                                                                                               | **skipped**    |
+| PR                      | [#37](https://github.com/LSUDOKO/wright/pull/37) with `Closes #36`, AC and rule text, "AI-written / human-decided" section                                                                                                                                                                                                                        | used           |
+| Gate C                  | on head `37b3da5`: `ci`, `lint, types, tests, build, e2e`, `validator oracle (KoSIT) agreement`, `tax-guard`, CodeQL all pass. Same checks also passed on `4763ec9`                                                                                                                                                                               | used           |
+| Gate D (hosted review)  | Qodo "Code Review by Qodo" posted 06:06:58Z: 1 finding, `informational` ("BR-06 fixture helper is just the sample invoice renumbered"), no High/Medium. Qodo workflow "Auto-approve low-risk PRs" approved the PR (review on `37b3da5`). The review session for the merge-commit head `37b3da5` shows `status: skipped`, `review_complete: false` | used, see note |
+| Gate E (tax)            | no `src/tax/**` change, `tax-guard` passed without a label                                                                                                                                                                                                                                                                                        | not applicable |
+| Merge                   | merged by LSUDOKO (human) 2026-12-02T06:12:31Z as `0de9353`; issue closed 06:12:33Z                                                                                                                                                                                                                                                               | reached main   |
+
+Note on gate D: Qodo reviewed the agent's change and approved the PR; its session for the final head,
+which only merged `main` into the branch, was skipped. The gate as written asks for a completed review
+on the current head, so a stricter run would re-request the review after the merge commit.
+
+Compared with the first trace: the human gate (E) was not stepped around this time, and the human
+merged. What is left for DONE: run gate B (local `qodo review`) on the next ticket before its PR.
