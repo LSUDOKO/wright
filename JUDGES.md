@@ -58,5 +58,5 @@ CI runs the same on every PR: [Actions](https://github.com/LSUDOKO/wright/action
 
 ## What is not done
 
-See [README → Known limitations](README.md#known-limitations) and
-[README → Where a human stepped in](README.md#where-a-human-stepped-in).
+See [README → Measured, not claimed](README.md#measured-not-claimed) (rule coverage and the open
+Qodo findings) and [README → Where a human stepped in](README.md#where-a-human-stepped-in).

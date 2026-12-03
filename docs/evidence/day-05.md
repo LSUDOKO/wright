@@ -2,9 +2,9 @@
 
 Challenge: Discussion #7. Evidence collected 2026-12-01 ~23:30 UTC (2026-12-02 local time).
 
-**Status: PARTIAL.** Path 1 (Qodo-mined rule) found nothing to work with; path 2 (agent proposal) is
-done below with source evidence. **The rule is not saved yet:** there is no PR changing AGENTS.md and
-no new rule in Qodo. Both need the human.
+**Status: DONE (2026-12-02, re-checked 2026-12-03).** The rule is saved in both places: Qodo
+Review Standards (active, scope `/lsudoko/wright/src/app/`) and AGENTS.md rule 6 (PR #47, merged).
+See the two updates at the end. The original PARTIAL text below is kept as history.
 
 ## Path 1: rules Qodo discovered
 
@@ -123,3 +123,25 @@ What still needs help, if anything: adding the rule in Qodo Review Standards (ou
 - **AGENTS.md:** the rule 6 text and the candidate B wording for rule 1 are in a separate PR on
   branch `docs/agents-rule-6`, merged as PR #47.
 - Name and email in the screenshots are blacked out.
+
+## Update 2026-12-03: re-checked
+
+Read-only checks run 2026-12-03 04:11 UTC:
+
+```
+$ qodo read rules list --json            # name | state | severity | scopes | sourceType
+Invoicewright: synthetic data only                                   | active | error   | /lsudoko/wright/         | User
+Invoicewright: round only in src/money/round.ts                      | active | error   | /lsudoko/wright/         | User
+Invoicewright: integer money in minor units                          | active | error   | /lsudoko/wright/         | User
+Invoicewright: generated XML needs a rule fixture                    | active | error   | /lsudoko/wright/         | User
+Invoicewright: cite the business rule ID                             | active | warning | /lsudoko/wright/         | User
+A shown verdict belongs to the exact XML or draft that was checked   | active | error   | /lsudoko/wright/src/app/ | User
+$ qodo read rules list --state pending --json
+{"page":1,"totalCount":0,"rules":[]}
+$ gh pr view 47 --json state,mergedAt
+MERGED 2026-12-02T08:27:22Z  "docs: AGENTS.md rule 6 and money wording in rule 1 (Day 5)"  (2555ddc)
+```
+
+AGENTS.md on `main` carries rule 6, "A verdict belongs to its document". Nothing new was created
+today: adding the rule again would only make a duplicate. Still not seen: mined (`Code Patterns`)
+rules, because Qodo has proposed none for this repository.

@@ -2,7 +2,7 @@
 
 ![Invoicewright: e-invoices built by agents, approved by the official validator](docs/img/banner.png)
 
-**[Live app](https://invoicewright.vercel.app)** · **[For judges](JUDGES.md)** · **[Evidence, day by day](docs/evidence/README.md)** · **[Quality gate](docs/factory/quality-gate.md)** · **[Agent rules](AGENTS.md)**
+**[Demo video (3 min 14 s)](https://youtu.be/AwHnE09rEjU)** · **[Post on X](https://x.com/_arpit1/status/2128349637774123420)** · **[Live app](https://invoicewright.vercel.app)** · **[For judges](JUDGES.md)** · **[Evidence, day by day](docs/evidence/README.md)** · **[Quality gate](docs/factory/quality-gate.md)** · **[Agent rules](AGENTS.md)**
 
 [![CI](https://github.com/LSUDOKO/wright/actions/workflows/ci.yml/badge.svg)](https://github.com/LSUDOKO/wright/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/LSUDOKO/wright/actions/workflows/codeql.yml/badge.svg)](https://github.com/LSUDOKO/wright/actions/workflows/codeql.yml)
@@ -16,6 +16,14 @@ Built for the Qodo **"Build your software factory"** hackathon, November–Decem
 </div>
 
 ---
+
+## Demo video
+
+[![Watch the Invoicewright demo (3 min 14 s) on YouTube](docs/img/video-thumbnail.jpg)](https://youtu.be/AwHnE09rEjU)
+
+Real captures of the live site and the repository; the voice is Kokoro text-to-speech, the music is
+synthesized for the film, and "Lena" is an illustrative persona with synthetic data. The factory
+was also shown in a public post on X: <https://x.com/_arpit1/status/2128349637774123420>.
 
 ## In one minute
 
@@ -148,9 +156,12 @@ Numbers read from GitHub, the Qodo CLI and local runs on 2026-12-02. How to repr
 | Official rules with a fixture   | **9 of 1,144** (EN 16931 9/979, Peppol 0/165; 2 of the 9 are app-only). The rest is the factory's backlog |
 | Validator agreement             | `pnpm oracle`: both layers agree on every fixture and official example                                    |
 
-The 11 open findings are 6 informational ones and 5 the maintainer kept open on purpose (listed in
-[Known limitations](#known-limitations)). PR #49, a closed re-review experiment on the code of PR #14,
-is left out of the totals; its one `action_required` finding is listed below too.
+The 11 open findings are 6 informational ones and 5 the maintainer kept open on purpose: the
+in-memory draft fallback when localStorage is blocked (#18), and four findings on the first PR (#2)
+about the `ci` aggregate check and the tax approval label. PR #49, a closed re-review experiment on
+the code of PR #14, is left out of the totals; its one `action_required` finding, "Yen invoices can
+charge the wrong VAT" (`src/tax/breakdown.ts`), is under the protected path and waits for the
+maintainer.
 
 ## Where a human stepped in
 
@@ -237,23 +248,6 @@ Environment (all optional; without them the app stays anonymous and stateless):
 
 A clean clone was set up by following only this guide; the transcript and the one fix it led to
 are in [docs/evidence/final.md](docs/evidence/final.md#step-2-fresh-setup-done-2026-12-02).
-
-## Known limitations
-
-- **AI fill sends the typed description to Groq.** It is off unless `GROQ_API_KEY` is set, runs only
-  when the user clicks it, and says so next to the box. The model only proposes fields; totals and VAT
-  are computed by `src/tax`, and the official rules still judge the XML. Its rate limit is per server
-  instance.
-- **Rule coverage is 9 of 1,144.** The app runs every official rule on every check; "coverage"
-  means a rule also has its own fixture that both layers agree on. The rest is the backlog.
-- **Open Qodo finding, escalated to the maintainer:** "Yen invoices can charge the wrong VAT"
-  (`src/tax/breakdown.ts`, found on #49). VAT is rounded to the currency's exponent (0 for JPY),
-  where BR-CO-17 calls for two decimals. It is under the protected path, so it waits for a human.
-- **Kept open on purpose:** the in-memory draft fallback when localStorage is blocked (#18), and four
-  findings on the first PR (#2) about the `ci` aggregate check and the tax approval label, left for
-  the maintainer to judge.
-- **Not a Peppol access point.** It produces and checks documents; it does not send them.
-- **The Actions agent trigger is not connected** (see "Where a human stepped in").
 
 ## Project docs
 

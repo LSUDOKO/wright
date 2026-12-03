@@ -2,7 +2,7 @@
 
 Challenge: Discussion #9. Evidence collected 2026-12-01 ~23:25 UTC (2026-12-02 local time).
 
-**Status: PARTIAL.** Real findings on an open PR were retrieved, checked against the code and fixed
+**Status: DONE (2026-12-03, see the update at the end).** Earlier status, kept for the record: PARTIAL. Real findings on an open PR were retrieved, checked against the code and fixed
 in two rounds, and the latest Qodo review covers the current head. Open: one finding needs a
 product decision from the human, and it cannot be verified from the stored records that the fixes
 were driven through the Review Resolver **skill** itself (the findings were read with the same
@@ -104,3 +104,45 @@ Anything still unresolved or needing my decision: d7fe8bb3 (memory fallback vs "
 
 PR #18 merged as `ea1746d` after the hosted review on `9aa583e`. d7fe8bb3 is still `pending` in
 Qodo: no dismissal was recorded, because that write needs the author's decision.
+
+## Update 2026-12-03
+
+Loop closed on PR [#70](https://github.com/LSUDOKO/wright/pull/70) (`fix/lambda-deploy-merge-env`), driven with the
+`qodo-review-resolver` skill (v1.4.11, Qodo CLI 2.9.1).
+
+1. **Read the review, 04:11 UTC.** The skill's preflight ran (`qodo --version` → 2.9.1, `qodo read whoami`).
+   The PR head was `c0a9063` both on GitHub and locally. Then
+   `qodo read pr-review-session findings --pr-url https://github.com/LSUDOKO/wright/pull/70 --json`:
+
+   ```text
+   review_session: run 2279319, completed, commit_sha c0a9063445f8…, review_complete true
+   e15878a2 action_required/Reliability          implemented  Failed settings reads can appear successful
+   ad0551a8 action_required/Security             implemented  Clerk key switches keep using the old key
+   a15d03b4 remediation_recommended/Correctness  implemented  Deploys fail when both Clerk keys are set
+   e7df0feb remediation_recommended/Maintainab.  implemented  The deploy guide promises a missing guard
+   4a9ffe86 remediation_recommended/Correctness  implemented  Stale runtime settings survive redeploys
+   1bb1d0b8 remediation_recommended/Reliability  implemented  Overlapping deploys erase rotated settings
+   ```
+
+   All 6 had been fixed in three rounds on 2026-12-02 (`f20bfbb`, `e660333`, `c0a9063`); none was open.
+
+2. **A new finding from the local review (Day 8), fixed and pushed:** `ef62d8fe` "Deploys leave function
+   settings drifted", fixed in
+   [`9a344fb`](https://github.com/LSUDOKO/wright/commit/9a344fb1a950bbee1b17a1f75a7b408a8b282964), pushed
+   04:45:02 UTC as `c0a9063..9a344fb` (no force).
+3. **Qodo re-reviewed the new head, 04:45:52 → 04:47:33 UTC:**
+
+   ```text
+   review_session: run 2282759, completed, commit_sha 9a344fb1a950…, review_complete true
+   6 findings, all implemented; 0 open; 0 new
+   ```
+
+   Qodo's PR comments:
+   [#issuecomment-7359831461](https://github.com/LSUDOKO/wright/pull/70#issuecomment-7359831461),
+   [#issuecomment-7359874627](https://github.com/LSUDOKO/wright/pull/70#issuecomment-7359874627).
+
+4. **CI on `9a344fb`:** ci, lint/types/tests/build/e2e, Go API (vet, tests against Postgres), KoSIT oracle,
+   CodeQL and GitGuardian pass.
+
+No finding was dismissed or marked implemented by hand: Qodo's own re-review set every status. PR #70 is
+not merged; it waits for the human.
