@@ -2,7 +2,7 @@
 
 Challenge: Discussion #10. Done 2026-12-01 ~23:30-23:55 UTC (2026-12-02 local time).
 
-**Status: PARTIAL.** A real Qodo local review ran on uncommitted staged and unstaged changes, with
+**Status: DONE (2026-12-03, see the update at the end: a code change on PR #70).** Earlier status, kept for the record: PARTIAL. A real Qodo local review ran on uncommitted staged and unstaged changes, with
 the task requirements and decisions as context; findings were investigated, fixed and the review was
 re-run before committing. The limit: the task was **this docs task** (writing the Day 1-10 evidence
 files), not a code ticket from the backlog. Earlier local reviews on code (PR #2, #14, #18) did
@@ -129,3 +129,39 @@ Checks run and results: docs only; prettier format check; every quoted command w
 Rerun result after fixes, if any: round 2 on the still-uncommitted files resolved all 7 findings and raised 1 new one (placeholders I had left for the rerun result), fixed; round 3: no findings, nothing open ("Nothing to comment").
 Anything still unresolved: the code-ticket version of this loop (my earlier local reviews on code expired after 1 hour and cannot be shown).
 ```
+
+## Update 2026-12-03
+
+A local Qodo review on a **code** change (PR #70, `backend/deploy/aws-lambda.sh`), run before the change
+was committed.
+
+1. **Review of the PR #70 diff against main, done by 04:35 UTC:**
+   `qodo review --target main --context-file ctx70.json --json` (the context file holds the deploy-script
+   decisions):
+
+   ```text
+   ef62d8fe remediation_recommended/Correctness backend/deploy/aws-lambda.sh:109
+   Deploys leave function settings drifted: update-function-configuration runs only when the merged
+   environment changes, though it also sets role, layer, memory and timeout.
+   ```
+
+   Checked against the code: true, the update was gated on `if [ "$state" = changed ]`.
+
+2. **Fix, still uncommitted.** The gate is gone: every run writes the full configuration with the
+   revision ID from the second settings read. `docs/DEPLOYMENT.md` describes the new behaviour.
+   - `bash -n backend/deploy/aws-lambda.sh` → OK.
+   - Offline test with a stub AWS CLI (fake values only): 10/10 PASS, covering drift being corrected,
+     the code upload guarded by revision 1, the configuration written with revision 2, a missing
+     `DATABASE_URL` stopping before any write, and exporting `CLERK_SECRET_KEY` replacing `CLERK_JWT_KEY`.
+     The same test on the old script fails the drift case.
+3. **Re-review of the uncommitted change (script staged, docs unstaged), 04:43:31 → 04:44:30 UTC:**
+
+   ```text
+   Reviewing LSUDOKO/wright @ 9f5cff92a (origin/main) — 7986B of local changes
+   finding_state: complete, introduced [], still_open [], resolved [ef62d8fe-…]
+   review_agent_comment: Nothing to comment.
+   ```
+
+4. **Then committed and pushed:**
+   [`9a344fb`](https://github.com/LSUDOKO/wright/commit/9a344fb1a950bbee1b17a1f75a7b408a8b282964),
+   04:45:02 UTC. Qodo's PR review of `9a344fb` then completed with 0 open findings (see Day 7).

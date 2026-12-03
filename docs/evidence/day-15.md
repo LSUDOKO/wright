@@ -1,6 +1,6 @@
 # Day 15: show your factory
 
-**Status: INCOMPLETE (draft ready).** The post below is a draft. Publishing it on a public account,
+**Status: DONE (2026-12-03): published on X, link at the end.** Earlier status: the post below was a draft. Publishing it on a public account,
 tagging Qodo, and posting the link to the Discussion are the maintainer's steps; the agent does not
 post to social media.
 
@@ -81,3 +81,12 @@ Platform (LinkedIn, X/Twitter, or Instagram): INCOMPLETE (LinkedIn planned)
 Public post URL: INCOMPLETE, not published yet
 One-line summary (optional): Invoicewright's agent factory: tickets are official e-invoice rule IDs, Qodo reviews every head, and the official EN 16931/Peppol validator is the judge.
 ```
+
+## Update 2026-12-03: published
+
+Published by the maintainer on X at 2026-12-03 04:44 UTC, tagging @QodoAI:
+<https://x.com/_arpit1/status/2128349637774123420>. It is a single post (a shorter form of the X
+variant above) with the demo video attached and links to the video and the repository; it names the
+factory path (one official rule per ticket, Claude Code builds, CI runs the official validator twice,
+Qodo reviews, a human merges) and the BR-61 credit-note catch. The link was posted in Discussion #17:
+<https://github.com/qodo-hackathon/software-factory-hackathon/discussions/17#discussioncomment-20099030>.

@@ -2,7 +2,7 @@
 
 ![Invoicewright: e-invoices built by agents, approved by the official validator](docs/img/banner.png)
 
-**[Demo video (3 min 14 s)](https://youtu.be/AwHnE09rEjU)** · **[Live app](https://invoicewright.vercel.app)** · **[For judges](JUDGES.md)** · **[Evidence, day by day](docs/evidence/README.md)** · **[Quality gate](docs/factory/quality-gate.md)** · **[Agent rules](AGENTS.md)**
+**[Demo video (3 min 14 s)](https://youtu.be/AwHnE09rEjU)** · **[Post on X](https://x.com/_arpit1/status/2128349637774123420)** · **[Live app](https://invoicewright.vercel.app)** · **[For judges](JUDGES.md)** · **[Evidence, day by day](docs/evidence/README.md)** · **[Quality gate](docs/factory/quality-gate.md)** · **[Agent rules](AGENTS.md)**
 
 [![CI](https://github.com/LSUDOKO/wright/actions/workflows/ci.yml/badge.svg)](https://github.com/LSUDOKO/wright/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/LSUDOKO/wright/actions/workflows/codeql.yml/badge.svg)](https://github.com/LSUDOKO/wright/actions/workflows/codeql.yml)
@@ -22,7 +22,8 @@ Built for the Qodo **"Build your software factory"** hackathon, November–Decem
 [![Watch the Invoicewright demo (3 min 14 s) on YouTube](docs/img/video-thumbnail.jpg)](https://youtu.be/AwHnE09rEjU)
 
 Real captures of the live site and the repository; the voice is Kokoro text-to-speech, the music is
-synthesized for the film, and "Lena" is an illustrative persona with synthetic data.
+synthesized for the film, and "Lena" is an illustrative persona with synthetic data. The factory
+was also shown in a public post on X: <https://x.com/_arpit1/status/2128349637774123420>.
 
 ## In one minute
 
