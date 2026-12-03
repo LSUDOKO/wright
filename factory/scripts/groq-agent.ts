@@ -35,6 +35,19 @@ export function fixtureNumber(id: string): string {
   return num === TEMPLATE_NUMBER ? "NW-2026-9006" : num;
 }
 
+/**
+ * Deleting one element can only break a rule that asks for something to be present. Rules that
+ * compare values (BR-CO-10: sum of line amounts, ...) need a numeric edit, which this agent does
+ * not make: those tickets go to Claude Code or a human.
+ */
+export function deletionCanBreak(test: string | undefined): boolean {
+  return (
+    !!test &&
+    /^\(?\s*(normalize-space\(|exists\(|\(?cac:|cbc:)/.test(test) &&
+    !/[+*]|sum\(|round\(|xs:decimal/.test(test)
+  );
+}
+
 /** The model's edit: `remove` must occur exactly once in the valid invoice. */
 export function applyEdit(valid: string, remove: string): string {
   if (!remove || !remove.startsWith("<")) throw new Error("the edit must be an XML element");
@@ -135,6 +148,11 @@ async function main() {
     .join(num);
 
   const test = findRuleTest(id);
+  if (!deletionCanBreak(test)) {
+    const why = `${id} is out of scope for the Groq agent: its official test (${test ?? "not found"}) is not a presence check, so deleting one element cannot make a fixture that breaks only this rule. It needs Claude Code or a human.`;
+    if (!dryRun) sh("gh", ["issue", "comment", issue, "--body-file", "-"], why);
+    throw new Error(why);
+  }
   let prompt = [
     `You are the Wrightshop coding agent. Ticket #${issue}: business rule ${id}: "${ruleText}"`,
     test ? `The official validator checks it with this XPath, evaluated on the Invoice: ${test}` : "",
