@@ -32,17 +32,36 @@ const lock = JSON.parse(readFileSync(path.join(DIR, "artifacts.lock.json"), "utf
 };
 const wantOracle = process.argv.includes("--oracle");
 
+// Only the release hosts the lock file points at; a URL anywhere else is refused before fetching.
+const ALLOWED_HOSTS = new Set(["github.com", "raw.githubusercontent.com"]);
+
+// Read a file in one call instead of existsSync + readFileSync, so nothing can change between the
+// check and the read (CodeQL js/file-system-race). Returns undefined when the file is not there.
+function readIfPresent(file: string): Buffer | undefined {
+  try {
+    return readFileSync(file);
+  } catch (err) {
+    if ((err as NodeJS.ErrnoException).code === "ENOENT") return undefined;
+    throw err;
+  }
+}
+
 function sha256(buf: Uint8Array): string {
   return createHash("sha256").update(buf).digest("hex");
 }
 
 async function download(a: Artifact): Promise<Uint8Array> {
   const cache = path.join(DIR, ".download", `${a.name}-${a.sha256.slice(0, 12)}`);
-  if (existsSync(cache)) {
-    const cached = new Uint8Array(readFileSync(cache));
+  const cachedFile = readIfPresent(cache);
+  if (cachedFile) {
+    const cached = new Uint8Array(cachedFile);
     if (sha256(cached) === a.sha256) return cached;
   }
-  const res = await fetch(a.url);
+  const url = new URL(a.url);
+  if (url.protocol !== "https:" || !ALLOWED_HOSTS.has(url.hostname)) {
+    throw new Error(`${a.name}: refusing to download from ${url.origin}`);
+  }
+  const res = await fetch(url);
   if (!res.ok) throw new Error(`${a.name}: HTTP ${res.status} for ${a.url}`);
   const buf = new Uint8Array(await res.arrayBuffer());
   const got = sha256(buf);
@@ -101,7 +120,7 @@ async function main() {
     sha256: lock.artifacts.filter((a) => !a.oracleOnly).map((a) => a.sha256),
   });
   const sefs = ["cen-ubl.sef.json", "peppol-ubl.sef.json"].map((f) => path.join(DIR, "sef", f));
-  if (existsSync(stamp) && readFileSync(stamp, "utf8") === want && sefs.every((f) => existsSync(f))) {
+  if (readIfPresent(stamp)?.toString("utf8") === want && sefs.every((f) => existsSync(f))) {
     console.log("SEF files up to date");
     return;
   }
