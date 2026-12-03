@@ -213,6 +213,8 @@ function finish(
     report,
     "```",
     "",
+    "Not legal or tax advice.",
+    "",
     "## AI-written / human-decided",
     "",
     `Written by the Wrightshop Groq agent (\`${model}\`, factory/scripts/groq-agent.ts), started by the \`ready-for-agent\` label. The model chose the element to remove; the script wrote the files and the official validator judged them. A human reviews and merges.`,
