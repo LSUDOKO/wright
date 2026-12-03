@@ -89,6 +89,14 @@ our misunderstanding of a rule; the official validator cannot.
 
 [Source: `factory.excalidraw`](docs/diagrams/factory.excalidraw)
 
+### The gates every pull request passes
+
+![From ticket to main: gates A to E, then a human merges](docs/diagrams/gates.png)
+
+### How long it took
+
+![Build timeline: first commit to last merge in 33 hours](docs/diagrams/build-timeline.png)
+
 ### One fresh ticket, end to end ([#36](https://github.com/LSUDOKO/wright/issues/36) → [#37](https://github.com/LSUDOKO/wright/pull/37))
 
 | Step                     | What happened                                                                                             | Time (UTC, 2026-12-02) |
