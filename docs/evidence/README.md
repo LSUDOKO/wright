@@ -16,7 +16,7 @@ rounded up: PARTIAL and INCOMPLETE say what is missing and why.
 | [7](day-07.md)    | Close the feedback loop            | DONE: Review Resolver loop on PR #70, 0 open at head 9a344fb                                             |
 | [8](day-08.md)    | Review before you commit           | DONE: local review on a code change (PR #70, 9a344fb)                                                    |
 | [9](day-09.md)    | Set up quality gates               | DONE: severity mapping written                                                                           |
-| [10](day-10.md)   | Factory with verification          | PARTIAL: no local Qodo review before PR #37                                                              |
+| [10](day-10.md)   | Factory with verification          | DONE: ticket #74 → PR #76 through every gate, local Qodo review before the first commit                  |
 | [11](day-11.md)   | Make the reviewer yours            | DONE: same code re-reviewed (#49); 2 real bugs found, fixed in #52, #53                                  |
 | [12](day-12.md)   | Give the factory the full picture  | DONE                                                                                                     |
 | [13](day-13.md)   | Teach the factory a new skill      | DONE: fresh session `f44a347e…`                                                                          |
