@@ -375,6 +375,55 @@ describe("BR-05: An Invoice shall have an Invoice currency code (BT-5)", () => {
   });
 });
 
+describe("BR-08: An Invoice shall contain the Seller postal address", () => {
+  // Property: for random street, city and postcode values (fc.string: printable ASCII, up to 30
+  // characters, blank included), on an invoice or a credit note, the builder writes exactly one cac:PostalAddress inside the seller
+  // party and the official validator does not report BR-08.
+  it("every generated invoice and credit note satisfies BR-08", { timeout: 300_000 }, async () => {
+    const text = fc.string({ maxLength: 30 });
+    await fc.assert(
+      fc.asyncProperty(
+        fc.constantFrom("Invoice", "CreditNote"),
+        text,
+        text,
+        text,
+        async (kind, street, city, postalZone) => {
+          const doc: InvoiceDoc = {
+            ...sampleInvoice(),
+            kind: kind as InvoiceDoc["kind"],
+            precedingInvoice: kind === "CreditNote" ? "NW-2026-0001" : undefined,
+            seller: { ...sampleInvoice().seller, street, city, postalZone },
+          };
+          const xml = buildUbl(doc);
+          const supplier =
+            xml.match(/<cac:AccountingSupplierParty>.*?<\/cac:AccountingSupplierParty>/)?.[0] ?? "";
+          expect(supplier.split("<cac:PostalAddress>")).toHaveLength(2);
+          const res = await validateUbl(xml);
+          if (!res.ok) throw new Error(res.error);
+          expect(res.failures.map((f) => f.id)).not.toContain("BR-08");
+        },
+      ),
+      { numRuns: 25 },
+    );
+  });
+
+  it("a document without the seller postal address fails BR-08 in the validator", async () => {
+    for (const kind of ["Invoice", "CreditNote"] as const) {
+      const xml = buildUbl({
+        ...sampleInvoice(),
+        kind,
+        precedingInvoice: kind === "CreditNote" ? "NW-2026-0001" : undefined,
+      }).replace(/<cac:PostalAddress>.*?<\/cac:PostalAddress>/, "");
+      const supplier =
+        xml.match(/<cac:AccountingSupplierParty>.*?<\/cac:AccountingSupplierParty>/)?.[0] ?? "";
+      expect(supplier).not.toContain("<cac:PostalAddress>");
+      const res = await validateUbl(xml);
+      if (!res.ok) throw new Error(res.error);
+      expect(res.failures.map((f) => f.id)).toContain("BR-08");
+    }
+  });
+});
+
 describe("BR-CO-09 VAT prefix", () => {
   it("flags a seller or buyer VAT number without a country code", () => {
     const d = sampleInvoice();

@@ -1,0 +1,10 @@
+{
+  "rule": "BR-08",
+  "ruleText": "An Invoice shall contain the Seller postal address.",
+  "source": "CEN EN 16931 UBL validation artifacts, as bundled in the KoSIT Peppol BIS 3.0.21 configuration",
+  "note": "Synthetic data. valid.xml is buildUbl(sellerAddressInvoice()) (src/ubl/fixtures.ts), kept equal by src/ubl/fixtures.test.ts. invalid.xml is valid.xml without the seller's cac:PostalAddress (BG-5); the buyer's address stays. UBL's XML Schema makes PostalAddress optional, so the document still passes the XSD check and both layers judge BR-08 (exists(cac:AccountingSupplierParty/cac:Party/cac:PostalAddress)). The builder always writes the element, so it cannot produce this case itself.",
+  "files": {
+    "valid.xml": { "valid": true },
+    "invalid.xml": { "valid": false, "mustFail": ["BR-08"] }
+  }
+}
