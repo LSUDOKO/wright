@@ -42,7 +42,8 @@ so rotating one secret never drops another. Exporting only one Clerk key replace
 because the API prefers `CLERK_JWT_KEY` when both are set. The code upload and the settings update
 both carry the function's revision ID, so a second deploy running at the same time fails instead of
 overwriting the first. `DATABASE_URL`, `ALLOWED_ORIGINS` and a Clerk key are all needed only on the
-first deploy; with nothing exported, a run uploads new code only.
+first deploy; with nothing exported, a run uploads new code and rewrites the role, layer, memory,
+timeout and environment with their intended values, so drift in any of them is corrected.
 
 | Setting         | Value                                                                    |
 | --------------- | ------------------------------------------------------------------------ |

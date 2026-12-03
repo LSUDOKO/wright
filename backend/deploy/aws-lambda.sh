@@ -11,8 +11,8 @@
 #
 # Settings are merged onto what the function already has: a variable you export replaces that one
 # value, one exported empty (SENTRY_DSN=) is removed, and every variable you leave unset keeps its
-# current value. Exporting only one Clerk key replaces the other. Configuration is only updated when the
-# merged result differs from the deployed one.
+# current value. Exporting only one Clerk key replaces the other. Every run writes the full
+# configuration (role, layer, memory, timeout, environment), so drift in any of them is corrected.
 #
 #   export DATABASE_URL=...  CLERK_JWT_KEY=...   # or CLERK_SECRET_KEY; all three needed on a first deploy
 #   export ALLOWED_ORIGINS=https://invoicewright.vercel.app
@@ -52,8 +52,7 @@ merge_settings() {
   python3 - "$work/current.json" "$env_file" <<'EOF'
 import json, os, sys
 cur = json.load(open(sys.argv[1]))
-before = cur.get("v") or {}
-env = dict(before)
+env = dict(cur.get("v") or {})
 keys = ["DATABASE_URL", "CLERK_JWT_KEY", "CLERK_SECRET_KEY", "ALLOWED_ORIGINS", "SENTRY_DSN"]
 for k in keys:
     if k not in os.environ:
@@ -74,7 +73,7 @@ json.dump({"Variables": env}, open(sys.argv[2], "w"))
 if missing:
     print("missing:" + ",".join(missing))
 else:
-    print(("changed" if env != before else "same") + " " + (cur.get("r") or "-"))
+    print("ok " + (cur.get("r") or "-"))
 EOF
 }
 check_settings() {
@@ -99,20 +98,17 @@ aws iam attach-role-policy --role-name "$ROLE" \
   --policy-arn arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
 role_arn="$(aws iam get-role --role-name "$ROLE" --query Role.Arn --output text)"
 
-# --- function: create, or update code and (when an exported value changed) settings ---
+# --- function: create, or update code and settings ---
 if exists; then
   aws_fn update-function-code --zip-file "fileb://$work/fn.zip" --revision-id "$revision" >/dev/null
   aws_fn wait function-updated-v2
   merged="$(merge_settings)"
   check_settings "$merged"
-  read -r state revision <<<"$merged"
-  if [ "$state" = changed ]; then
-    aws_fn update-function-configuration --role "$role_arn" --layers "$LAYER" \
-      --memory-size 256 --timeout 15 --environment "file://$env_file" \
-      --revision-id "$revision" >/dev/null
-    aws_fn wait function-updated-v2
-    echo "settings updated"
-  fi
+  read -r _ revision <<<"$merged"
+  aws_fn update-function-configuration --role "$role_arn" --layers "$LAYER" \
+    --memory-size 256 --timeout 15 --environment "file://$env_file" \
+    --revision-id "$revision" >/dev/null
+  aws_fn wait function-updated-v2
 else
   # A new role takes a few seconds before Lambda can assume it.
   for i in 1 2 3 4 5 6 7; do
