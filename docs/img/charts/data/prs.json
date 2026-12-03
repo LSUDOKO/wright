@@ -1,0 +1,522 @@
+[
+  {
+    "number": 2,
+    "title": "chore: project foundation and validator spike",
+    "state": "MERGED",
+    "createdAt": "2026-12-01T21:20:44Z",
+    "mergedAt": "2026-12-01T22:19:05Z",
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 4,
+    "title": "chore(deps): bump actions/setup-java from 4 to 6",
+    "state": "MERGED",
+    "createdAt": "2026-12-01T22:19:46Z",
+    "mergedAt": "2026-12-02T06:20:49Z",
+    "author": {
+      "login": "app/dependabot"
+    }
+  },
+  {
+    "number": 5,
+    "title": "chore(deps): bump pnpm/action-setup from 4 to 6",
+    "state": "MERGED",
+    "createdAt": "2026-12-01T22:19:50Z",
+    "mergedAt": "2026-12-02T06:23:34Z",
+    "author": {
+      "login": "app/dependabot"
+    }
+  },
+  {
+    "number": 6,
+    "title": "chore(deps): bump actions/cache from 4 to 6",
+    "state": "MERGED",
+    "createdAt": "2026-12-01T22:19:52Z",
+    "mergedAt": "2026-12-02T06:26:23Z",
+    "author": {
+      "login": "app/dependabot"
+    }
+  },
+  {
+    "number": 7,
+    "title": "chore(deps): bump actions/setup-node from 4 to 6",
+    "state": "MERGED",
+    "createdAt": "2026-12-01T22:19:55Z",
+    "mergedAt": "2026-12-02T06:29:38Z",
+    "author": {
+      "login": "app/dependabot"
+    }
+  },
+  {
+    "number": 8,
+    "title": "chore(deps): bump actions/upload-artifact from 4 to 7",
+    "state": "MERGED",
+    "createdAt": "2026-12-01T22:19:59Z",
+    "mergedAt": "2026-12-02T06:32:32Z",
+    "author": {
+      "login": "app/dependabot"
+    }
+  },
+  {
+    "number": 11,
+    "title": "feat: check-an-invoice page and app shell",
+    "state": "MERGED",
+    "createdAt": "2026-12-01T22:21:23Z",
+    "mergedAt": "2026-12-01T22:46:14Z",
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 12,
+    "title": "chore(deps-dev): bump the dev-dependencies group across 1 directory with 5 updates",
+    "state": "OPEN",
+    "createdAt": "2026-12-01T22:21:57Z",
+    "mergedAt": null,
+    "author": {
+      "login": "app/dependabot"
+    }
+  },
+  {
+    "number": 13,
+    "title": "chore(deps): bump react from 19.3.0 to 19.3.1",
+    "state": "MERGED",
+    "createdAt": "2026-12-01T22:22:39Z",
+    "mergedAt": "2026-12-02T06:18:05Z",
+    "author": {
+      "login": "app/dependabot"
+    }
+  },
+  {
+    "number": 14,
+    "title": "feat: money, VAT breakdown and UBL builder",
+    "state": "MERGED",
+    "createdAt": "2026-12-01T22:24:16Z",
+    "mergedAt": "2026-12-01T22:51:43Z",
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 16,
+    "title": "ci: CodeQL code scanning",
+    "state": "MERGED",
+    "createdAt": "2026-12-01T22:42:41Z",
+    "mergedAt": "2026-12-01T23:03:11Z",
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 18,
+    "title": "feat: invoice editor with live totals, XML and PDF download",
+    "state": "MERGED",
+    "createdAt": "2026-12-01T22:54:47Z",
+    "mergedAt": "2026-12-02T00:38:20Z",
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 20,
+    "title": "feat: factory coverage, rules-to-issues and agent workflow",
+    "state": "MERGED",
+    "createdAt": "2026-12-01T22:56:34Z",
+    "mergedAt": "2026-12-02T00:48:01Z",
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 22,
+    "title": "test: automated WCAG 2.1 A/AA checks with axe",
+    "state": "MERGED",
+    "createdAt": "2026-12-02T00:42:18Z",
+    "mergedAt": "2026-12-02T00:57:19Z",
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 23,
+    "title": "docs: challenge evidence for days 1-10",
+    "state": "MERGED",
+    "createdAt": "2026-12-02T00:43:18Z",
+    "mergedAt": "2026-12-02T01:04:52Z",
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 24,
+    "title": "docs: challenge evidence for days 11-20, validate-invoice skill, Checkly checks",
+    "state": "MERGED",
+    "createdAt": "2026-12-02T00:49:56Z",
+    "mergedAt": "2026-12-02T01:07:26Z",
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 26,
+    "title": "docs: README with screenshots, factory diagram and coverage",
+    "state": "MERGED",
+    "createdAt": "2026-12-02T00:51:58Z",
+    "mergedAt": "2026-12-02T01:10:04Z",
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 28,
+    "title": "docs: morning report, human to-do list, evidence index, versioned changelog",
+    "state": "MERGED",
+    "createdAt": "2026-12-02T01:21:43Z",
+    "mergedAt": "2026-12-02T01:24:28Z",
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 31,
+    "title": "ci: let the agent workflow use a Claude subscription token",
+    "state": "MERGED",
+    "createdAt": "2026-12-02T05:58:50Z",
+    "mergedAt": "2026-12-02T06:02:03Z",
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 37,
+    "title": "test: BR-06 seller name fixture and builder property test",
+    "state": "MERGED",
+    "createdAt": "2026-12-02T06:05:20Z",
+    "mergedAt": "2026-12-02T06:12:31Z",
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 39,
+    "title": "docs: evidence for the final factory run",
+    "state": "MERGED",
+    "createdAt": "2026-12-02T06:12:52Z",
+    "mergedAt": "2026-12-02T06:15:18Z",
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 40,
+    "title": "fix: cover BR-01 with an app-only fixture the oracle verifies",
+    "state": "MERGED",
+    "createdAt": "2026-12-02T06:44:10Z",
+    "mergedAt": "2026-12-02T06:50:35Z",
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 41,
+    "title": "test: BR-02 invoice number fixture and builder property test",
+    "state": "MERGED",
+    "createdAt": "2026-12-02T06:56:18Z",
+    "mergedAt": "2026-12-02T06:58:24Z",
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 42,
+    "title": "test: BR-03 issue date fixture and builder property test",
+    "state": "MERGED",
+    "createdAt": "2026-12-02T07:03:38Z",
+    "mergedAt": "2026-12-02T07:49:00Z",
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 43,
+    "title": "test: BR-04 invoice type code fixture and builder property test",
+    "state": "MERGED",
+    "createdAt": "2026-12-02T07:55:14Z",
+    "mergedAt": "2026-12-02T07:59:58Z",
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 44,
+    "title": "fix: address Arnica SAST findings",
+    "state": "MERGED",
+    "createdAt": "2026-12-02T07:57:53Z",
+    "mergedAt": "2026-12-02T08:36:52Z",
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 45,
+    "title": "docs: screenshot proof for Days 1, 6, 9, 13, 16, 18, 20",
+    "state": "MERGED",
+    "createdAt": "2026-12-02T08:00:57Z",
+    "mergedAt": "2026-12-02T08:30:54Z",
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 46,
+    "title": "test: BR-05 invoice currency code fixture and builder property test",
+    "state": "MERGED",
+    "createdAt": "2026-12-02T08:11:59Z",
+    "mergedAt": "2026-12-02T08:14:38Z",
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 47,
+    "title": "docs: AGENTS.md rule 6 and money wording in rule 1 (Day 5)",
+    "state": "MERGED",
+    "createdAt": "2026-12-02T08:24:46Z",
+    "mergedAt": "2026-12-02T08:27:22Z",
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 48,
+    "title": "docs: mark SAST fixes (#44) and AGENTS.md rule 6 (#47) as merged",
+    "state": "MERGED",
+    "createdAt": "2026-12-02T08:37:32Z",
+    "mergedAt": "2026-12-02T08:40:18Z",
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 49,
+    "title": "[do not merge] Day 11: re-review of PR #14's code with repo review instructions",
+    "state": "CLOSED",
+    "createdAt": "2026-12-02T08:46:32Z",
+    "mergedAt": null,
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 50,
+    "title": "test: direct unit tests for the VAT breakdown and totals",
+    "state": "MERGED",
+    "createdAt": "2026-12-02T08:51:16Z",
+    "mergedAt": "2026-12-02T12:52:05Z",
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 51,
+    "title": "test: unit tests for the /api/validate route",
+    "state": "MERGED",
+    "createdAt": "2026-12-02T08:52:18Z",
+    "mergedAt": "2026-12-02T09:11:10Z",
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 52,
+    "title": "fix: editor flags VAT numbers without a country prefix (BR-CO-09)",
+    "state": "MERGED",
+    "createdAt": "2026-12-02T08:59:37Z",
+    "mergedAt": "2026-12-02T09:14:21Z",
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 53,
+    "title": "fix: editor flags characters XML cannot hold (pasted control characters, broken Unicode)",
+    "state": "MERGED",
+    "createdAt": "2026-12-02T09:01:34Z",
+    "mergedAt": "2026-12-02T17:51:47Z",
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 54,
+    "title": "docs: Day 11 and Day 14 evidence complete",
+    "state": "MERGED",
+    "createdAt": "2026-12-02T09:13:08Z",
+    "mergedAt": "2026-12-02T10:39:54Z",
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 55,
+    "title": "feat: Go account API for saved invoices (Neon Postgres, Clerk auth, Sentry)",
+    "state": "MERGED",
+    "createdAt": "2026-12-02T10:47:28Z",
+    "mergedAt": "2026-12-02T11:49:02Z",
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 56,
+    "title": "feat: optional sign-in (Clerk), save invoices to the Go API, Sentry monitoring",
+    "state": "MERGED",
+    "createdAt": "2026-12-02T10:59:55Z",
+    "mergedAt": "2026-12-02T11:55:21Z",
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 57,
+    "title": "chore(deps): bump actions/checkout from 4 to 7",
+    "state": "MERGED",
+    "createdAt": "2026-12-02T11:49:51Z",
+    "mergedAt": "2026-12-02T18:26:24Z",
+    "author": {
+      "login": "app/dependabot"
+    }
+  },
+  {
+    "number": 58,
+    "title": "chore(deps): bump actions/setup-go from 6 to 7",
+    "state": "MERGED",
+    "createdAt": "2026-12-02T11:49:57Z",
+    "mergedAt": "2026-12-02T18:31:14Z",
+    "author": {
+      "login": "app/dependabot"
+    }
+  },
+  {
+    "number": 59,
+    "title": "chore(deps): bump pnpm/action-setup from 4 to 6",
+    "state": "MERGED",
+    "createdAt": "2026-12-02T11:50:02Z",
+    "mergedAt": "2026-12-02T18:34:52Z",
+    "author": {
+      "login": "app/dependabot"
+    }
+  },
+  {
+    "number": 60,
+    "title": "chore(deps): bump actions/setup-java from 4 to 6",
+    "state": "MERGED",
+    "createdAt": "2026-12-02T11:50:06Z",
+    "mergedAt": "2026-12-02T18:40:18Z",
+    "author": {
+      "login": "app/dependabot"
+    }
+  },
+  {
+    "number": 61,
+    "title": "chore(deps): bump react-dom from 19.3.0 to 19.3.1",
+    "state": "MERGED",
+    "createdAt": "2026-12-02T11:50:22Z",
+    "mergedAt": "2026-12-02T18:20:48Z",
+    "author": {
+      "login": "app/dependabot"
+    }
+  },
+  {
+    "number": 62,
+    "title": "feat: new look: doodle desk, liquid glass buttons, torn paper, scroll motion, logo and brand guide",
+    "state": "MERGED",
+    "createdAt": "2026-12-02T16:12:52Z",
+    "mergedAt": "2026-12-02T17:15:22Z",
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 64,
+    "title": "feat: Outfit and JetBrains Mono type, as on the BoardLoop site",
+    "state": "MERGED",
+    "createdAt": "2026-12-02T17:16:01Z",
+    "mergedAt": "2026-12-02T17:51:14Z",
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 65,
+    "title": "docs: final submission README, JUDGES.md, docs pages, GIFs and qodo-stats",
+    "state": "MERGED",
+    "createdAt": "2026-12-02T17:43:44Z",
+    "mergedAt": "2026-12-02T17:51:31Z",
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 66,
+    "title": "feat: optional Fill with AI on /new (Groq proposes fields, our code computes, the rules judge)",
+    "state": "MERGED",
+    "createdAt": "2026-12-02T18:14:01Z",
+    "mergedAt": "2026-12-02T18:43:00Z",
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 67,
+    "title": "docs: Excalidraw architecture diagrams with official logos",
+    "state": "MERGED",
+    "createdAt": "2026-12-02T19:01:40Z",
+    "mergedAt": "2026-12-02T19:03:57Z",
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 69,
+    "title": "feat(backend): host the Go API on AWS Lambda",
+    "state": "MERGED",
+    "createdAt": "2026-12-02T20:37:29Z",
+    "mergedAt": "2026-12-02T20:57:11Z",
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 70,
+    "title": "fix(backend): merge Lambda settings onto the deployed environment",
+    "state": "OPEN",
+    "createdAt": "2026-12-02T21:47:52Z",
+    "mergedAt": null,
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 72,
+    "title": "docs: close Days 5 and 10, drop Known limitations from README",
+    "state": "MERGED",
+    "createdAt": "2026-12-03T04:42:25Z",
+    "mergedAt": "2026-12-03T05:16:33Z",
+    "author": {
+      "login": "LSUDOKO"
+    }
+  },
+  {
+    "number": 73,
+    "title": "fix(factory): resolve CodeQL alerts in fetch-artifacts",
+    "state": "MERGED",
+    "createdAt": "2026-12-03T05:00:24Z",
+    "mergedAt": "2026-12-03T05:19:34Z",
+    "author": {
+      "login": "LSUDOKO"
+    }
+  }
+]
