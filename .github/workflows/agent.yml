@@ -66,6 +66,14 @@ jobs:
             echo "go=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          # The Groq agent only does `rule` tickets: anything else is skipped without using an attempt.
+          if [ "$USE_GROQ" = true ] && ! grep -qx rule <<<"$labels"; then
+            echo "::notice::Only GROQ_API_KEY is set and #$ISSUE is not a rule ticket; nothing to do."
+            gh issue edit "$ISSUE" --remove-label ready-for-agent || true
+            gh issue comment "$ISSUE" --body "The Groq agent only takes \`rule\` tickets, so \`ready-for-agent\` was removed. This ticket needs Claude Code (CLAUDE_CODE_OAUTH_TOKEN or ANTHROPIC_API_KEY) or a human." || true
+            echo "go=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           echo "go=true" >> "$GITHUB_OUTPUT"
 
       - name: Skip when no Claude credential is set
