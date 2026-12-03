@@ -4,12 +4,16 @@ Challenge: Discussion #12. Diagram written 2026-12-01 ~23:30 UTC (2026-12-02 loc
 `docs/factory/quality-gate.md`, the workflows on `main` and `feat/factory-automation`, and checked
 against one real ticket (#10 → PR #14).
 
-**Status: PARTIAL (re-traced 2026-12-03 on a second ticket).** The first trace (#10 → PR #14, below)
-stepped around the human tax gate. The second trace, #36 → PR #37 (update at the end), passed gates
-A, C and D with no human gate stepped around, and gate E did not apply. It is still PARTIAL for one
-reason: gate B, the local Qodo review before the PR, was **not run** on #37 (the agent session lacked
-the approval to run the CLI, as its PR says). Codebase Wisdom and the label trigger were not used on
-either ticket.
+**Status: DONE (2026-12-03, third trace: ticket #74 → PR #76, update at the end).** Every
+applicable gate ran on one real ticket, in order. Codebase Wisdom came before coding. Gate A ran, then
+gate B: a local Qodo review of the uncommitted staged and unstaged changes, with the ticket as
+context, run before the first commit. Gates C and D ran on the PR head. Gate E did not apply (no
+`src/tax` change). Merging PR #76 is the human's step and had not happened when this was written. The
+label trigger (`ready-for-agent`) is still unused: the Day 4 GitHub App setup is human-only.
+
+Earlier status, kept for the record: PARTIAL. The first trace (#10 → PR #14, below) stepped around the
+human tax gate. The second, #36 → PR #37, skipped gate B (the agent session lacked the approval to run
+the CLI). Neither ticket used Codebase Wisdom.
 
 ## Diagram
 
@@ -168,3 +172,27 @@ on the current head, so a stricter run would re-request the review after the mer
 
 Compared with the first trace: the human gate (E) was not stepped around this time, and the human
 merged. What is left for DONE: run gate B (local `qodo review`) on the next ticket before its PR.
+
+## Update 2026-12-03: third trace, ticket #74 -> PR #76
+
+Run 2026-12-03 05:28–05:46 UTC by the agent, on purpose as a full pass through the diagram. Nothing
+was skipped or stepped around.
+
+| Step in the diagram     | What happened (verified)                                                                                                                                                                                                                                                                                                                                                                                                                     | Mark           |
+| ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------- |
+| Ticket                  | `pnpm coverage` (9/1144 covered) then `pnpm rules-to-issues --apply --limit 1` → "411 uncovered fatal rules, 1 already have an issue, creating 1" → [#74](https://github.com/LSUDOKO/wright/issues/74) "BR-08 An Invoice shall contain the Seller postal address." (labels `rule`, `needs-triage`)                                                                                                                                           | used           |
+| Codebase Wisdom         | `qodo-codebase-wisdom` skill (Qodo CLI 2.9.1): `qodo read pull-request similar` found #37, #41–#43 as prior art; `pull-request details` on #37 gave the pattern and its gap (no local review). Work order posted before coding: [#74 comment](https://github.com/LSUDOKO/wright/issues/74#issuecomment-7368902799)                                                                                                                           | used           |
+| ready-for-agent trigger | not used: the agent was started from the local CLI; the Actions trigger needs the token secret and the Claude GitHub App (day-04.md)                                                                                                                                                                                                                                                                                                         | **PLANNED**    |
+| Implementation + Gate A | branch `rule/br-08-seller-postal-address`: fixtures, `sellerAddressInvoice()`, property + negative tests, `// BR-08` comment. `pnpm lint`, `typecheck`, `format:check` pass; `pnpm test` → `Tests 100 passed (100)`; `pnpm oracle` → `fixtures/rules/BR-08/invalid.xml app=[BR-08] oracle=[BR-08] xsd=Y`, `29 documents, 0 problem(s)`                                                                                                       | used           |
+| Gate B (local review)   | before any commit: `src/ubl/*` and `fixtures/rules/BR-08/*` staged, CHANGELOG and coverage unstaged; `qodo review --target main --ticket <#74 URL> --context-file ctx.json`. Round 1 (op `97646309`, full, coverage complete): 1 finding `06681dcd` informational "CHANGELOG overstates the BR-08 property test's input coverage", valid, fixed. Round 2 (op `efca8b75`, incremental): `introduced [] · resolved [06681dcd] · still_open []` | used           |
+| Commit + PR             | `275dc12` (no Claude attribution), [PR #76](https://github.com/LSUDOKO/wright/pull/76): `Closes #74`, rule text, real test and oracle output, Qodo status, "AI-written / human-decided"                                                                                                                                                                                                                                                      | used           |
+| Gate C                  | on head `275dc12`: `ci`, `lint, types, tests, build, e2e`, `validator oracle (KoSIT) agreement`, `tax-guard`, CodeQL, GitGuardian all pass ([ci run 47044569170](https://github.com/LSUDOKO/wright/actions/runs/47044569170))                                                                                                                                                                                                                | used           |
+| Gate D (hosted review)  | `qodo read pr-review-session findings --pr-url …/pull/76 --json` (Review Resolver skill): run 2283192, `completed`, `review_complete: true`, `commit_sha` 275dc12 = head, **0 findings**. Qodo workflow "Auto-approve low-risk PRs" approved the PR                                                                                                                                                                                          | used           |
+| Gate E (tax)            | no `src/tax/**` change; `tax-guard` passed without a label                                                                                                                                                                                                                                                                                                                                                                                   | not applicable |
+| Merge                   | not merged by the agent; waits for the human                                                                                                                                                                                                                                                                                                                                                                                                 | human step     |
+
+Compared with the second trace: gate B ran, and it ran in the place the diagram puts it, on the
+uncommitted change before the first commit. Codebase Wisdom was used before coding, and gate D
+covers the exact head. The one finding was small (a claim in the CHANGELOG that the test did not
+support), but it is the kind the factory exists to catch: a statement about verification that the
+verification does not back.
