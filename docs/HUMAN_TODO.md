@@ -29,7 +29,7 @@ from an up-to-date `main`, then open `/`, `/new` and `/validate`.
 7b. **Open Qodo finding on `src/tax/breakdown.ts` (found on #49):** "Yen invoices can charge the
 wrong VAT". VAT is rounded to the currency exponent (0 for JPY) where BR-CO-17 asks for two
 decimals. It is under the protected path, so it needs your decision and the `tax-approved`
-label. Listed in README → "Measured, not claimed" and in [day-11.md](evidence/day-11.md).
+label. Listed in README → "By the numbers" (docs/img/charts/README.md) and in [day-11.md](evidence/day-11.md).
 
 ## Review my decisions
 
