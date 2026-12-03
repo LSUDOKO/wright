@@ -1,0 +1,431 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ticket to main: the five gates</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Outfit", system-ui, sans-serif;
+        background: #f4f1ea;
+        color: #14182a;
+        padding: 2.5rem 2rem;
+      }
+      .frame {
+        max-width: 1240px;
+        margin: 0 auto;
+        padding: 24px;
+        background: #f4f1ea;
+      }
+      .diagram-container {
+        width: 100%;
+        overflow-x: auto;
+      }
+      .eyebrow {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 0.7rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #4a5068;
+        margin-bottom: 0.5rem;
+      }
+      h1 {
+        font-weight: 700;
+        font-size: 2rem;
+        letter-spacing: -0.02em;
+        margin-bottom: 1.25rem;
+      }
+      h1 em {
+        font-style: normal;
+        background: #e0a82e;
+        padding: 0 0.2em;
+      }
+      svg {
+        width: 100%;
+        min-width: 1180px;
+        display: block;
+      }
+      @media print {
+        .diagram-container {
+          overflow-x: visible;
+        }
+        svg {
+          min-width: 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <p class="eyebrow">Flowchart · Invoicewright factory</p>
+      <h1>From ticket to <em>main</em>: five gates, then a human merges</h1>
+      <div class="diagram-container">
+        <svg
+          id="diagram"
+          viewBox="0 0 1180 460"
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          aria-labelledby="gates-title gates-desc"
+        >
+          <title id="gates-title">Ticket to main: the five gates</title>
+          <desc id="gates-desc">
+            A rule ticket goes to Claude Code, then through local checks, a local Qodo review, CI, the Qodo PR
+            review and, for tax code only, a human tax approval, before a human merges it; any red gate sends
+            the work back to the agent.
+          </desc>
+          <defs>
+            <marker id="g-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+              <polygon points="0 0, 8 3, 0 6" fill="#4a5068" />
+            </marker>
+            <marker id="g-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+              <polygon points="0 0, 8 3, 0 6" fill="#2f5bd3" />
+            </marker>
+            <marker id="g-arrow-back" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+              <polygon points="0 0, 8 3, 0 6" fill="#b4462e" />
+            </marker>
+          </defs>
+          <rect width="100%" height="100%" fill="#f4f1ea" />
+
+          <!-- ARROWS FIRST -->
+          <g fill="none" stroke-width="1.5">
+            <!-- forward path, row 1 -->
+            <line x1="208" y1="132" x2="262" y2="132" stroke="#4a5068" marker-end="url(#g-arrow)" />
+            <line x1="432" y1="132" x2="486" y2="132" stroke="#4a5068" marker-end="url(#g-arrow)" />
+            <line x1="656" y1="132" x2="710" y2="132" stroke="#4a5068" marker-end="url(#g-arrow)" />
+            <line x1="880" y1="132" x2="934" y2="132" stroke="#4a5068" marker-end="url(#g-arrow)" />
+            <!-- C down to D -->
+            <line x1="1020" y1="168" x2="1020" y2="274" stroke="#4a5068" marker-end="url(#g-arrow)" />
+            <!-- row 2, right to left -->
+            <line x1="936" y1="312" x2="882" y2="312" stroke="#4a5068" marker-end="url(#g-arrow)" />
+            <line x1="712" y1="312" x2="658" y2="312" stroke="#2f5bd3" marker-end="url(#g-arrow-accent)" />
+            <line x1="488" y1="312" x2="434" y2="312" stroke="#2f5bd3" marker-end="url(#g-arrow-accent)" />
+
+            <!-- rework rail: any red gate back to the agent -->
+            <g stroke="#b4462e" stroke-dasharray="5,4">
+              <line x1="572" y1="96" x2="572" y2="60" />
+              <line x1="796" y1="96" x2="796" y2="60" />
+              <line x1="1020" y1="96" x2="1020" y2="60" />
+              <path
+                d="M1104 312 H1140 Q1148 312 1148 304 V68 Q1148 60 1140 60 H356 Q348 60 348 68 V94"
+                marker-end="url(#g-arrow-back)"
+              />
+            </g>
+          </g>
+
+          <!-- arrow labels (masked, beside their strokes) -->
+          <rect x="404" y="30" width="116" height="16" fill="#f4f1ea" />
+          <text
+            x="462"
+            y="42"
+            text-anchor="middle"
+            font-family="JetBrains Mono, monospace"
+            font-size="10"
+            letter-spacing="0.08em"
+            fill="#b4462e"
+          >
+            RED OR FINDING
+          </text>
+          <rect x="1030" y="214" width="60" height="16" fill="#f4f1ea" />
+          <text
+            x="1034"
+            y="226"
+            font-family="JetBrains Mono, monospace"
+            font-size="10"
+            letter-spacing="0.08em"
+            fill="#4a5068"
+          >
+            PR OPEN
+          </text>
+
+          <!-- NODES -->
+          <g font-family="Outfit, sans-serif">
+            <!-- Ticket -->
+            <rect
+              x="40"
+              y="96"
+              width="168"
+              height="72"
+              rx="6"
+              fill="#fbf3dd"
+              stroke="#e0a82e"
+              stroke-width="1.5"
+            />
+            <rect x="52" y="104" width="62" height="14" rx="2" fill="#e0a82e" />
+            <text
+              x="83"
+              y="114"
+              text-anchor="middle"
+              font-family="JetBrains Mono, monospace"
+              font-size="9"
+              fill="#14182a"
+            >
+              BACKLOG
+            </text>
+            <text x="52" y="138" font-size="15" font-weight="600" fill="#14182a">Rule ticket</text>
+            <text x="52" y="156" font-family="JetBrains Mono, monospace" font-size="10" fill="#4a5068">
+              one official rule ID
+            </text>
+
+            <!-- Agent -->
+            <rect
+              x="264"
+              y="96"
+              width="168"
+              height="72"
+              rx="6"
+              fill="#ffffff"
+              stroke="#14182a"
+              stroke-width="1.2"
+            />
+            <rect x="276" y="104" width="48" height="14" rx="2" fill="#14182a" />
+            <text
+              x="300"
+              y="114"
+              text-anchor="middle"
+              font-family="JetBrains Mono, monospace"
+              font-size="9"
+              fill="#f4f1ea"
+            >
+              AGENT
+            </text>
+            <text x="276" y="138" font-size="15" font-weight="600" fill="#14182a">Claude Code</text>
+            <text x="276" y="156" font-family="JetBrains Mono, monospace" font-size="10" fill="#4a5068">
+              one branch per ticket
+            </text>
+
+            <!-- Gate A -->
+            <rect
+              x="488"
+              y="96"
+              width="168"
+              height="72"
+              rx="6"
+              fill="#ffffff"
+              stroke="#14182a"
+              stroke-width="1.2"
+            />
+            <rect x="500" y="104" width="52" height="14" rx="2" fill="none" stroke="#14182a" />
+            <text
+              x="526"
+              y="114"
+              text-anchor="middle"
+              font-family="JetBrains Mono, monospace"
+              font-size="9"
+              fill="#14182a"
+            >
+              GATE A
+            </text>
+            <text x="500" y="138" font-size="15" font-weight="600" fill="#14182a">Local checks</text>
+            <text x="500" y="156" font-family="JetBrains Mono, monospace" font-size="10" fill="#4a5068">
+              tests · pnpm oracle
+            </text>
+
+            <!-- Gate B -->
+            <rect
+              x="712"
+              y="96"
+              width="168"
+              height="72"
+              rx="6"
+              fill="#ffffff"
+              stroke="#14182a"
+              stroke-width="1.2"
+            />
+            <rect x="724" y="104" width="52" height="14" rx="2" fill="none" stroke="#14182a" />
+            <text
+              x="750"
+              y="114"
+              text-anchor="middle"
+              font-family="JetBrains Mono, monospace"
+              font-size="9"
+              fill="#14182a"
+            >
+              GATE B
+            </text>
+            <text x="724" y="138" font-size="15" font-weight="600" fill="#14182a">Local Qodo review</text>
+            <text x="724" y="156" font-family="JetBrains Mono, monospace" font-size="10" fill="#4a5068">
+              staged + unstaged
+            </text>
+
+            <!-- Gate C -->
+            <rect
+              x="936"
+              y="96"
+              width="168"
+              height="72"
+              rx="6"
+              fill="#ffffff"
+              stroke="#14182a"
+              stroke-width="1.2"
+            />
+            <rect x="948" y="104" width="52" height="14" rx="2" fill="none" stroke="#14182a" />
+            <text
+              x="974"
+              y="114"
+              text-anchor="middle"
+              font-family="JetBrains Mono, monospace"
+              font-size="9"
+              fill="#14182a"
+            >
+              GATE C
+            </text>
+            <text x="948" y="138" font-size="15" font-weight="600" fill="#14182a">CI on the PR</text>
+            <text x="948" y="156" font-family="JetBrains Mono, monospace" font-size="10" fill="#4a5068">
+              e2e · KoSIT · CodeQL
+            </text>
+
+            <!-- Gate D -->
+            <rect
+              x="936"
+              y="276"
+              width="168"
+              height="72"
+              rx="6"
+              fill="#ffffff"
+              stroke="#14182a"
+              stroke-width="1.2"
+            />
+            <rect x="948" y="284" width="52" height="14" rx="2" fill="none" stroke="#14182a" />
+            <text
+              x="974"
+              y="294"
+              text-anchor="middle"
+              font-family="JetBrains Mono, monospace"
+              font-size="9"
+              fill="#14182a"
+            >
+              GATE D
+            </text>
+            <text x="948" y="318" font-size="15" font-weight="600" fill="#14182a">Qodo PR review</text>
+            <text x="948" y="336" font-family="JetBrains Mono, monospace" font-size="10" fill="#4a5068">
+              0 High/Medium at head
+            </text>
+
+            <!-- Gate E -->
+            <rect
+              x="712"
+              y="276"
+              width="168"
+              height="72"
+              rx="6"
+              fill="#ffffff"
+              stroke="#e0a82e"
+              stroke-width="1.5"
+              stroke-dasharray="6,3"
+            />
+            <rect x="724" y="284" width="52" height="14" rx="2" fill="#e0a82e" />
+            <text
+              x="750"
+              y="294"
+              text-anchor="middle"
+              font-family="JetBrains Mono, monospace"
+              font-size="9"
+              fill="#14182a"
+            >
+              GATE E
+            </text>
+            <text x="724" y="318" font-size="15" font-weight="600" fill="#14182a">Tax approval</text>
+            <text x="724" y="336" font-family="JetBrains Mono, monospace" font-size="10" fill="#4a5068">
+              src/tax/** only
+            </text>
+
+            <!-- Human merge (focal) -->
+            <rect
+              x="488"
+              y="276"
+              width="168"
+              height="72"
+              rx="6"
+              fill="#2f5bd3"
+              stroke="#2f5bd3"
+              stroke-width="1.5"
+            />
+            <rect x="500" y="284" width="52" height="14" rx="2" fill="#f4f1ea" />
+            <text
+              x="526"
+              y="294"
+              text-anchor="middle"
+              font-family="JetBrains Mono, monospace"
+              font-size="9"
+              fill="#2f5bd3"
+            >
+              HUMAN
+            </text>
+            <text x="500" y="318" font-size="15" font-weight="600" fill="#ffffff">Merge</text>
+            <text x="500" y="336" font-family="JetBrains Mono, monospace" font-size="10" fill="#dbe4fb">
+              agents never merge
+            </text>
+
+            <!-- main -->
+            <rect
+              x="264"
+              y="276"
+              width="168"
+              height="72"
+              rx="6"
+              fill="#ffffff"
+              stroke="#2f5bd3"
+              stroke-width="1.5"
+            />
+            <rect x="276" y="284" width="44" height="14" rx="2" fill="none" stroke="#2f5bd3" />
+            <text
+              x="298"
+              y="294"
+              text-anchor="middle"
+              font-family="JetBrains Mono, monospace"
+              font-size="9"
+              fill="#2f5bd3"
+            >
+              MAIN
+            </text>
+            <text x="276" y="318" font-size="15" font-weight="600" fill="#14182a">main, deployed</text>
+            <text x="276" y="336" font-family="JetBrains Mono, monospace" font-size="10" fill="#4a5068">
+              Vercel · AWS Lambda
+            </text>
+          </g>
+
+          <!-- LEGEND STRIP -->
+          <line x1="40" y1="392" x2="1140" y2="392" stroke="#14182a" stroke-opacity="0.15" />
+          <g font-family="JetBrains Mono, monospace" font-size="10" fill="#4a5068">
+            <rect x="40" y="412" width="16" height="12" rx="2" fill="#ffffff" stroke="#14182a" />
+            <text x="64" y="422">automated gate</text>
+            <rect
+              x="196"
+              y="412"
+              width="16"
+              height="12"
+              rx="2"
+              fill="#ffffff"
+              stroke="#e0a82e"
+              stroke-dasharray="4,2"
+            />
+            <text x="220" y="422">human gate, protected path only</text>
+            <rect x="452" y="412" width="16" height="12" rx="2" fill="#2f5bd3" />
+            <text x="476" y="422">human decision</text>
+            <line
+              x1="612"
+              y1="418"
+              x2="644"
+              y2="418"
+              stroke="#b4462e"
+              stroke-width="1.5"
+              stroke-dasharray="5,4"
+            />
+            <text x="652" y="422">rework: back to the agent</text>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </body>
+</html>
