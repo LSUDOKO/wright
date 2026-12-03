@@ -24,7 +24,7 @@ rounded up: PARTIAL and INCOMPLETE say what is missing and why.
 | [15](day-15.md)   | Show your factory                  | DONE: [published on X](https://x.com/_arpit1/status/2128349637774123420)                                 |
 | [16](day-16.md)   | Scan the repo with Arnica          | DONE: scanned via org fork; SAST fixes merged in PR #44                                                  |
 | [17](day-17.md)   | What did the agent decide?         | DONE: Agent Session Review of PR #14; the rounding-mode decision checked and accepted                    |
-| [18](day-18.md)   | Turn a red build into feedback     | PARTIAL: `/checks` posted; Qodo says deprecated                                                          |
+| [18](day-18.md)   | Turn a red build into feedback     | PARTIAL: fresh red build on PR #75 fixed from the CI log; Qodo's `/checks` has no replacement            |
 | [19](day-19.md)   | What is the factory learning?      | INCOMPLETE: not on the trial licence (waived by the organiser)                                           |
 | [20](day-20.md)   | Monitor the factory's output       | DONE: deployed, scheduled run, alert sent                                                                |
 | [Final](final.md) | Finalize the factory               | DONE: fresh setup; fresh tickets #29 (blocker) and #36 (PR #37)                                          |
