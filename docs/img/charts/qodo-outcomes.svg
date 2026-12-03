@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="258" viewBox="0 0 760 258" role="img" aria-labelledby="t d" font-family="Outfit, system-ui, -apple-system, 'Segoe UI', sans-serif">
+  <title id="t">Qodo findings: 118 of 147 fixed</title>
+  <desc id="d">147 findings on 25 PRs, by Qodo's action level. Action required: 24 of 28 fixed.</desc>
+  <rect width="760" height="258" rx="14" fill="#f3f2ee"/>
+  <text x="28" y="40" font-size="20" font-weight="700" fill="#111111">Qodo findings: 118 of 147 fixed</text>
+  <text x="28" y="62" font-size="13" fill="#55534d">147 findings on 25 PRs, by Qodo's action level. Action required: 24 of 28 fixed.</text>
+  <rect x="218" y="82" width="12" height="12" rx="3" fill="#2f5bd3"/>
+  <text x="236" y="92" font-size="13" fill="#111111">fixed (implemented)</text>
+  <rect x="394.8" y="82" width="12" height="12" rx="3" fill="#e0a82e"/>
+  <text x="412.8" y="92" font-size="13" fill="#111111">open</text>
+  <rect x="463.6" y="82" width="12" height="12" rx="3" fill="#9a9890"/>
+  <text x="481.6" y="92" font-size="13" fill="#111111">raised after merge or outdated</text>
+  <text x="208" y="126" font-size="13" text-anchor="end" fill="#111111">Action required</text>
+  <rect x="218.0" y="110" width="114.8" height="22" rx="4" fill="#2f5bd3"><title>Action required: 24 fixed (implemented)</title></rect>
+  <rect x="334.8" y="110" width="2.9" height="22" rx="4" fill="#e0a82e"><title>Action required: 1 open</title></rect>
+  <rect x="339.6" y="110" width="14.6" height="22" rx="4" fill="#9a9890"><title>Action required: 3 raised after merge or outdated</title></rect>
+  <text x="362.2" y="126" font-size="13" font-weight="600" fill="#111111">28</text>
+  <text x="208" y="162" font-size="13" text-anchor="end" fill="#111111">Remediation recommended</text>
+  <rect x="218.0" y="146" width="392.1" height="22" rx="4" fill="#2f5bd3"><title>Remediation recommended: 81 fixed (implemented)</title></rect>
+  <rect x="612.1" y="146" width="46.7" height="22" rx="4" fill="#e0a82e"><title>Remediation recommended: 10 open</title></rect>
+  <rect x="660.8" y="146" width="29.2" height="22" rx="4" fill="#9a9890"><title>Remediation recommended: 6 raised after merge or outdated</title></rect>
+  <text x="698.0" y="162" font-size="13" font-weight="600" fill="#111111">97</text>
+  <text x="208" y="198" font-size="13" text-anchor="end" fill="#111111">Informational</text>
+  <rect x="218.0" y="182" width="61.3" height="22" rx="4" fill="#2f5bd3"><title>Informational: 13 fixed (implemented)</title></rect>
+  <rect x="281.3" y="182" width="32.1" height="22" rx="4" fill="#e0a82e"><title>Informational: 7 open</title></rect>
+  <rect x="315.3" y="182" width="9.7" height="22" rx="4" fill="#9a9890"><title>Informational: 2 raised after merge or outdated</title></rect>
+  <text x="333.1" y="198" font-size="13" font-weight="600" fill="#111111">22</text>
+
+  <text x="28" y="242" font-size="11" fill="#55534d">Source: Qodo CLI, qodo read pr-review-session findings, every non-Dependabot PR, 2026-12-03</text>
+</svg>

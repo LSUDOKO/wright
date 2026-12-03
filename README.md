@@ -2,7 +2,7 @@
 
 ![Invoicewright: e-invoices built by agents, approved by the official validator](docs/img/banner.png)
 
-**[Demo video (3 min 14 s)](https://youtu.be/AwHnE09rEjU)** · **[Post on X](https://x.com/_arpit1/status/2128349637774123420)** · **[Live app](https://invoicewright.vercel.app)** · **[For judges](JUDGES.md)** · **[Evidence, day by day](docs/evidence/README.md)** · **[Quality gate](docs/factory/quality-gate.md)** · **[Agent rules](AGENTS.md)**
+**[Demo video (3 min 14 s)](https://youtu.be/AwHnE09rEjU)** · **[Post on X](https://x.com/_arpit1/status/2128349637774123420)** · **[Live app](https://invoicewright.vercel.app)** · **[For judges](JUDGES.md)** · **[Day by day](#the-20-challenges-day-by-day)** · **[By the numbers](#by-the-numbers)** · **[Quality gate](docs/factory/quality-gate.md)** · **[Agent rules](AGENTS.md)**
 
 [![CI](https://github.com/LSUDOKO/wright/actions/workflows/ci.yml/badge.svg)](https://github.com/LSUDOKO/wright/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/LSUDOKO/wright/actions/workflows/codeql.yml/badge.svg)](https://github.com/LSUDOKO/wright/actions/workflows/codeql.yml)
@@ -141,27 +141,71 @@ enforces the same rule on GitHub.
 
 Severity mapping and triage rules: [docs/factory/quality-gate.md](docs/factory/quality-gate.md).
 
-## Measured, not claimed
+## By the numbers
 
-Numbers read from GitHub, the Qodo CLI and local runs on 2026-12-02. How to reproduce each one:
-[JUDGES.md](JUDGES.md).
+![Invoicewright by the numbers: 97 unit and property tests, 118 of 147 Qodo findings fixed, 49 PRs merged, 177 of 201 CI runs green, 9 of 1,144 official rules with a fixture](docs/img/charts/headline.svg)
 
-| What                            | Number                                                                                                    |
-| ------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Qodo findings on shipped PRs    | **120** on 20 PRs: **108 implemented (90 %)**, 11 open, 1 outdated                                        |
-| Qodo `action_required` findings | **21 of 21** implemented on shipped PRs                                                                   |
-| Unit + property tests           | **83** passing (Vitest + fast-check)                                                                      |
-| End-to-end tests                | **13** passing (Playwright), including axe WCAG 2.1 A/AA on every page                                    |
-| Go API tests                    | 7 test functions, run in CI against a real Postgres                                                       |
-| Official rules with a fixture   | **9 of 1,144** (EN 16931 9/979, Peppol 0/165; 2 of the 9 are app-only). The rest is the factory's backlog |
-| Validator agreement             | `pnpm oracle`: both layers agree on every fixture and official example                                    |
+Read from Vitest, the Qodo CLI, GitHub and `pnpm coverage` on 2026-12-03. Each chart is drawn by
+`factory/scripts/charts.ts` from saved command output; the commands, the data and a table for
+every chart are in [docs/img/charts/README.md](docs/img/charts/README.md).
 
-The 11 open findings are 6 informational ones and 5 the maintainer kept open on purpose: the
-in-memory draft fallback when localStorage is blocked (#18), and four findings on the first PR (#2)
-about the `ci` aggregate check and the tax approval label. PR #49, a closed re-review experiment on
-the code of PR #14, is left out of the totals; its one `action_required` finding, "Yen invoices can
-charge the wrong VAT" (`src/tax/breakdown.ts`), is under the protected path and waits for the
-maintainer.
+![Qodo findings by action level: 118 of 147 fixed; action required 24 of 28 fixed](docs/img/charts/qodo-outcomes.svg)
+
+Qodo raised 147 findings on 25 pull requests. 118 were fixed and marked implemented; 24 of the 28
+action-required findings were fixed.
+
+![Qodo findings by category: Correctness 85, Reliability 27, Security 18, Maintainability 7, Observability 6, Performance 2, Testability 2](docs/img/charts/qodo-categories.svg)
+
+85 of the 147 findings are in Qodo's Correctness category.
+
+![Qodo findings per pull request, from PR 2 to PR 70](docs/img/charts/qodo-per-pr.svg)
+
+The first PRs drew the most findings (28 on #2, 16 on #14); most later PRs drew fewer than ten.
+The grey bars on #65 and #66 are findings Qodo finished after the merge.
+
+![49 pull requests merged, by Conventional Commit type](docs/img/charts/prs-merged.svg)
+
+49 pull requests merged: 38 from the maintainer and the agent, 11 Dependabot updates.
+
+Also measured:
+
+| What                   | Number                                                                      |
+| ---------------------- | --------------------------------------------------------------------------- |
+| End-to-end tests       | **14** (Playwright), including axe WCAG 2.1 A/AA on every page              |
+| Go API tests           | 7 test functions, run in CI against a real Postgres                         |
+| Official rules covered | EN 16931 9/979, Peppol 0/165; 2 of the 9 are app-only. The rest is backlog  |
+| Validator agreement    | `pnpm oracle`: both layers agree on every fixture and official example (CI) |
+
+How to reproduce each claim: [JUDGES.md](JUDGES.md).
+
+## The 20 challenges, day by day
+
+One row per challenge day of the hackathon. Each evidence file shows exactly what was done, and for a
+partial day, what is missing and why.
+
+| Day   | Challenge                          | Status                                                                         | Main deliverable                                                                                                                                                                                                                                | Evidence                             | Discussion reply                                                                                                     |
+| ----- | ---------------------------------- | ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| D1    | Your factory's first delivery      | ✅ Done                                                                        | [PR #11](https://github.com/LSUDOKO/wright/pull/11): check any invoice by rule ID; Qodo's 5 findings fixed, including a stale verdict after editing                                                                                             | [day-01.md](docs/evidence/day-01.md) | [reply](https://github.com/qodo-hackathon/software-factory-hackathon/discussions/2#discussioncomment-20098978)       |
+| D2    | Your factory, your rules           | ✅ Done                                                                        | [AGENTS.md](AGENTS.md) house rules (integer money, one rounding place, cite the rule) saved as Qodo rules                                                                                                                                       | [day-02.md](docs/evidence/day-02.md) | [reply](https://github.com/qodo-hackathon/software-factory-hackathon/discussions/4#discussioncomment-20098986)       |
+| D3    | Connect the factory to the backlog | ✅ Done                                                                        | GitHub Issues to PRs [#11](https://github.com/LSUDOKO/wright/pull/11), [#14](https://github.com/LSUDOKO/wright/pull/14), [#16](https://github.com/LSUDOKO/wright/pull/16), each closing its ticket                                              | [day-03.md](docs/evidence/day-03.md) | [reply](https://github.com/qodo-hackathon/software-factory-hackathon/discussions/5#discussioncomment-20098997)       |
+| D4    | Automate the first job             | 🟡 Partial: the Actions trigger needs a token secret and the Claude GitHub App | [`agent.yml`](.github/workflows/agent.yml) on `main`; the same prompt run locally on fresh tickets ([#36](https://github.com/LSUDOKO/wright/issues/36) → [PR #37](https://github.com/LSUDOKO/wright/pull/37))                                   | [day-04.md](docs/evidence/day-04.md) | [reply](https://github.com/qodo-hackathon/software-factory-hackathon/discussions/6#discussioncomment-20099193)       |
+| D5    | Make the factory self-improve      | ✅ Done                                                                        | Rule "a verdict belongs to its document": AGENTS.md rule 6 ([#47](https://github.com/LSUDOKO/wright/pull/47)) and an active Qodo rule                                                                                                           | [day-05.md](docs/evidence/day-05.md) | [reply](https://github.com/qodo-hackathon/software-factory-hackathon/discussions/7#discussioncomment-20099199)       |
+| D6    | Ask your codebase before you build | ✅ Done                                                                        | Codebase Wisdom rewrote the work order on [#19](https://github.com/LSUDOKO/wright/issues/19) before coding                                                                                                                                      | [day-06.md](docs/evidence/day-06.md) | [reply](https://github.com/qodo-hackathon/software-factory-hackathon/discussions/8#discussioncomment-20099003)       |
+| D7    | Close the feedback loop            | ✅ Done                                                                        | Review Resolver loop on [PR #70](https://github.com/LSUDOKO/wright/pull/70): 6 findings fixed, Qodo re-review on `9a344fb` with 0 open                                                                                                          | [day-07.md](docs/evidence/day-07.md) | [reply](https://github.com/qodo-hackathon/software-factory-hackathon/discussions/9#discussioncomment-20099208)       |
+| D8    | Review before you commit           | ✅ Done                                                                        | Local Qodo review of an uncommitted code change; finding `ef62d8fe` fixed, re-review clean, then commit `9a344fb`                                                                                                                               | [day-08.md](docs/evidence/day-08.md) | [reply](https://github.com/qodo-hackathon/software-factory-hackathon/discussions/10#discussioncomment-20099210)      |
+| D9    | Set up quality gates               | ✅ Done                                                                        | [quality-gate.md](docs/factory/quality-gate.md) with the Qodo severity mapping the factory reads                                                                                                                                                | [day-09.md](docs/evidence/day-09.md) | [reply](https://github.com/qodo-hackathon/software-factory-hackathon/discussions/11#discussioncomment-20099012)      |
+| D10   | Factory with verification          | 🟡 Partial: no local Qodo review before PR #37                                 | Ticket-to-`main` flow traced on [#10](https://github.com/LSUDOKO/wright/issues/10) → [#14](https://github.com/LSUDOKO/wright/pull/14) and [#36](https://github.com/LSUDOKO/wright/issues/36) → [#37](https://github.com/LSUDOKO/wright/pull/37) | [day-10.md](docs/evidence/day-10.md) | [reply](https://github.com/qodo-hackathon/software-factory-hackathon/discussions/12#discussioncomment-20099225)      |
+| D11   | Make the reviewer yours            | ✅ Done                                                                        | Repo-scoped review instructions; re-review [PR #49](https://github.com/LSUDOKO/wright/pull/49) of #14 found 2 real bugs, fixed in [#52](https://github.com/LSUDOKO/wright/pull/52) and [#53](https://github.com/LSUDOKO/wright/pull/53)         | [day-11.md](docs/evidence/day-11.md) | [reply](https://github.com/qodo-hackathon/software-factory-hackathon/discussions/13#discussioncomment-20099020)      |
+| D12   | Give the factory the full picture  | ✅ Done                                                                        | Ticket, rules and code in one Qodo review ([#10](https://github.com/LSUDOKO/wright/issues/10) → [#14](https://github.com/LSUDOKO/wright/pull/14))                                                                                               | [day-12.md](docs/evidence/day-12.md) | [reply](https://github.com/qodo-hackathon/software-factory-hackathon/discussions/14#discussioncomment-20099027)      |
+| D13   | Teach the factory a new skill      | ✅ Done                                                                        | [`validate-invoice` skill](.claude/skills/validate-invoice/SKILL.md), used in a fresh headless session                                                                                                                                          | [day-13.md](docs/evidence/day-13.md) | [reply](https://github.com/qodo-hackathon/software-factory-hackathon/discussions/15#discussioncomment-20099034)      |
+| D14   | Quality gate as a workflow         | ✅ Done                                                                        | Qodo workflow and `src/tax/**` approval guard; both written predictions held                                                                                                                                                                    | [day-14.md](docs/evidence/day-14.md) | [reply](https://github.com/qodo-hackathon/software-factory-hackathon/discussions/16#discussioncomment-20099040)      |
+| D15   | Show your factory                  | ✅ Done                                                                        | [Public post on X](https://x.com/_arpit1/status/2128349637774123420) with the demo video                                                                                                                                                        | [day-15.md](docs/evidence/day-15.md) | [reply](https://github.com/qodo-hackathon/software-factory-hackathon/discussions/17#discussioncomment-20099030)      |
+| D16   | Scan the repo with Arnica          | ✅ Done                                                                        | Arnica scan: 0 secrets, 0 IaC findings, 6 SAST findings triaged (fixes in [#44](https://github.com/LSUDOKO/wright/pull/44)), 42 licence rows listed for a human decision                                                                        | [day-16.md](docs/evidence/day-16.md) | [reply](https://github.com/qodo-hackathon/software-factory-hackathon/discussions/18#discussioncomment-20099158)      |
+| D17   | What did the agent decide?         | ⬜ Not done: Agent Session Review was not available in this setup              | Preparation only                                                                                                                                                                                                                                | [day-17.md](docs/evidence/day-17.md) | [reply](https://github.com/qodo-hackathon/software-factory-hackathon/discussions/19#discussioncomment-20099221)      |
+| D18   | Turn a red build into feedback     | 🟡 Partial: Qodo retired `/checks` on 1 Oct                                    | Red build on [PR #2](https://github.com/LSUDOKO/wright/pull/2), read from the log, fixed, green                                                                                                                                                 | [day-18.md](docs/evidence/day-18.md) | [reply](https://github.com/qodo-hackathon/software-factory-hackathon/discussions/20#discussioncomment-20099064)      |
+| D19   | What is the factory learning?      | ✅ counted complete by the organiser (Analytics not in trial licences)         | None: Qodo Analytics is not part of the trial licence                                                                                                                                                                                           | [day-19.md](docs/evidence/day-19.md) | [reply](https://github.com/qodo-hackathon/software-factory-hackathon/discussions/21#discussioncomment-20099071)      |
+| D20   | Monitor the factory's output       | ✅ Done                                                                        | Checkly monitors on production, and a deliberate failure that sent an alert                                                                                                                                                                     | [day-20.md](docs/evidence/day-20.md) | [reply](https://github.com/qodo-hackathon/software-factory-hackathon/discussions/22#discussioncomment-20099079)      |
+| Final | Finalize the factory               | ✅ Done                                                                        | Fresh ticket [#36](https://github.com/LSUDOKO/wright/issues/36) → [PR #37](https://github.com/LSUDOKO/wright/pull/37) and a fresh-setup test                                                                                                    | [final.md](docs/evidence/final.md)   | [submission](https://github.com/qodo-hackathon/software-factory-hackathon/discussions/23#discussioncomment-20097984) |
 
 ## Where a human stepped in
 
