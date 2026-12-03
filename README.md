@@ -149,6 +149,26 @@ enforces the same rule on GitHub.
 
 Severity mapping and triage rules: [docs/factory/quality-gate.md](docs/factory/quality-gate.md).
 
+## Proof, in screenshots
+
+<sub>Real captures from 2026-12-03 (05:33–05:43 UTC); sources are listed in [docs/img/screens/README.md](docs/img/screens/README.md).</sub>
+
+| The product                                                                         |                                                                                                |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| ![Invoice editor with live totals](docs/img/screens/app-editor.png)                 | ![Editor: passes every EN 16931 and Peppol BIS 3.0 rule](docs/img/screens/app-editor-pass.png) |
+| ![Check page: invoice fails BR-CO-15](docs/img/screens/app-check-fail-br-co-15.png) | ![Saved invoices (optional sign-in)](docs/img/screens/app-account.png)                         |
+
+| The factory                                                                                           |                                                                                         |
+| ----------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| ![Ticket #36: official rule text as acceptance criteria](docs/img/screens/gh-issue36-rule-ticket.png) | ![Rule backlog: one issue per rule ID](docs/img/screens/gh-issues-rule-backlog.png)     |
+| ![PR #37 closes #36, reviewed by Qodo](docs/img/screens/gh-pr37-conversation.png)                     | ![Qodo review on PR #70: 6 findings resolved](docs/img/screens/gh-pr70-qodo-review.png) |
+| ![CI runs on main](docs/img/screens/gh-actions-ci.png)                                                | ![gh pr checks 37: all pass](docs/img/screens/term-pr37-checks.png)                     |
+
+| The checks, as run                                        |                                                                                    |
+| --------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| ![vitest: 97/97 passed](docs/img/screens/term-vitest.png) | ![pnpm oracle: 27 documents, 0 problems](docs/img/screens/term-oracle.png)         |
+| ![pnpm coverage](docs/img/screens/term-coverage.png)      | ![qodo-stats: 126 findings, 104 implemented](docs/img/screens/term-qodo-stats.png) |
+
 ## By the numbers
 
 ![Invoicewright by the numbers: 97 unit and property tests, 118 of 147 Qodo findings fixed, 49 PRs merged, 177 of 201 CI runs green, 9 of 1,144 official rules with a fixture](docs/img/charts/headline.svg)
