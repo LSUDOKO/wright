@@ -37,6 +37,11 @@ export function sellerNameInvoice(): InvoiceDoc {
   return { ...sampleInvoice(), number: "NW-2026-0006" };
 }
 
+/** Plain invoice; the builder always writes the Seller postal address (BG-5): fixtures/rules/BR-08/valid.xml. */
+export function sellerAddressInvoice(): InvoiceDoc {
+  return { ...sampleInvoice(), number: "NW-2026-0108" };
+}
+
 /** Plain invoice; the builder always writes the Specification identifier (BT-24): fixtures/rules/BR-01/valid.xml. */
 export function specificationIdInvoice(): InvoiceDoc {
   return { ...sampleInvoice(), number: "NW-2026-0101" };

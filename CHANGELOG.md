@@ -7,6 +7,12 @@ versions follow [SemVer](https://semver.org/).
 
 ### Added
 
+- BR-08 (Seller postal address, BG-5): builder-generated fixture under `fixtures/rules/BR-08/`
+  (invalid = no seller `cac:PostalAddress`, judged by both layers because UBL's XML Schema makes it
+  optional), a property test that every generated invoice and credit note, with random printable-ASCII
+  street, city and postcode values of up to 30 characters (blank included), carries exactly one seller
+  address and passes BR-08, and a test that a
+  document without one fails BR-08 (#74).
 - `JUDGES.md`: every README claim mapped to the code and a command that checks it.
 - `pnpm qodo-stats` (`factory/scripts/qodo-stats.sh`): counts Qodo findings across PRs by status
   and action level, so the README numbers can be reproduced.

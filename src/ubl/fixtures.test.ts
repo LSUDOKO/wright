@@ -9,6 +9,7 @@ import {
   invoiceTypeCodeInvoice,
   issueDateInvoice,
   multiCategoryInvoice,
+  sellerAddressInvoice,
   sellerNameInvoice,
   specificationIdInvoice,
 } from "./fixtures";
@@ -101,4 +102,19 @@ it("BR-05 fixtures: builder output, and the invalid one lacks only the Invoice c
   expect(valid.split(code)).toHaveLength(2);
   // The builder always writes a currency code, so the invalid file is hand-derived: valid minus BT-5.
   expect(readFileSync(path.join(d, "invalid.xml"), "utf8")).toBe(valid.replace(code, ""));
+});
+
+it("BR-08 fixtures: builder output, and the invalid one lacks only the seller PostalAddress", () => {
+  const d = path.join(process.cwd(), "fixtures/rules/BR-08");
+  const valid = readFileSync(path.join(d, "valid.xml"), "utf8");
+  expect(valid).toBe(buildUbl(sellerAddressInvoice()));
+  // Two addresses: the seller's comes first (AccountingSupplierParty precedes AccountingCustomerParty).
+  const address = /<cac:PostalAddress>.*?<\/cac:PostalAddress>/g;
+  const [seller, buyer] = [...valid.matchAll(address)].map((m) => m[0]);
+  expect(valid.indexOf(seller)).toBeLessThan(valid.indexOf("<cac:AccountingCustomerParty>"));
+  expect(valid.indexOf(buyer)).toBeGreaterThan(valid.indexOf("<cac:AccountingCustomerParty>"));
+  // The builder always writes the address, so the invalid file is hand-derived: valid minus BG-5.
+  const invalid = readFileSync(path.join(d, "invalid.xml"), "utf8");
+  expect(invalid).toBe(valid.replace(seller, ""));
+  expect([...invalid.matchAll(address)].map((m) => m[0])).toEqual([buyer]);
 });
