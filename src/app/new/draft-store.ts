@@ -8,6 +8,9 @@ const listeners = new Set<() => void>();
 // gone on reload) so the editor keeps working; `unsaved` marks edits storage does not hold.
 let memory: string | null | undefined;
 let unsaved = false;
+let revision = 0;
+export const getDraftRevision = () => revision;
+export const getServerRevision = () => 0;
 
 export function subscribe(cb: () => void) {
   listeners.add(cb);
@@ -16,6 +19,7 @@ export function subscribe(cb: () => void) {
     if (e.key !== KEY && e.key !== null) return;
     if (unsaved) return; // never replace edits that only exist in this tab
     memory = undefined; // another tab saved: read storage again
+    revision++;
     cb();
   };
   window.addEventListener("storage", onStorage);
@@ -74,6 +78,7 @@ export function parseDraft(raw: string | null): InvoiceDoc | null {
 }
 
 export function saveDraft(doc: InvoiceDoc | null) {
+  revision++;
   memory = doc ? JSON.stringify(doc) : null;
   try {
     if (memory) localStorage.setItem(KEY, memory);

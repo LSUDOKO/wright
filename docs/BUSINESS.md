@@ -1,23 +1,19 @@
-# Who it is for and why it can matter
+# Founder task and business value
 
-## The user
+## User and task
 
-Freelancers and small businesses in countries that are making structured e-invoices mandatory
-(sources in [research/facts.md](research/facts.md)). They need an invoice that passes the
-receiver's checks the first time, and a plain answer when it does not.
+An early-stage founder with an agreed B2B engagement needs to turn scope, quantities and prices into an invoice. Invoicewright reduces repetitive transcription while keeping customer verification, commercial interpretation and VAT treatment with the founder.
 
-## What is different
+## What is delivered
 
-- **Rule IDs, not "invalid".** Every failure names the official rule and quotes its text.
-- **The official rules, twice.** The app runs the official Schematron, and CI checks it against
-  the KoSIT reference validator on every change.
-- **Free and anonymous to start.** No account is needed to create or check an invoice.
+- Commercial-field proposals with exact source quotes, staged before any draft change.
+- A visible challenge/reject/apply checkpoint and human-supplied VAT.
+- Existing exact-money calculations and pinned official business-rule validation.
+- Explicit approval before local XML/PDF/review exports; edits revoke approval.
+- A no-account manual/sample route and optional genuine Free-plan inference.
 
-## Possible model (not built)
+## Evidence and limits
 
-- Free: create and check invoices in the browser, as today.
-- Paid: saved invoices, numbering and customer lists, and sending over Peppol through an access
-  point partner.
-- For accountants and software vendors: the validation API (`POST /api/validate`) as a service.
+The README contains a reasoned 15-to-10-minute estimate, not measured founder results, and a matched-task measurement protocol. Accuracy, review effort and failed attempts must be included when evaluating business value. No tax/legal certification, identity verification or invoice sending is claimed.
 
-None of the paid parts exist yet; see [ROADMAP.md](ROADMAP.md). This is not legal or tax advice.
+This submission has no required paid runtime or paid product tier. Optional account infrastructure and future sending/storage services are separate from the founder-agent task.
