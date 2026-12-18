@@ -1,53 +1,86 @@
-import { MAX_PROMPT_CHARS, SYSTEM_PROMPT, parsePatch } from "@/ai/draft";
+import { MAX_PROMPT_CHARS, SYSTEM_PROMPT, parseProposal } from "@/ai/draft";
 
 export const runtime = "nodejs";
 
 const GROQ_URL = "https://api.groq.com/openai/v1/chat/completions";
-
-// ponytail: per-instance limits, reset on cold start; move to a shared store if abuse shows up.
-// The site-wide cap bounds Groq spend even if a client rotates the address it appears from.
-const WINDOW_MS = 60_000;
-const MAX_PER_CLIENT = 10;
-const MAX_PER_SITE = 120;
-const hits = new Map<string, number[]>();
-let site: number[] = [];
+const MODELS = new Set(["openai/gpt-oss-20b", "openai/gpt-oss-120b"]);
+let minute: number[] = [];
+let day: number[] = [];
+const clients = new Map<string, number>();
 
 function limited(ip: string): boolean {
   const now = Date.now();
-  const fresh = (ts: number[]) => ts.filter((t) => now - t < WINDOW_MS);
-  site = fresh(site);
-  if (site.length >= MAX_PER_SITE) return true;
-  if (hits.size > 5000) for (const [k, ts] of hits) if (!fresh(ts).length) hits.delete(k);
-  const recent = fresh(hits.get(ip) ?? []);
-  if (recent.length >= MAX_PER_CLIENT) return true;
-  recent.push(now);
-  hits.set(ip, recent);
-  site.push(now);
+  minute = minute.filter((t) => now - t < 60_000);
+  day = day.filter((t) => now - t < 86_400_000);
+  if (minute.length >= 2 || day.length >= 75 || now - (clients.get(ip) ?? 0) < 60_000) return true;
+  for (const [key, time] of clients) if (now - time >= 60_000) clients.delete(key);
+  clients.set(ip, now);
+  minute.push(now);
+  day.push(now);
   return false;
 }
 
-const fail = (status: number, error: string) => Response.json({ ok: false, error }, { status });
+const fail = (status: number, error: string) =>
+  Response.json(
+    { ok: false, error },
+    {
+      status,
+      headers: { "cache-control": "no-store", ...(status === 429 ? { "retry-after": "60" } : {}) },
+    },
+  );
 
-/**
- * POST /api/draft  { text }  ->  { ok: true, patch } | { ok: false, error }
- * Sends the text to Groq to propose draft fields. Off unless GROQ_API_KEY is set.
- * Nothing is stored or logged; the model never sets totals or VAT amounts (see src/ai/draft.ts).
- */
 export async function POST(request: Request): Promise<Response> {
   const key = process.env.GROQ_API_KEY;
-  if (!key) return fail(503, "AI fill is not turned on for this site.");
-
-  const body = (await request.json().catch(() => null)) as { text?: unknown } | null;
-  const text = typeof body?.text === "string" ? body.text.trim() : "";
-  if (!text) return fail(400, "Describe the invoice first.");
+  if (!key || process.env.GROQ_PLAN !== "free") {
+    return fail(
+      503,
+      "Live AI needs a Groq Free-plan key and GROQ_PLAN=free. The labeled sample and manual editor still work.",
+    );
+  }
+  const model = process.env.GROQ_MODEL || "openai/gpt-oss-20b";
+  if (!MODELS.has(model)) return fail(503, "This deployment must select a supported free-access model.");
+  if (!request.headers.get("content-type")?.includes("application/json"))
+    return fail(415, "Send application/json.");
+  const reader = request.body?.getReader();
+  if (!reader) return fail(400, "Describe the agreed work first.");
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  try {
+    while (true) {
+      const chunk = await reader.read();
+      if (chunk.done) break;
+      size += chunk.value.byteLength;
+      if (size > 16_384) {
+        await reader.cancel();
+        return fail(413, "The request is too large.");
+      }
+      chunks.push(chunk.value);
+    }
+  } catch {
+    return fail(400, "The request could not be read.");
+  }
+  let body: unknown;
+  try {
+    const bytes = new Uint8Array(size);
+    let offset = 0;
+    for (const chunk of chunks) {
+      bytes.set(chunk, offset);
+      offset += chunk.byteLength;
+    }
+    body = JSON.parse(new TextDecoder().decode(bytes));
+  } catch {
+    return fail(400, "Send a valid JSON object with text.");
+  }
+  const text =
+    body && typeof body === "object" && "text" in body && typeof body.text === "string"
+      ? body.text.trim()
+      : "";
+  if (!text) return fail(400, "Describe the agreed work first.");
   if (text.length > MAX_PROMPT_CHARS) return fail(413, `Keep it under ${MAX_PROMPT_CHARS} characters.`);
+  // These conservative caps are per instance; the provider's free-plan quota is the final limit.
+  if (limited(request.headers.get("x-real-ip") || "unknown"))
+    return fail(429, "Free runtime quota is busy. Wait a minute, or continue manually.");
 
-  // Only requests that will reach Groq count toward the limits.
-  // On Vercel, x-real-ip is set by the platform; the site-wide cap covers anything else.
-  const ip = request.headers.get("x-real-ip") || "unknown";
-  if (limited(ip)) return fail(429, "Too many AI requests. Wait a minute and try again.");
-
-  const model = process.env.GROQ_MODEL || "openai/gpt-oss-120b";
   let res: Response;
   try {
     res = await fetch(GROQ_URL, {
@@ -55,10 +88,9 @@ export async function POST(request: Request): Promise<Response> {
       headers: { authorization: `Bearer ${key}`, "content-type": "application/json" },
       body: JSON.stringify({
         model,
-        // gpt-oss models think before answering; keep it short. Other models reject this field.
-        ...(model.startsWith("openai/gpt-oss") ? { reasoning_effort: "low" } : {}),
+        reasoning_effort: "low",
         temperature: 0,
-        max_tokens: 3000,
+        max_tokens: 1800,
         response_format: { type: "json_object" },
         messages: [
           { role: "system", content: SYSTEM_PROMPT },
@@ -68,19 +100,38 @@ export async function POST(request: Request): Promise<Response> {
       signal: AbortSignal.timeout(20_000),
     });
   } catch {
-    return fail(504, "The AI service did not answer in time.");
+    return fail(504, "The AI service timed out. Your draft is unchanged; retry or continue manually.");
   }
-  if (!res.ok) {
-    // Groq's error text names the problem (e.g. an unknown model) and never contains the key.
-    const detail = await res.text().catch(() => "");
-    console.error("groq request failed", res.status, detail.slice(0, 300));
-    return fail(502, "The AI service is unavailable right now.");
-  }
+  if (res.status === 429)
+    return fail(
+      429,
+      "The free model quota is exhausted. Your draft is unchanged; retry later or continue manually.",
+    );
+  if (!res.ok) return fail(502, "The AI service is unavailable. Your draft is unchanged.");
   const data = (await res.json().catch(() => null)) as {
-    choices?: { message?: { content?: string } }[];
+    choices?: { finish_reason?: string; message?: { content?: string } }[];
+    usage?: { prompt_tokens?: number; completion_tokens?: number };
   } | null;
-  const content = data?.choices?.[0]?.message?.content;
-  if (typeof content !== "string") return fail(502, "The AI service sent an unreadable answer.");
-  const parsed = parsePatch(content);
-  return parsed.ok ? Response.json({ ok: true, patch: parsed.patch }) : fail(422, parsed.error);
+  const choice = data?.choices?.[0];
+  if (choice?.finish_reason !== "stop" || typeof choice.message?.content !== "string") {
+    return fail(502, "The AI answer was incomplete or unreadable. Your draft is unchanged.");
+  }
+  const parsed = parseProposal(choice.message.content, text);
+  if (!parsed.ok) return fail(422, parsed.error);
+  const tokens = (value: unknown) =>
+    typeof value === "number" && Number.isSafeInteger(value) && value >= 0 ? value : null;
+  return Response.json(
+    {
+      ok: true,
+      ...parsed.proposal,
+      usage: {
+        mode: "live",
+        model,
+        calls: 1,
+        promptTokens: tokens(data?.usage?.prompt_tokens),
+        completionTokens: tokens(data?.usage?.completion_tokens),
+      },
+    },
+    { headers: { "cache-control": "no-store" } },
+  );
 }

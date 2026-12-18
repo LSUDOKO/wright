@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useSyncExternalStore } from "react";
+import { useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { format } from "@/money/decimal";
 import { CURRENCIES } from "@/money/currency";
 import { totals } from "@/tax/breakdown";
@@ -12,7 +12,16 @@ import { sampleInvoice } from "@/ubl/sample";
 import type { ValidationResult } from "@/validate/types";
 import { accountsEnabled } from "@/accounts/config";
 import { SaveButton } from "@/accounts/save-button";
-import { getServerSnapshot, getSnapshot, parseDraft, saveDraft, subscribe } from "./draft-store";
+import type { ReviewContext } from "@/ai/draft";
+import {
+  getDraftRevision,
+  getServerRevision,
+  getServerSnapshot,
+  getSnapshot,
+  parseDraft,
+  saveDraft,
+  subscribe,
+} from "./draft-store";
 import { AiFill } from "./ai-fill";
 
 const input =
@@ -39,11 +48,37 @@ export function Editor({ aiFill = false }: { aiFill?: boolean }) {
   const raw = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
   const doc = useMemo(() => parseDraft(raw) ?? sampleInvoice(), [raw]);
   const [check, setCheck] = useState<CheckState>({ kind: "idle" });
+  const revision = useSyncExternalStore(subscribe, getDraftRevision, getServerRevision);
+  const [review, setReview] = useState<ReviewContext>({ source: "", decision: "manual" });
+  const [reviewRevision, setReviewRevision] = useState(0);
+  const reviewCounter = useRef(0);
+  const confirmationCounter = useRef(0);
+  const validationCounter = useRef(0);
+  const key = `${revision}:${reviewRevision}`;
+  const [confirmed, setConfirmed] = useState({ key: "", commercial: false, vat: false });
+  const [approval, setApproval] = useState<{ key: string; record: Record<string, unknown> } | null>(null);
+  const [approving, setApproving] = useState(false);
+  const [approvalError, setApprovalError] = useState("");
+  const commercialConfirmed = confirmed.key === key && confirmed.commercial;
+  const vatConfirmed = confirmed.key === key && confirmed.vat;
+  const pending = review.decision === "pending";
+
+  function onReview(next: ReviewContext) {
+    setReview(next);
+    reviewCounter.current++;
+    setReviewRevision(reviewCounter.current);
+    setApproval(null);
+    setApprovalError("");
+  }
 
   const problems = useMemo(() => docProblems(doc), [doc]);
   const xml = useMemo(() => (problems.length ? null : buildUbl(doc)), [doc, problems]);
   // A verdict belongs to the exact XML it checked: edits here or in another tab hide it.
-  const shown: CheckState = check.kind !== "idle" && check.xml === xml ? check : { kind: "idle" };
+  const shown: CheckState =
+    check.kind !== "idle" && check.xml === xml && check.key === key ? check : { kind: "idle" };
+  const passes = shown.kind === "done" && shown.result.ok && shown.result.valid;
+  const canApprove = passes && commercialConfirmed && vatConfirmed && !pending;
+  const canExport = canApprove && approval?.key === key;
   const lineProblems = problems.some((p) => p.field.startsWith("lines.") || p.field === "currency");
   const t = useMemo(() => (lineProblems ? null : totals(doc.lines, doc.currency)), [doc, lineProblems]);
   const err = (field: string) => problems.find((p) => p.field === field)?.message;
@@ -57,13 +92,25 @@ export function Editor({ aiFill = false }: { aiFill?: boolean }) {
   const fileBase = `${doc.kind === "Invoice" ? "invoice" : "credit-note"}-${doc.number.replace(/[^\w.-]+/g, "_") || "draft"}`;
 
   async function downloadPdf() {
+    if (!canExport) return;
+    const confirmationRevision = confirmationCounter.current;
+    const validationRevision = validationCounter.current;
     const { renderPdf } = await import("@/pdf/render");
-    download(`${fileBase}.pdf`, (await renderPdf(doc)) as BlobPart, "application/pdf");
+    const pdf = await renderPdf(doc);
+    if (
+      getDraftRevision() === revision &&
+      reviewCounter.current === reviewRevision &&
+      confirmationCounter.current === confirmationRevision &&
+      validationCounter.current === validationRevision
+    )
+      download(`${fileBase}.pdf`, pdf as BlobPart, "application/pdf");
   }
 
   async function runCheck() {
-    if (!xml) return;
-    setCheck({ kind: "loading", xml });
+    if (!xml || pending) return;
+    validationCounter.current++;
+    setApproval(null);
+    setCheck({ kind: "loading", xml, key });
     let next: CheckState;
     try {
       const res = await fetch("/api/validate", {
@@ -73,18 +120,64 @@ export function Editor({ aiFill = false }: { aiFill?: boolean }) {
       });
       const body = (await res.json().catch(() => null)) as ValidationResult | null;
       if (!body) throw new Error(`The server answered ${res.status}.`);
-      next = { kind: "done", result: body, xml };
+      next = { kind: "done", result: body, xml, key };
     } catch (e) {
-      next = { kind: "error", message: e instanceof Error ? e.message : "Request failed.", xml };
+      next = { kind: "error", message: e instanceof Error ? e.message : "Request failed.", xml, key };
     }
     // Only the latest request may set the verdict.
-    setCheck((cur) => (cur.kind === "loading" && cur.xml === xml ? next : cur));
+    setCheck((cur) => (cur.kind === "loading" && cur.xml === xml && cur.key === key ? next : cur));
+  }
+
+  async function approve() {
+    if (!canApprove || !xml || shown.kind !== "done") return;
+    const confirmationRevision = confirmationCounter.current;
+    const validationRevision = validationCounter.current;
+    setApproving(true);
+    setApprovalError("");
+    const hash = async (value: string) =>
+      Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value))))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
+    try {
+      const [xmlHash, draftHash, sourceHash] = await Promise.all([
+        hash(xml),
+        hash(JSON.stringify(doc)),
+        hash(review.source),
+      ]);
+      if (
+        getDraftRevision() !== revision ||
+        reviewCounter.current !== reviewRevision ||
+        confirmationCounter.current !== confirmationRevision ||
+        validationCounter.current !== validationRevision
+      )
+        return;
+      setApproval({
+        key,
+        record: {
+          version: 1,
+          approvedAt: new Date().toISOString(),
+          xmlSha256: xmlHash,
+          draftSha256: draftHash,
+          sourceSha256: sourceHash,
+          draft: doc,
+          review,
+          validation: shown.result,
+          humanConfirmed: { commercialFields: true, vatTreatment: true },
+          notice:
+            "Local review evidence, not a tamper-proof audit or legal/tax certification. Contains the source and invoice; keep private.",
+        },
+      });
+    } catch {
+      setApprovalError("Could not create review evidence. Use HTTPS or localhost and try again.");
+    } finally {
+      setApproving(false);
+    }
   }
 
   return (
     <div className="mt-8 grid gap-10 lg:grid-cols-[1fr_22rem]">
       <div className="grid gap-10">
-        {aiFill && <AiFill />}
+        <AiFill liveEnabled={aiFill} onReview={onReview} />
         <Section title="Document">
           <div className="grid gap-4 sm:grid-cols-3">
             <Field label="Type">
@@ -327,27 +420,90 @@ export function Editor({ aiFill = false }: { aiFill?: boolean }) {
 
           {problems.length > 0 && <ProblemList problems={problems} />}
 
+          <section
+            className="grid gap-3 rounded-md border border-stone-300 p-3 text-sm dark:border-stone-700"
+            aria-labelledby="approval-title"
+          >
+            <h3 id="approval-title" className="font-semibold">
+              Final human checkpoint
+            </h3>
+            <p>
+              Validate this exact invoice, confirm the facts and VAT, then approve. Any edit or new source
+              invalidates approval. No invoice is sent externally.
+            </p>
+            {pending && <p role="status">Resolve the staged proposal before validating or exporting.</p>}
+            <label className="flex items-start gap-2">
+              <input
+                type="checkbox"
+                checked={commercialConfirmed}
+                onChange={(e) => {
+                  confirmationCounter.current++;
+                  setApproval(null);
+                  setConfirmed({ key, commercial: e.target.checked, vat: vatConfirmed });
+                }}
+              />
+              I checked the customer, agreed work, quantities, prices and identifiers.
+            </label>
+            <label className="flex items-start gap-2">
+              <input
+                type="checkbox"
+                checked={vatConfirmed}
+                onChange={(e) => {
+                  confirmationCounter.current++;
+                  setApproval(null);
+                  setConfirmed({ key, commercial: commercialConfirmed, vat: e.target.checked });
+                }}
+              />
+              I confirm the VAT treatment from my records or adviser, not from AI.
+            </label>
+            <button type="button" className={primary} disabled={!canApprove || approving} onClick={approve}>
+              {approving ? "Recording approval…" : "Approve reviewed invoice"}
+            </button>
+            <p role="status">
+              {canExport
+                ? "Approved for export. Review evidence is available below."
+                : "Export locked until this invoice passes validation and you approve it."}
+            </p>
+            {approvalError && <p role="alert">{approvalError}</p>}
+          </section>
+
           <div className="grid gap-2">
             <button
               type="button"
               className={primary}
-              disabled={problems.length > 0}
-              onClick={() => xml && download(`${fileBase}.xml`, xml, "application/xml")}
+              disabled={!canExport}
+              onClick={() => canExport && xml && download(`${fileBase}.xml`, xml, "application/xml")}
             >
               Download XML
             </button>
-            <button type="button" className={secondary} disabled={problems.length > 0} onClick={downloadPdf}>
+            <button type="button" className={secondary} disabled={!canExport} onClick={downloadPdf}>
               Download PDF
             </button>
             <button
               type="button"
               className={secondary}
-              disabled={problems.length > 0 || shown.kind === "loading"}
+              disabled={problems.length > 0 || shown.kind === "loading" || pending}
               onClick={runCheck}
             >
               {shown.kind === "loading" ? "Checking…" : "Check with official rules"}
             </button>
-            {accountsEnabled && xml && t && (
+            <button
+              type="button"
+              className={secondary}
+              disabled={!canExport}
+              onClick={() =>
+                canExport &&
+                approval &&
+                download(
+                  `${fileBase}-review.json`,
+                  JSON.stringify(approval.record, null, 2),
+                  "application/json",
+                )
+              }
+            >
+              Download review evidence
+            </button>
+            {accountsEnabled && canExport && xml && t && (
               <SaveButton
                 number={doc.number}
                 kind={doc.kind}
@@ -467,9 +623,9 @@ function ProblemList({ problems }: { problems: Problem[] }) {
 
 type CheckState =
   | { kind: "idle" }
-  | { kind: "loading"; xml: string }
-  | { kind: "done"; result: ValidationResult; xml: string }
-  | { kind: "error"; message: string; xml: string };
+  | { kind: "loading"; xml: string; key: string }
+  | { kind: "done"; result: ValidationResult; xml: string; key: string }
+  | { kind: "error"; message: string; xml: string; key: string };
 
 function CheckResult({ state }: { state: CheckState }) {
   if (state.kind === "idle" || state.kind === "loading") return null;

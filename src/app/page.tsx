@@ -18,14 +18,14 @@ const facts = [
     blue: false,
   },
   {
-    title: "Second opinion",
-    body: "Every change is compared with the KoSIT reference validator in CI.",
+    title: "Your judgment",
+    body: "Source-linked proposals, human-controlled VAT, and explicit approval before XML or PDF export.",
     blue: true,
   },
   { title: "Formats", body: "UBL 2.1 Invoice and CreditNote XML, plus a matching PDF.", blue: false },
   {
     title: "Privacy",
-    body: "No account needed. Drafts stay in your browser; XML you check is sent to the server for validation and not stored.",
+    body: "No account needed. Drafts stay in your browser. Live extraction sends source text to Groq; rule checks send XML to the app server. Use synthetic or redacted data.",
     blue: false,
   },
 ];
@@ -42,8 +42,8 @@ const principles = [
     tone: "mustard",
   },
   {
-    title: "Plain words, grown-up type",
-    body: "Doodles on the desk, strict rules in the drawer.",
+    title: "Free-model workflow",
+    body: "One bounded model call, checkable source excerpts, and no paid runtime fallback. A labeled synthetic sample works without a key.",
     tone: "paper",
   },
 ];
@@ -96,9 +96,9 @@ export default function Home() {
             Peppol e-invoicing
           </p>
           <p className="anim-rise d1 text-right">
-            Built by the Wrightshop
+            AI drafts. You decide.
             <br />
-            checked by the validator
+            Validation before export
           </p>
         </div>
         <div aria-hidden="true" className="parallax-slow">
@@ -110,9 +110,9 @@ export default function Home() {
         <div className="relative mx-auto -mt-[1.6vw] max-w-6xl px-3 sm:px-4">
           <div className="doodles-on-paper relative rounded-t-[2rem] border-2 border-b-0 border-[#111] px-5 pt-10 pb-16 text-[#111] sm:px-10">
             <p className="anim-rise d2 text-xl leading-[1.55] font-bold sm:-ml-16 sm:text-3xl">
-              <span className="mark">A careful web tool for</span>
+              <span className="mark">Give founders time back.</span>
               <br />
-              <span className="mark">e-invoices that pass the rules.</span>
+              <span className="mark">Keep their judgment in charge.</span>
             </p>
 
             <div className="mx-auto mt-8 max-w-3xl text-center">
@@ -120,9 +120,9 @@ export default function Home() {
                 EN 16931 · Peppol BIS 3.0
               </span>
               <h1 className="anim-rise d3 mt-5 text-4xl leading-[1.08] font-extrabold tracking-tight sm:text-6xl">
-                Every invoice deserves a{" "}
+                Your first client. Your{" "}
                 <span className="relative inline-block whitespace-nowrap">
-                  clean bill
+                  final say
                   <svg
                     viewBox="0 0 300 90"
                     preserveAspectRatio="none"
@@ -140,11 +140,12 @@ export default function Home() {
                     />
                   </svg>
                 </span>{" "}
-                from the official rules.
+                on the invoice.
               </h1>
               <p className="anim-rise d4 mx-auto mt-6 max-w-[56ch] text-base leading-relaxed text-stone-800 sm:text-lg">
-                Create EN 16931 and Peppol BIS 3.0 invoices and credit notes as UBL XML and PDF, or paste any
-                UBL invoice and see which business rules it breaks, by official rule ID.
+                Turn agreed work into source-backed invoice proposals. Challenge the agent, confirm VAT from
+                your own records, and approve only after official business-rule validation. Nothing is sent to
+                your client.
               </p>
               <div className="anim-rise d4 mt-8 flex flex-wrap justify-center gap-3">
                 <Link href="/new" className="btn-glass">
@@ -214,7 +215,9 @@ export default function Home() {
               failed.
             </p>
             <p>
-              It is a careful tool for freelancers and small businesses: serious about tax, plain about words.
+              It accelerates one founder task: preparing an invoice for agreed client work. AI extracts facts,
+              deterministic code calculates money, and the founder makes commercial and tax decisions.
+              Validation is not legal or tax certification.
             </p>
           </div>
         </div>

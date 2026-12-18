@@ -1,24 +1,15 @@
-# Progress checkpoint
+# HETIC adaptation status
 
-Read this first after a restart. Deadline: final submission by 2026-12-03 07:59 UTC
-(midnight Pacific, end of 2026-12-02).
+Local changes implement source-backed staged proposals, human-only VAT, current-document validation and approval-gated XML/PDF/review exports. Founder-oriented README and submission guides replace the old current-facing competition instructions. Existing money/tax/UBL/validation machinery and truthful development provenance are retained.
 
-## Done
+See [Testing](TESTING.md) for observed verification results and [HUMAN_TODO](HUMAN_TODO.md) for external requirements. Local implementation is not proof of live inference, deployment, eligibility or submission.
 
-- Preflight: gh (LSUDOKO), Docker 29, Node 22, pnpm 11, Java 27, Vercel CLI, Qodo CLI logged in,
-  Qodo has access to LSUDOKO/wright. All 21 challenge texts cached in `.cache/challenges/`.
-- Validator spike passed in both layers (docs/evidence/step-1-report.md).
+## Remaining external verification
 
-## State on 2026-12-02
+- Genuine inference on a confirmed Free-plan account; no Groq key is available in this verification environment.
+- A tested judge environment with the changed app.
+- A new full-run video of at most three minutes.
+- Team/student/age and development-period eligibility.
+- Explicit Devpost submission and final release hygiene.
 
-All product, factory and docs PRs are merged (#2–#26). See [MORNING_REPORT.md](MORNING_REPORT.md)
-for results and [HUMAN_TODO.md](HUMAN_TODO.md) for what is left.
-
-## Next (original plan)
-
-- PR #1 foundation → merge → branch protection → Vercel link.
-- P1 tickets: money, tax, UBL builder + rule fixtures, PDF, editor UI, import page, deploy.
-
-## Open blockers
-
-- none yet
+No code has been committed, pushed, deployed or submitted by this adaptation. The existing protected-tax rounding concern is not changed; do not claim universal tax correctness or production certification.

@@ -1,85 +1,135 @@
-import { afterEach, describe, expect, it, vi } from "vitest";
-import { POST } from "./route";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { SAMPLE_PROPOSAL, SAMPLE_SOURCE } from "@/ai/sample";
 
-const req = (body: unknown, ip = "203.0.113.1") =>
+const req = (text: unknown = SAMPLE_SOURCE, ip = "203.0.113.1") =>
   new Request("http://localhost/api/draft", {
     method: "POST",
     headers: { "content-type": "application/json", "x-real-ip": ip },
-    body: JSON.stringify(body),
+    body: JSON.stringify({ text }),
   });
+const answer = (content = JSON.stringify(SAMPLE_PROPOSAL), finish = "stop") =>
+  new Response(
+    JSON.stringify({
+      choices: [{ finish_reason: finish, message: { content } }],
+      usage: { prompt_tokens: 400, completion_tokens: 250 },
+    }),
+    { status: 200 },
+  );
+const post = async (request: Request) => (await import("./route")).POST(request);
 
-const groqAnswer = (content: string) =>
-  new Response(JSON.stringify({ choices: [{ message: { content } }] }), { status: 200 });
-
+beforeEach(() => {
+  vi.resetModules();
+  vi.stubEnv("GROQ_API_KEY", "test-key");
+  vi.stubEnv("GROQ_PLAN", "free");
+  vi.stubEnv("GROQ_MODEL", "");
+});
 afterEach(() => {
   vi.unstubAllEnvs();
   vi.unstubAllGlobals();
+  vi.useRealTimers();
 });
 
 describe("POST /api/draft", () => {
-  it("is off without GROQ_API_KEY and never calls out", async () => {
+  it("never calls a provider without an explicitly declared free-plan key", async () => {
+    const mock = vi.fn();
+    vi.stubGlobal("fetch", mock);
     vi.stubEnv("GROQ_API_KEY", "");
-    const fetchMock = vi.fn();
-    vi.stubGlobal("fetch", fetchMock);
-    const res = await POST(req({ text: "10 hours design" }));
-    expect(res.status).toBe(503);
-    expect(fetchMock).not.toHaveBeenCalled();
-  });
-
-  it("returns the checked patch from the model", async () => {
+    expect((await post(req())).status).toBe(503);
     vi.stubEnv("GROQ_API_KEY", "test-key");
-    const line = { name: "Design", quantity: "10", unitCode: "HUR", price: "85", category: "S", rate: "21" };
-    const fetchMock = vi.fn().mockResolvedValue(groqAnswer(JSON.stringify({ lines: [line] })));
-    vi.stubGlobal("fetch", fetchMock);
-    const res = await POST(req({ text: "10 hours design at 85, 21% VAT" }, "203.0.113.2"));
-    expect(res.status).toBe(200);
-    expect(await res.json()).toEqual({ ok: true, patch: { lines: [line] } });
-    const sent = JSON.parse(fetchMock.mock.calls[0][1].body);
-    expect(sent.response_format).toEqual({ type: "json_object" });
-    expect(fetchMock.mock.calls[0][1].headers.authorization).toBe("Bearer test-key");
+    vi.stubEnv("GROQ_PLAN", "paid");
+    expect((await post(req())).status).toBe(503);
+    expect(mock).not.toHaveBeenCalled();
   });
-
-  it("rejects a model answer that does not fit the fields", async () => {
-    vi.stubEnv("GROQ_API_KEY", "test-key");
-    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(groqAnswer('{"lines":[{"name":"x","price":"1e9"}]}')));
-    expect((await POST(req({ text: "x" }, "203.0.113.3"))).status).toBe(422);
+  it("returns verified evidence and measured usage with exactly one bounded free-model call", async () => {
+    const mock = vi.fn().mockResolvedValue(answer());
+    vi.stubGlobal("fetch", mock);
+    const response = await post(req());
+    expect(response.status).toBe(200);
+    expect(response.headers.get("cache-control")).toBe("no-store");
+    expect(await response.json()).toEqual({
+      ok: true,
+      ...SAMPLE_PROPOSAL,
+      usage: {
+        mode: "live",
+        model: "openai/gpt-oss-20b",
+        calls: 1,
+        promptTokens: 400,
+        completionTokens: 250,
+      },
+    });
+    const sent = JSON.parse(mock.mock.calls[0][1].body);
+    expect(sent.max_tokens).toBe(1800);
+    expect(sent.model).toBe("openai/gpt-oss-20b");
+    expect(mock).toHaveBeenCalledTimes(1);
   });
-
-  it("rejects empty and oversized text, and rate-limits per client", async () => {
-    vi.stubEnv("GROQ_API_KEY", "test-key");
+  it("rejects unsupported models without calling the provider", async () => {
+    vi.stubEnv("GROQ_MODEL", "premium-model");
+    const mock = vi.fn();
+    vi.stubGlobal("fetch", mock);
+    expect((await post(req())).status).toBe(503);
+    expect(mock).not.toHaveBeenCalled();
+  });
+  it("rejects invalid, oversized and malformed inputs before inference", async () => {
+    const mock = vi.fn();
+    vi.stubGlobal("fetch", mock);
+    expect((await post(req("  "))).status).toBe(400);
+    expect((await post(req("a".repeat(2001)))).status).toBe(413);
+    expect((await post(req("a".repeat(20000)))).status).toBe(413);
+    expect(
+      (
+        await post(
+          new Request("http://localhost/api/draft", {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: "null",
+          }),
+        )
+      ).status,
+    ).toBe(400);
+    expect(mock).not.toHaveBeenCalled();
+  });
+  it("rejects fabricated citations and incomplete model answers", async () => {
+    const invalid = structuredClone(SAMPLE_PROPOSAL);
+    invalid.evidence[0].quote = "invented";
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(answer(JSON.stringify(invalid))));
+    expect((await post(req())).status).toBe(422);
+    vi.resetModules();
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(answer(JSON.stringify(SAMPLE_PROPOSAL), "length")));
+    expect((await post(req())).status).toBe(502);
+  });
+  it("preserves quota errors and never exposes provider error details", async () => {
     vi.stubGlobal(
       "fetch",
-      vi.fn(async () => groqAnswer('{"note":"Thanks"}')),
+      vi.fn().mockResolvedValue(new Response("sensitive provider text", { status: 429 })),
     );
-    expect((await POST(req({ text: "  " }, "203.0.113.4"))).status).toBe(400);
-    expect((await POST(req({ text: "a".repeat(2001) }, "203.0.113.4"))).status).toBe(413);
-    const statuses: number[] = [];
-    for (let i = 0; i < 12; i++) statuses.push((await POST(req({ text: "a" }, "203.0.113.5"))).status);
-    expect(statuses.slice(0, 10).every((s) => s === 200)).toBe(true);
-    expect(statuses.at(-1)).toBe(429);
+    const result = await post(req());
+    expect(result.status).toBe(429);
+    expect(result.headers.get("retry-after")).toBe("60");
+    expect(await result.text()).not.toContain("sensitive");
+    vi.resetModules();
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("private error")));
+    expect((await post(req())).status).toBe(504);
+    vi.resetModules();
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue(new Response("private details", { status: 500 })));
+    const broken = await post(req());
+    expect(broken.status).toBe(502);
+    expect(await broken.text()).not.toContain("private details");
   });
-
-  it("reports a broken Groq answer as a service error, not as bad input", async () => {
-    vi.stubEnv("GROQ_API_KEY", "test-key");
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async () => new Response("<html>oops</html>", { status: 200 })),
-    );
-    expect((await POST(req({ text: "x" }, "203.0.113.6"))).status).toBe(502);
-  });
-
-  it("caps requests site-wide, whatever address a caller claims", async () => {
-    vi.stubEnv("GROQ_API_KEY", "test-key");
-    vi.stubGlobal(
-      "fetch",
-      vi.fn(async () => groqAnswer('{"note":"Thanks"}')),
-    );
-    // Invalid requests never use up the shared allowance.
-    for (let i = 0; i < 200; i++) await POST(req({ text: "" }, `192.0.2.${i}`));
-    expect((await POST(req({ text: "a" }, "192.0.2.250"))).status).toBe(200);
-    let status = 0;
-    for (let i = 0; i < 130 && status !== 429; i++)
-      status = (await POST(req({ text: "a" }, `198.51.100.${i}`))).status;
-    expect(status).toBe(429);
+  it("caps requests per client, per instance per minute, and per rolling day", async () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-12-18T10:00:00Z"));
+    const mock = vi.fn().mockImplementation(async () => answer());
+    vi.stubGlobal("fetch", mock);
+    expect((await post(req())).status).toBe(200);
+    expect((await post(req())).status).toBe(429);
+    expect((await post(req(SAMPLE_SOURCE, "203.0.113.2"))).status).toBe(200);
+    expect((await post(req(SAMPLE_SOURCE, "203.0.113.3"))).status).toBe(429);
+    for (let i = 2; i < 75; i++) {
+      vi.advanceTimersByTime(61_000);
+      expect((await post(req())).status).toBe(200);
+    }
+    vi.advanceTimersByTime(61_000);
+    expect((await post(req())).status).toBe(429);
+    expect(mock).toHaveBeenCalledTimes(75);
   });
 });

@@ -38,12 +38,17 @@ $ curl -s -X POST -H 'Content-Type: application/xml' \
 
 ## `POST /api/draft` (Next.js, optional)
 
-"Fill with AI": body `{ "text": "..." }` (at most 2,000 characters). The text is sent to Groq, and
-the answer is checked against a schema (`src/ai/draft.ts`) before it is returned as
-`{ ok: true, patch }`. The patch can hold the currency, buyer, lines, due date and note; never the
-seller, totals or VAT amounts. Off (503) unless `GROQ_API_KEY` is set. Other statuses: 400 empty,
-413 too long, 422 the answer did not fit, 429 more than 10 requests a minute, 502/504 Groq failed.
-Nothing is stored or logged.
+Body `{ "text": "..." }`, `Content-Type: application/json`, at most 2,000 source characters and 16 KiB encoded request. Requires `GROQ_API_KEY` and explicit `GROQ_PLAN=free`; the operator must independently verify account billing. Default model `openai/gpt-oss-20b`; `openai/gpt-oss-120b` is the only other accepted model. No paid-provider fallback.
+
+Exactly one call requests at most 1,800 completion tokens with a 20-second timeout. Strict schemas reject unknown fields and AI-proposed VAT category/rate, totals, seller details and numbering. Every proposed scalar needs an exact source quote containing its value (or the supported unit word). This checks provenance, not contractual truth or semantic correctness.
+
+Success: `{ ok: true, patch, evidence: [{field,quote}], usage: {mode:"live",model,calls:1,promptTokens,completionTokens} }`. Usage is actual provider reporting or null when unavailable. Responses are no-store. The UI stages the proposal; it never applies automatically.
+
+Statuses: 400 malformed/empty input; 413 oversized input; 415 wrong media type; 422 schema/evidence failure; 429 app/provider free-quota limit with Retry-After; 502 incomplete/unreadable/unavailable provider response; 503 missing free-runtime configuration or unsupported model; 504 provider timeout. Errors do not expose provider response details or change the draft.
+
+Per-instance caps: one request/client/minute, two site requests/minute, 75 site requests/rolling day. They reset on restart and are not distributed; provider quotas still apply. The app does not intentionally log/persist source or provider responses. Host/provider policies are separate.
+
+The keyless synthetic sample is local UI data, not an API/model response. Manual editing and the standalone validator remain available without inference. Final export is gated in the browser by current official validation and explicit human approval; this is not an authenticated approval API.
 
 ## Account API (Go, optional)
 

@@ -1,18 +1,17 @@
-# Demo video plan (about 3 minutes)
+# HETIC demo video — target 2 minutes 45 seconds
 
-A shot list for the final video. Every shot is something that exists and can be filmed today.
-Redeploy production first ([HUMAN_TODO](HUMAN_TODO.md) item 7a), or film the local production
-build (`pnpm build && pnpm start`).
+Record a **new ≤3-minute video** showing one complete genuine free-model run and the human checkpoint. Do not reuse the older coding-factory video or call a deterministic replay live AI. Upload to YouTube/Vimeo only after reviewing credentials and personal data.
 
-| #   | Time      | Shot                                                                                                                    | Say                                                                              |
-| --- | --------- | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| 1   | 0:00–0:15 | Home page, scroll the desk                                                                                              | E-invoices are becoming mandatory in Europe; one cent off fails a rule.          |
-| 2   | 0:15–0:45 | `/new`: change a quantity, totals update; "Check with official rules" passes; download XML and PDF                      | Create an EN 16931 / Peppol invoice; the official rules approve it.              |
-| 3   | 0:45–1:05 | `/validate`: paste `fixtures/rules/BR-CO-15/invalid.xml`; BR-CO-15 is named; type one character, the verdict disappears | Any invoice, checked by rule ID; a verdict never outlives its document.          |
-| 4   | 1:05–1:30 | GitHub: an issue made by `pnpm rules-to-issues` (#36), then PR #37 with its fixture and green checks                    | The backlog is the official rule list; one ticket, one PR.                       |
-| 5   | 1:30–2:05 | PR #53: the Qodo review with the High rule violation and the redesign; PR #62 approval by the Qodo workflow             | Qodo reviews every PR against our own rules, and its findings change the design. |
-| 6   | 2:05–2:20 | Qodo portal: rules, the approval guard on `src/tax/**`; the `tax-guard` check                                           | VAT code always waits for a human.                                               |
-| 7   | 2:20–2:40 | Terminal: `pnpm oracle`, then `pnpm qodo-stats --exclude 49`                                                            | The official validator is the judge; 108 of 120 Qodo findings implemented.       |
-| 8   | 2:40–3:00 | README "Where a human stepped in" and "Known limitations"; end on the banner                                            | What a human still decides, and what is not done.                                |
+| Time      | Show                                                                           | Explain                                                                                                        |
+| --------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
+| 0:00–0:15 | Founder invoice task and the timing report                                     | One task: turn agreed client work into a reviewed invoice. Label estimated versus measured savings accurately. |
+| 0:15–0:40 | Paste a synthetic work order; click Propose with free AI                       | Display real provider/model and actual call/token reporting. No paid runtime fallback.                         |
+| 0:40–1:10 | Exact-source proposal table, before draft changes                              | AI extracts; source/schema checks do not replace judgment. Point out one interpretation/detail you challenge.  |
+| 1:10–1:40 | Record the challenge, supply human-confirmed VAT, apply and correct a quantity | Explain that commercial facts and VAT remain the founder's decisions. Correction changes the final invoice.    |
+| 1:40–2:05 | Official rule validation, confirmations and approval                           | XML/PDF were locked; only the current validated and reviewed invoice can export.                               |
+| 2:05–2:25 | Download XML/PDF/review evidence; change one field                             | Show the evidence and the fact that an edit revokes approval/export.                                           |
+| 2:25–2:45 | Architecture, free testing instructions and limitations                        | Disclose reuse, synthetic data, estimates, privacy, no tax certification and no external sending.              |
 
-Use synthetic data only, and hide personal email addresses in the browser before filming.
+The sample work order and invoice parties are synthetic. The sample VAT rate is a test input, not tax advice. Show provider errors honestly if quota/network failure occurs; retry and record a complete run rather than disguising a replay as inference. A keyless fixture demo is useful supplementary UX evidence, but is not the required genuine agent run.
+
+Use a deployed verified build or `pnpm build && pnpm start`. The source checkout does not publish changes automatically. Hide `.env.local`, account dashboards, keys, personal messages and unrelated browser tabs. The final public video URL must be added to the Devpost submission by the participant; no URL is invented in this repository.

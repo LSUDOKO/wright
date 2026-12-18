@@ -1,4 +1,6 @@
-# Morning report, 2026-12-02
+# Archived development report, 2026-12-02
+
+Historical provenance only: the checks, deployment statements and tasks below are not current HETIC verification or submission instructions. Use [Testing](TESTING.md), [HETIC status](PROGRESS.md) and [Maintainer checklist](HUMAN_TODO.md) for the current adaptation.
 
 - **Repository:** https://github.com/LSUDOKO/wright
 - **Production:** https://invoicewright.vercel.app. **It still serves an older build**: `/new`

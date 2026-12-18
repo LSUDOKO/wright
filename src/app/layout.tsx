@@ -12,9 +12,9 @@ const outfit = Outfit({ variable: "--font-outfit", subsets: ["latin"] });
 const jetbrainsMono = JetBrains_Mono({ variable: "--font-jetbrains-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Invoicewright: EN 16931 / Peppol e-invoices",
+  title: "Invoicewright: a founder invoice agent, with human judgment",
   description:
-    "Create EN 16931 / Peppol BIS 3.0 e-invoices and check them against the official business rules.",
+    "Turn agreed client work into source-backed invoice proposals. Review, validate and approve before exporting EN 16931 / Peppol XML and PDF.",
 };
 
 const nav = [

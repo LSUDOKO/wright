@@ -1,4 +1,6 @@
-# Screenshots
+# Archived screenshots — December 3, 2026
+
+These historical captures predate the HETIC founder-agent adaptation. They do not show its source-backed proposals, approval gates or current verification results; do not use them as a current demo. See [Testing](../../TESTING.md) and [Video](../../VIDEO.md) for current evidence requirements.
 
 Real captures, taken on 2026-12-03 between 05:33 and 05:43 UTC. Nothing here is a mockup.
 

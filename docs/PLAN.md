@@ -1,62 +1,31 @@
-# Invoicewright — plan
+# Invoicewright — HETIC implementation scope
 
-Product, factory and rules: [README](../README.md), [AGENTS.md](../AGENTS.md),
-[docs/BUILD_PROMPT.md](BUILD_PROMPT.md). Verified facts with sources: [docs/research/facts.md](research/facts.md).
+The current product is a founder invoice agent: agreed work terms become a source-backed proposal, then a founder-reviewed and explicitly approved invoice. [README](../README.md) is the submission narrative; [Architecture](ARCHITECTURE.md) describes the running modules.
 
-## Architecture
+## Scope
 
-```mermaid
-flowchart LR
-  subgraph Browser
-    UI[Invoice editor<br/>drafts in localStorage]
-    IMP[Import & validate page]
-  end
-  subgraph "Next.js on Vercel (stateless)"
-    XML[src/ubl<br/>UBL 2.1 builder]
-    TAX[src/tax<br/>VAT S/Z/E/AE]
-    MON[src/money<br/>integer minor units]
-    PDF[src/pdf]
-    VAL[src/validate<br/>SaxonJS + official SEF]
-  end
-  subgraph "CI (GitHub Actions)"
-    ORA[KoSIT validator<br/>XSD + same XSLT]
-    AGR{agreement<br/>check}
-  end
-  UI --> XML --> TAX --> MON
-  UI --> PDF
-  UI -- POST /api/validate --> VAL
-  IMP -- POST /api/validate --> VAL
-  VAL --> AGR
-  ORA --> AGR
-```
+| Area                | Required behavior                                                                                        |
+| ------------------- | -------------------------------------------------------------------------------------------------------- |
+| Extraction          | One bounded Free-plan model call; strict commercial-field schema; exact-source evidence                  |
+| Proposal review     | Stage without changing the draft; challenge, reject or explicitly apply                                  |
+| Human judgment      | Founder chooses VAT and verifies customer, identifiers and commercial facts                              |
+| Reliability         | Exact calculations; current-document rule verdicts; invalidation on edits/source/reset/reload/other tabs |
+| Final checkpoint    | Current validation and explicit approval before local XML/PDF/review exports                             |
+| Accessibility       | Keyless labeled sample/manual route, no required account, clear errors                                   |
+| Submission evidence | Rubric map, architecture, truthful disclosure, time estimate/measurement protocol, privacy/limitations   |
 
-- `src/money`, `src/tax`, `src/ubl`, `src/validate` are framework-free TypeScript.
-- Validation: two layers on the same XSLT bytes ([ADR 0001](factory/decisions/0001-two-layer-validation.md)).
-- Artifacts are downloaded at build time, pinned and SHA-256 checked, never committed
-  ([ADR 0002](factory/decisions/0002-validation-artifacts-licensing.md)).
+## Verification and remaining work
 
-## Phases
+Use [Testing](TESTING.md) for observed results, not historical counts. Genuine inference, the judge deployment, the new video, team eligibility and actual Devpost submission require separate verification; see [HUMAN_TODO](HUMAN_TODO.md).
 
-| Phase | Content                                                                                                                        | Milestone / tag |
-| ----- | ------------------------------------------------------------------------------------------------------------------------------ | --------------- |
-| P0    | Foundation: scaffold, validator spike, CI with oracle, docs                                                                    | M0, v0.1.0      |
-| P1    | Money, VAT S/Z/E/AE, UBL Invoice + CreditNote, first rules with fixtures, PDF, editor UI, import & validate, production deploy | M1, v0.2.0      |
-| P2    | Factory automation: rules-to-issues, label-triggered agent workflow, coverage script + chart                                   | M2, v0.3.0      |
-| P3    | Qodo deep features per challenge day (rules, workflows, skills, session review, /checks, analytics)                            | M3              |
-| P4    | Monitoring (Checkly), final factory run, fresh-setup test                                                                      | M4, v1.0.0      |
+## Constraints and risks
 
-## Risks
+- Preserve existing money/tax/UBL code and protected-path approval rules.
+- Exact quotes establish provenance, not semantic correctness or contractual truth.
+- Browser-local approval is an accidental-export guard, not tamper-proof authentication.
+- Runtime business-rule validation is not XSD or tax/legal certification.
+- The existing zero-minor-unit VAT rounding concern remains unresolved; do not claim all-currency tax correctness.
+- Provider availability/free quota and public-instance abuse limits must be verified in the judge environment.
+- Declare reused components; repository creation alone does not certify eligibility.
 
-| Risk                                 | Mitigation                                                 |
-| ------------------------------------ | ---------------------------------------------------------- |
-| SaxonJS cannot run the official XSLT | Spike passed (docs/evidence/step-1-report.md)              |
-| Layers drift apart                   | Same XSLT bytes; CI `oracle` job fails on any disagreement |
-| Licence of Peppol artifacts unclear  | Not committed; attributed; ADR 0002 with fallback          |
-| Peppol 3.0.22 vs 3.0.21              | Pinned to 3.0.21 (KoSIT bundle); upgrade documented        |
-| Cold start on Vercel (8 MB SEF)      | Parsed once per instance and cached in memory              |
-| One-cent rounding errors             | Integer money, one rounding place, property tests          |
-| XXE / large uploads                  | DOCTYPE rejected, 2 MB cap, tests                          |
-
-## What the maintainer must do by hand
-
-See [docs/HUMAN_TODO.md](HUMAN_TODO.md).
+No external publication or repository/account permission change is authorized by this file. Historical developer tooling and evidence are retained as provenance, not the submitted runtime agent.

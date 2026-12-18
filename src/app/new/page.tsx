@@ -10,9 +10,11 @@ export default function NewInvoicePage() {
         <span className="mark">New</span> invoice
       </h1>
       <p className="mt-3 max-w-[65ch] text-stone-600 dark:text-stone-400">
-        Fill in the invoice. Totals and VAT update as you type. Your draft is saved in this browser only.
+        Turn agreed client work into an invoice you control: inspect source-backed proposals, supply VAT
+        treatment, validate and approve before export. The starting invoice is synthetic. Drafts stay in this
+        browser; XML checks run on the server.
       </p>
-      <Editor aiFill={Boolean(process.env.GROQ_API_KEY)} />
+      <Editor aiFill={Boolean(process.env.GROQ_API_KEY) && process.env.GROQ_PLAN === "free"} />
     </main>
   );
 }
