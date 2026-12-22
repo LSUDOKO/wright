@@ -3,7 +3,7 @@ module github.com/LSUDOKO/wright/backend
 go 1.27.4
 
 require (
-	github.com/clerk/clerk-sdk-go/v2 v2.11.1
+	github.com/clerk/clerk-sdk-go/v2 v2.12.0
 	github.com/getsentry/sentry-go v0.50.0
 	github.com/jackc/pgx/v5 v5.13.0
 )
