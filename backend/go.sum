@@ -1,5 +1,5 @@
-github.com/clerk/clerk-sdk-go/v2 v2.11.1 h1:3g/35BTg8Jdxw+6BnOqqBTKoob2rbfI/SVhAe+DpquU=
-github.com/clerk/clerk-sdk-go/v2 v2.11.1/go.mod h1:MlQL/EllYKmTmwweGBfEtK3aOVTeKi3KelsBDCpMPbI=
+github.com/clerk/clerk-sdk-go/v2 v2.12.0 h1:FiH4zgf7p8SmeltAxNb/lONTfj3vi6bjMWnQIWyyKg0=
+github.com/clerk/clerk-sdk-go/v2 v2.12.0/go.mod h1:MlQL/EllYKmTmwweGBfEtK3aOVTeKi3KelsBDCpMPbI=
 github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
 github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc h1:U9qPSI2PIWSS1VwoXQT9A3Wy9MM3WgvqSxFWenqJduM=
 github.com/davecgh/go-spew v1.1.2-0.20180830191138-d8f796af33cc/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
